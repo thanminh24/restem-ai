@@ -1,0 +1,320 @@
+{
+  "_meta": {
+    "nguon": "specs/refs/rules-r0-r12.md §6 (bốn persona Minh/Lan/Tuấn/Hà — chuỗi sự kiện & rule mong đợi) — chưng cất cho injector backend/admin/demo.py",
+    "quy_uoc": [
+      "offset_minutes: phút TƯƠNG ĐỐI so với tham số now của inject_scenario (âm = quá khứ). at = now + offset_minutes.",
+      "profile_init ghi đè learner_profiles/{student_uid}; các trường *_days_ago đổi thành ISO so với now (qua backend.shared.timeutil).",
+      "expected_rule (per-event) & expected_rule_at_now (khi GET /reco/next chạy tại now) CHỈ để kiểm chứng/thuyết minh — injector KHÔNG ghi vào events.",
+      "uid khớp db/seed/profiles_20.json: hs_minh, hs_lan, hs_tuan, hs_ha — injector chạy được cả khi chưa seed (tự ghi profile_init)."
+    ]
+  },
+  "scenarios": {
+    "minh": {
+      "student_uid": "hs_minh",
+      "display_name": "Minh",
+      "mo_ta_vi": "Lớp 6 yếu vòng lặp (kịch bản đinh I1): quiz 1/4 đúng 210s/câu → R1 chèn 🟢 bt_vonglap_cungco_03 → sai 2 lần → R2 video giảng lại kiểu khác (xếp hàng chào cờ) → làm lại đúng 3/4, mastery 0.28→0.52 → quay lộ trình chuẩn 🟡 (KHÔNG nhảy sang hàm vì < 0.6)",
+      "expected_rule_at_now": null,
+      "profile_init": {
+        "mastery": { "bien_so": 0.7, "dieu_kien": 0.6, "vong_lap": 0.35, "su_kien_block": 0.7, "thuat_toan": 0.7 },
+        "n_obs": { "bien_so": 8, "dieu_kien": 7, "vong_lap": 6, "su_kien_block": 8, "thuat_toan": 8 },
+        "completed_lessons": ["ct-thinking", "blockly-basics"],
+        "pace_sec_per_unit": 112,
+        "streak_days": 5,
+        "pref_format": "video",
+        "grade": 6,
+        "goal_vi": "Làm một trò chơi nhỏ tặng em gái",
+        "placement_done": true
+      },
+      "events": [
+        {
+          "offset_minutes": 0,
+          "type": "login",
+          "payload": {},
+          "expected_rule": null,
+          "ghi_chu": "M1 — 'Hôm nay của em' hiện đúng MỘT bài: Vòng lặp lần 2 🟡"
+        },
+        {
+          "offset_minutes": 5,
+          "type": "video_done",
+          "payload": { "lesson_id": "blockly-loops", "videos_watched": 4 },
+          "expected_rule": null,
+          "ghi_chu": "M2 — xem 4 video ngắn"
+        },
+        {
+          "offset_minutes": 25,
+          "type": "quiz_submit",
+          "payload": {
+            "lesson_id": "blockly-loops",
+            "skill": "vong_lap",
+            "n_correct": 1,
+            "n_total": 4,
+            "avg_time_per_q_sec": 210,
+            "standard_time_per_q_sec": 90
+          },
+          "expected_rule": null,
+          "ghi_chu": "M3 — quiz xen giữa 4 câu: 1/4 đúng, 210s/câu (lớp trung bình 90s)"
+        },
+        {
+          "offset_minutes": 26,
+          "type": "quiz_result",
+          "payload": {
+            "lesson_id": "blockly-loops",
+            "skill": "vong_lap",
+            "mastery_before": 0.35,
+            "mastery_after": 0.28,
+            "quiz_score": "1/4",
+            "avg_time_per_q": "210s"
+          },
+          "expected_rule": "R1_mastery_thap",
+          "ghi_chu": "M4 — mastery 0.35→0.28 → R1 đề xuất bt_vonglap_cungco_03 🟢 (chia 12 viên kẹo cho 4 bạn)"
+        },
+        {
+          "offset_minutes": 32,
+          "type": "code_submit",
+          "payload": {
+            "lesson_id": "blockly-loops-practice",
+            "content_id": "bt_vonglap_cungco_03",
+            "skill": "vong_lap",
+            "attempt": 1,
+            "correct": false,
+            "hint_tier": 1
+          },
+          "expected_rule": null,
+          "ghi_chu": "M6 — sai lần 1 → gợi ý tầng 1 soạn sẵn: 'Đếm xem vòng lặp của em chạy mấy lần?'"
+        },
+        {
+          "offset_minutes": 38,
+          "type": "code_submit",
+          "payload": {
+            "lesson_id": "blockly-loops-practice",
+            "content_id": "bt_vonglap_cungco_03",
+            "skill": "vong_lap",
+            "attempt": 2,
+            "correct": false,
+            "hint_tier": 2
+          },
+          "expected_rule": "R2_sai_lien_tiep",
+          "ghi_chu": "M6 — sai lần 2 cùng skill trong buổi → R2: video 2 phút giảng lại BẰNG CÁCH KHÁC (xếp hàng chào cờ thay vì chia kẹo)"
+        },
+        {
+          "offset_minutes": 44,
+          "type": "video_done",
+          "payload": { "lesson_id": "blockly-loops-practice", "content_id": "video_vonglap_xephang_chaoco_01" },
+          "expected_rule": null,
+          "ghi_chu": "Xem video giảng lại kiểu xếp hàng chào cờ"
+        },
+        {
+          "offset_minutes": 50,
+          "type": "quiz_submit",
+          "payload": {
+            "lesson_id": "blockly-loops-practice",
+            "skill": "vong_lap",
+            "n_correct": 3,
+            "n_total": 4,
+            "avg_time_per_q_sec": 95,
+            "standard_time_per_q_sec": 90,
+            "retry_variant": true
+          },
+          "expected_rule": null,
+          "ghi_chu": "M7 — làm lại PHIÊN BẢN KHÁC cùng skill → đúng 3/4"
+        },
+        {
+          "offset_minutes": 51,
+          "type": "quiz_result",
+          "payload": {
+            "lesson_id": "blockly-loops-practice",
+            "skill": "vong_lap",
+            "mastery_before": 0.28,
+            "mastery_after": 0.52,
+            "quiz_score": "3/4",
+            "xp_awarded": 15,
+            "badge": "khong_bo_cuoc"
+          },
+          "expected_rule": null,
+          "ghi_chu": "M7–M8 — mastery 0.28→0.52, +15 XP, huy hiệu 'Không bỏ cuộc'; quay lộ trình chuẩn 🟡, KHÔNG nhảy sang hàm (chưa chạm 0.6)"
+        }
+      ]
+    },
+    "lan": {
+      "student_uid": "hs_lan",
+      "display_name": "Lan",
+      "mo_ta_vi": "Lớp 7 học nhanh dễ chán: quiz 4/4 đúng 38s/câu (nhanh gấp đôi chuẩn) → R3 học vượt bt_hoavan_thuthach_01 🔴 → block 3 bài liền đúng ngay lần đầu → R10 bài cầu nối block + Python",
+      "expected_rule_at_now": "R10_cau_noi_block_python",
+      "profile_init": {
+        "mastery": { "bien_so": 0.86, "dieu_kien": 0.88, "vong_lap": 0.9, "vong_lap_long": 0.88 },
+        "n_obs": { "bien_so": 10, "dieu_kien": 9, "vong_lap": 12, "vong_lap_long": 8 },
+        "pace_sec_per_unit": 56,
+        "streak_days": 12,
+        "pref_format": "slide",
+        "grade": 7,
+        "goal_vi": "Làm trang web chia sẻ truyện tự viết",
+        "placement_done": true
+      },
+      "events": [
+        {
+          "offset_minutes": 0,
+          "type": "login",
+          "payload": {},
+          "expected_rule": null,
+          "ghi_chu": "Cùng bài vòng lặp lồng nhau — Lan nhận 🔴 vẽ hoa văn gạch bông (Minh nhận 🟢 chia kẹo)"
+        },
+        {
+          "offset_minutes": 15,
+          "type": "quiz_submit",
+          "payload": {
+            "lesson_id": "blockly-loops",
+            "skill": "vong_lap_long",
+            "score": "4/4",
+            "correct": 4,
+            "total": 4,
+            "avg_time_per_q_sec": 38,
+            "class_avg_sec": 76
+          },
+          "expected_rule": null,
+          "ghi_chu": "Quiz 4/4 đúng, 38s/câu — nhanh gấp đôi chuẩn"
+        },
+        {
+          "offset_minutes": 16,
+          "type": "quiz_result",
+          "payload": {
+            "lesson_id": "blockly-loops",
+            "skill": "vong_lap_long",
+            "mastery_before": 0.88,
+            "mastery_after": 0.91,
+            "quiz_score": "4/4",
+            "avg_time_per_q": "38s"
+          },
+          "expected_rule": "R3_hoc_vuot",
+          "ghi_chu": "R3 học vượt: bt_hoavan_thuthach_01 🔴, cụm kế mở khóa sớm, bài đầu cụm đánh dấu 'ôn nhanh 5 phút'"
+        },
+        {
+          "offset_minutes": 25,
+          "type": "code_submit",
+          "payload": { "lesson_id": "blockly-loops", "mode": "block", "first_try_correct": true, "content_id": "bt_hoavan_thuthach_01" },
+          "expected_rule": null,
+          "ghi_chu": "Block bài 1 — đúng ngay lần đầu"
+        },
+        {
+          "offset_minutes": 35,
+          "type": "code_submit",
+          "payload": { "lesson_id": "blockly-logic", "mode": "block", "first_try_correct": true },
+          "expected_rule": null,
+          "ghi_chu": "Block bài 2 — đúng ngay lần đầu"
+        },
+        {
+          "offset_minutes": 45,
+          "type": "code_submit",
+          "payload": { "lesson_id": "blockly-data", "mode": "block", "first_try_correct": true },
+          "expected_rule": "R10_cau_noi_block_python",
+          "ghi_chu": "Block bài 3 liền đúng ngay lần đầu → R10: bài cầu nối — cùng bài toán giải bằng block VÀ Python; giữ chân: gợi ý vai 'trợ giảng của lớp'"
+        }
+      ]
+    },
+    "tuan": {
+      "student_uid": "hs_tuan",
+      "display_name": "Tuấn",
+      "mo_ta_vi": "Lớp 8 vào giữa khóa (trễ 4 tuần) & mất gốc: placement bien_so 0.3, dieu_kien TRỐNG ('Em chưa học phần này') → lộ trình đuổi kịp bài ngắn nhất giọng 'anh lớn'; sau 2 tuần học đều mastery nền vẫn < 0.6 → R7b máy dừng, GV trao đổi kèm bảng kỹ năng còn hổng",
+      "expected_rule_at_now": "R7b_nguy_co_bo_hoc",
+      "profile_init": {
+        "mastery": { "bien_so": 0.3, "thuat_toan": 0.45 },
+        "n_obs": { "bien_so": 8, "thuat_toan": 6 },
+        "skill_gaps": ["dieu_kien"],
+        "pace_sec_per_unit": 120,
+        "streak_days": 14,
+        "pref_format": "slide",
+        "grade": 8,
+        "goal_vi": "Theo kịp các bạn trong lớp",
+        "placement_done": true,
+        "joined_late_weeks": 4,
+        "catchup_started_days_ago": 15
+      },
+      "events": [
+        {
+          "offset_minutes": -21600,
+          "type": "placement_done",
+          "payload": {
+            "mastery_init": { "bien_so": 0.3 },
+            "skill_gaps": ["dieu_kien"],
+            "skipped_as_unknown": ["dieu_kien"]
+          },
+          "expected_rule": null,
+          "ghi_chu": "T1 — 15 ngày trước: placement phát hiện hổng nền + vào trễ 4 tuần → mô-đun đuổi kịp (T5: cờ 🟠 'Tuấn đang chạy mô-đun đuổi kịp — để mắt')"
+        },
+        {
+          "offset_minutes": -20160,
+          "type": "lesson_done",
+          "payload": { "lesson_id": "blockly-basics", "catchup": true, "format": "video_2p_quiz_2c" },
+          "expected_rule": null,
+          "ghi_chu": "T2 — bài nền dạng NGẮN NHẤT, giọng ví dụ 'anh lớn' (tiền tiêu vặt, chỉ số game)"
+        },
+        {
+          "offset_minutes": -10080,
+          "type": "lesson_done",
+          "payload": { "lesson_id": "blockly-loops", "catchup": true, "format": "video_2p_quiz_2c" },
+          "expected_rule": null,
+          "ghi_chu": "Học đều tuần 1–2 của mô-đun đuổi kịp"
+        },
+        {
+          "offset_minutes": -1440,
+          "type": "quiz_submit",
+          "payload": { "lesson_id": "blockly-data", "skill": "bien_so", "score": "2/4", "correct": 2, "total": 4, "avg_time_per_q_sec": 130 },
+          "expected_rule": null,
+          "ghi_chu": "Quiz nền hôm qua — vẫn chưa vững"
+        },
+        {
+          "offset_minutes": -1439,
+          "type": "quiz_result",
+          "payload": { "lesson_id": "blockly-data", "skill": "bien_so", "mastery_before": 0.42, "mastery_after": 0.45, "quiz_score": "2/4" },
+          "expected_rule": null,
+          "ghi_chu": "Mastery nền bien_so mới 0.45"
+        },
+        {
+          "offset_minutes": 0,
+          "type": "login",
+          "payload": {},
+          "expected_rule": "R7b_nguy_co_bo_hoc",
+          "ghi_chu": "T6' — quá 2 tuần đuổi kịp, mastery nền < 0.6 dù học đều → R7b: máy dừng tự xử, GV trao đổi trực tiếp kèm bảng kỹ năng còn hổng"
+        }
+      ]
+    },
+    "ha": {
+      "student_uid": "hs_ha",
+      "display_name": "Hà",
+      "mo_ta_vi": "Lớp 6 chăm nhưng sắp bỏ cuộc: streak 21 ngày, mastery ổn 0.6–0.7; tuần 4 bỏ ngang 2 bài + 3 ngày không đăng nhập → R6 nhiệm vụ 10 phút + bảo lưu streak + cờ 🟠 (máy phân biệt ĐUỐI SỨC với HỔNG KIẾN THỨC — không giao bài củng cố vô nghĩa); nếu không quay lại trong 4 ngày nữa → R7",
+      "expected_rule_at_now": "R6_vang_3_ngay",
+      "profile_init": {
+        "mastery": { "bien_so": 0.68, "dieu_kien": 0.65, "vong_lap": 0.7 },
+        "n_obs": { "bien_so": 9, "dieu_kien": 8, "vong_lap": 10 },
+        "pace_sec_per_unit": 90,
+        "streak_days": 21,
+        "pref_format": "video",
+        "grade": 6,
+        "goal_vi": "Làm mô hình STEM tái chế",
+        "placement_done": true
+      },
+      "events": [
+        {
+          "offset_minutes": -7200,
+          "type": "lesson_abandon",
+          "payload": { "lesson_id": "blockly-data", "progress_pct": 60 },
+          "expected_rule": null,
+          "ghi_chu": "H1 — tuần 4: bỏ ngang bài thứ nhất (5 ngày trước)"
+        },
+        {
+          "offset_minutes": -5760,
+          "type": "lesson_abandon",
+          "payload": { "lesson_id": "blockly-data", "progress_pct": 45 },
+          "expected_rule": null,
+          "ghi_chu": "H1 — bỏ ngang bài thứ hai (4 ngày trước)"
+        },
+        {
+          "offset_minutes": -4320,
+          "type": "login",
+          "payload": {},
+          "expected_rule": null,
+          "ghi_chu": "H2 — lần hoạt động CUỐI: 3 ngày trước now → tại now R6 kích hoạt: nhiệm vụ 10 phút + 'Chuỗi 21 ngày của em vẫn được bảo lưu 🔥' + cờ 🟠 dashboard ('gãy streak sau 21 ngày — khả năng nguyên nhân NGOÀI học tập')"
+        }
+      ]
+    }
+  }
+}

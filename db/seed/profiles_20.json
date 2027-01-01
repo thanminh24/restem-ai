@@ -1,0 +1,388 @@
+{
+  "_meta": {
+    "nguon": "specs/refs/demo-script.md §3 (phân bố 20 hồ sơ mẫu) + specs/refs/rules-r0-r12.md §6 (persona) + specs/p2-personalization/spec.md (schema learner_profiles)",
+    "phan_bo": {
+      "dac_ta_nguyen_van": "Minh (vong_lap 0.35, bien_so 0.7, dieu_kien 0.6, 0.8× chuẩn) · Lan (0.88, 1.6×) · 1 hồ sơ trống dữ liệu · 2 hồ sơ bỏ ngang · 1 hồ sơ vắng 3+ ngày",
+      "tu_dung_14": "2 hồ sơ trống dữ liệu · 1 vào trễ 4 tuần (kiểu Tuấn, R7b) · còn lại trải mastery 0.2–0.9, pace nhanh/chậm, pref_format lẫn video/slide, grade 6–9"
+    },
+    "quy_uoc": [
+      "pace chuẩn ≈ 90 giây/đơn vị (thời gian trung bình lớp cho 1 câu quiz — demo-script: Minh 210s vs 90s chuẩn). pace_sec_per_unit = 90 / hệ_số_tốc_độ (0.8× → 112; 1.6× → 56).",
+      "Trường *_days_ago là SỐ NGÀY TRƯƠNG ĐỐI so với lúc seed — emulator_seed.py đổi thành timestamp ISO (qua backend.shared.timeutil) để hồ sơ 'vắng 3 ngày' luôn đúng 3 ngày tại thời điểm demo. null = chưa từng hoạt động (bỏ field).",
+      "Trường mở rộng engine CÓ THỂ đọc (không bắt buộc): skill_gaps (bấm 'Em chưa học phần này'), format_stats (R8), skill_last_practiced_days_ago → skill_last_practiced_at (R12), joined_late_weeks + catchup_started_days_ago → catchup_started_at (R7b).",
+      "expected_rule/note_vi chỉ để thuyết minh demo & kiểm chứng — emulator_seed KHÔNG ghi 2 field này vào learner_profiles.",
+      "events[] (nếu có) được emulator_seed ghi thêm vào collection events (append-only, field student_uid + at ISO) — nuôi các rule cần chuỗi sự kiện (R4/R5/R10)."
+    ]
+  },
+  "profiles": [
+    {
+      "uid": "hs_minh",
+      "display_name": "Minh",
+      "note_vi": "ĐẶC TẢ demo-script — kịch bản đinh I1: lớp 6 yếu vòng lặp, chạy chuỗi R1 → R2 → quay về 🟡 qua injector",
+      "expected_rule": "R1_mastery_thap",
+      "profile": {
+        "mastery": { "bien_so": 0.7, "dieu_kien": 0.6, "vong_lap": 0.35 },
+        "n_obs": { "bien_so": 8, "dieu_kien": 7, "vong_lap": 6 },
+        "pace_sec_per_unit": 112,
+        "streak_days": 5,
+        "last_active_days_ago": 0,
+        "pref_format": "video",
+        "grade": 6,
+        "goal_vi": "Làm một trò chơi nhỏ tặng em gái",
+        "placement_done": true
+      }
+    },
+    {
+      "uid": "hs_lan",
+      "display_name": "Lan",
+      "note_vi": "ĐẶC TẢ demo-script — kịch bản dự phòng: lớp 7 học nhanh dễ chán, mastery 0.88, tốc độ 1.6× chuẩn",
+      "expected_rule": "R3_hoc_vuot",
+      "profile": {
+        "mastery": { "bien_so": 0.86, "dieu_kien": 0.88, "vong_lap": 0.9, "vong_lap_long": 0.88 },
+        "n_obs": { "bien_so": 10, "dieu_kien": 9, "vong_lap": 12, "vong_lap_long": 8 },
+        "pace_sec_per_unit": 56,
+        "streak_days": 12,
+        "last_active_days_ago": 0,
+        "pref_format": "slide",
+        "grade": 7,
+        "goal_vi": "Làm trang web chia sẻ truyện tự viết",
+        "placement_done": true
+      }
+    },
+    {
+      "uid": "hs_trong_1",
+      "display_name": "Học sinh mới 1",
+      "note_vi": "ĐẶC TẢ demo-script — hồ sơ TRỐNG dữ liệu (mới vào lớp): không đoán mò, rơi về lộ trình chuẩn 🟡",
+      "expected_rule": "R11_du_lieu_thieu_fallback",
+      "profile": {
+        "mastery": {},
+        "n_obs": {},
+        "streak_days": 0,
+        "last_active_days_ago": null,
+        "pref_format": "video",
+        "grade": 6,
+        "goal_vi": "",
+        "placement_done": false
+      }
+    },
+    {
+      "uid": "hs_bo_ngang_1",
+      "display_name": "Học sinh bỏ ngang 1",
+      "note_vi": "ĐẶC TẢ demo-script — bỏ ngang BÀI 2 lần liên tiếp → phiên bản ngắn nhất làm 'mồi' quay lại",
+      "expected_rule": "R5_toc_do_nhanh",
+      "profile": {
+        "mastery": { "dieu_kien": 0.55, "vong_lap": 0.5 },
+        "n_obs": { "dieu_kien": 7, "vong_lap": 6 },
+        "pace_sec_per_unit": 100,
+        "streak_days": 2,
+        "last_active_days_ago": 0,
+        "pref_format": "video",
+        "grade": 7,
+        "goal_vi": "Làm game đơn giản",
+        "placement_done": true
+      },
+      "events": [
+        { "days_ago": 1, "type": "lesson_abandon", "payload": { "lesson_id": "blockly-logic", "progress_pct": 40 } },
+        { "days_ago": 0.1, "type": "lesson_abandon", "payload": { "lesson_id": "blockly-logic", "progress_pct": 25 } }
+      ]
+    },
+    {
+      "uid": "hs_bo_ngang_2",
+      "display_name": "Học sinh bỏ ngang 2",
+      "note_vi": "ĐẶC TẢ demo-script — bỏ ngang QUIZ giữa chừng 2 lần liên tiếp",
+      "expected_rule": "R5_toc_do_nhanh",
+      "profile": {
+        "mastery": { "bien_so": 0.6, "nhap_xuat": 0.58 },
+        "n_obs": { "bien_so": 8, "nhap_xuat": 6 },
+        "pace_sec_per_unit": 95,
+        "streak_days": 1,
+        "last_active_days_ago": 0,
+        "pref_format": "slide",
+        "grade": 8,
+        "goal_vi": "Tự động hoá bảng điểm bằng Python",
+        "placement_done": true
+      },
+      "events": [
+        { "days_ago": 0.5, "type": "lesson_abandon", "payload": { "lesson_id": "py-vars", "during": "quiz", "progress_pct": 50 } },
+        { "days_ago": 0.05, "type": "lesson_abandon", "payload": { "lesson_id": "py-vars", "during": "quiz", "progress_pct": 30 } }
+      ]
+    },
+    {
+      "uid": "hs_ha",
+      "display_name": "Hà",
+      "note_vi": "ĐẶC TẢ demo-script — vắng 3+ ngày (persona Hà §6.4): mastery ổn 0.6–0.7, streak 21 ngày trước khi gãy → nhiệm vụ 10 phút + cờ 🟠, KHÔNG giao bài củng cố vô nghĩa",
+      "expected_rule": "R6_vang_3_ngay",
+      "profile": {
+        "mastery": { "bien_so": 0.68, "dieu_kien": 0.65, "vong_lap": 0.7 },
+        "n_obs": { "bien_so": 9, "dieu_kien": 8, "vong_lap": 10 },
+        "pace_sec_per_unit": 90,
+        "streak_days": 21,
+        "last_active_days_ago": 3,
+        "pref_format": "video",
+        "grade": 6,
+        "goal_vi": "Làm mô hình STEM tái chế",
+        "placement_done": true
+      },
+      "events": [
+        { "days_ago": 5, "type": "lesson_abandon", "payload": { "lesson_id": "blockly-data", "progress_pct": 60 } },
+        { "days_ago": 4, "type": "lesson_abandon", "payload": { "lesson_id": "blockly-data", "progress_pct": 45 } },
+        { "days_ago": 3, "type": "login", "payload": {} }
+      ]
+    },
+    {
+      "uid": "hs_trong_2",
+      "display_name": "Học sinh mới 2",
+      "note_vi": "Tự dựng — hồ sơ trống dữ liệu thứ 2 (chưa làm placement)",
+      "expected_rule": "R11_du_lieu_thieu_fallback",
+      "profile": {
+        "mastery": {},
+        "n_obs": {},
+        "streak_days": 0,
+        "last_active_days_ago": null,
+        "pref_format": "slide",
+        "grade": 8,
+        "goal_vi": "",
+        "placement_done": false
+      }
+    },
+    {
+      "uid": "hs_trong_3",
+      "display_name": "Học sinh mới 3",
+      "note_vi": "Tự dựng — hồ sơ trống dữ liệu thứ 3 (đã đăng nhập 1 lần, chưa học gì)",
+      "expected_rule": "R11_du_lieu_thieu_fallback",
+      "profile": {
+        "mastery": {},
+        "n_obs": {},
+        "streak_days": 0,
+        "last_active_days_ago": 1,
+        "pref_format": "video",
+        "grade": 9,
+        "goal_vi": "",
+        "placement_done": false
+      },
+      "events": [
+        { "days_ago": 1, "type": "login", "payload": {} }
+      ]
+    },
+    {
+      "uid": "hs_tuan",
+      "display_name": "Tuấn",
+      "note_vi": "Tự dựng theo persona Tuấn §6.3 — vào trễ 4 tuần, mất gốc: bien_so 0.3, dieu_kien TRỐNG ('Em chưa học phần này'), mô-đun đuổi kịp đã chạy 15 ngày mà nền < 0.6",
+      "expected_rule": "R7b_nguy_co_bo_hoc",
+      "profile": {
+        "mastery": { "bien_so": 0.3, "thuat_toan": 0.45 },
+        "n_obs": { "bien_so": 8, "thuat_toan": 6 },
+        "skill_gaps": ["dieu_kien"],
+        "pace_sec_per_unit": 120,
+        "streak_days": 14,
+        "last_active_days_ago": 0,
+        "pref_format": "slide",
+        "grade": 8,
+        "goal_vi": "Theo kịp các bạn trong lớp",
+        "placement_done": true,
+        "joined_late_weeks": 4,
+        "catchup_started_days_ago": 15
+      }
+    },
+    {
+      "uid": "hs_vang_7",
+      "display_name": "Học sinh vắng dài",
+      "note_vi": "Tự dựng — 8 ngày không đăng nhập → cờ 🔴 dropout, máy ngừng tự xử lý",
+      "expected_rule": "R7_vang_7_ngay",
+      "profile": {
+        "mastery": { "bien_so": 0.52, "dieu_kien": 0.48 },
+        "n_obs": { "bien_so": 7, "dieu_kien": 6 },
+        "pace_sec_per_unit": 105,
+        "streak_days": 0,
+        "last_active_days_ago": 8,
+        "pref_format": "video",
+        "grade": 7,
+        "goal_vi": "Làm game cùng bạn thân",
+        "placement_done": true
+      }
+    },
+    {
+      "uid": "hs_cham_dung",
+      "display_name": "Học sinh chậm mà chắc",
+      "note_vi": "Tự dựng — đúng hết quiz nhưng chậm hơn 2× chuẩn → giữ 🟡 + bài luyện tốc độ trò chơi, KHÔNG đẩy 🔴",
+      "expected_rule": "R4_toc_do_cham",
+      "profile": {
+        "mastery": { "dieu_kien": 0.62, "vong_lap": 0.6 },
+        "n_obs": { "dieu_kien": 8, "vong_lap": 7 },
+        "pace_sec_per_unit": 190,
+        "streak_days": 6,
+        "last_active_days_ago": 0,
+        "pref_format": "slide",
+        "grade": 6,
+        "goal_vi": "Hiểu chắc từng bài",
+        "placement_done": true
+      },
+      "events": [
+        {
+          "days_ago": 0.02,
+          "type": "quiz_submit",
+          "payload": { "lesson_id": "blockly-logic", "skill": "dieu_kien", "score": "4/4", "correct": 4, "total": 4, "avg_time_per_q_sec": 200 }
+        }
+      ]
+    },
+    {
+      "uid": "hs_dao_hinh_thuc",
+      "display_name": "Học sinh mê đọc",
+      "note_vi": "Tự dựng — hoàn thành video < 50% nhưng đọc slide đủ → đảo hình thức mặc định",
+      "expected_rule": "R8_le_ch_giai_dap",
+      "profile": {
+        "mastery": { "ham": 0.6, "vong_lap": 0.64 },
+        "n_obs": { "ham": 7, "vong_lap": 9 },
+        "pace_sec_per_unit": 85,
+        "streak_days": 4,
+        "last_active_days_ago": 0,
+        "pref_format": "video",
+        "format_stats": { "video_completion": 0.35, "slide_completion": 0.92 },
+        "grade": 9,
+        "goal_vi": "Viết chương trình quản lý tủ sách",
+        "placement_done": true
+      }
+    },
+    {
+      "uid": "hs_cau_noi",
+      "display_name": "Học sinh block thành thạo",
+      "note_vi": "Tự dựng — block code 3 bài liền đúng ngay lần đầu → bài cầu nối block + Python",
+      "expected_rule": "R10_cau_noi_block_python",
+      "profile": {
+        "mastery": { "su_kien_block": 0.8, "vong_lap": 0.75, "dieu_kien": 0.72 },
+        "n_obs": { "su_kien_block": 9, "vong_lap": 8, "dieu_kien": 7 },
+        "pace_sec_per_unit": 75,
+        "streak_days": 9,
+        "last_active_days_ago": 0,
+        "pref_format": "video",
+        "grade": 6,
+        "goal_vi": "Chuyển từ block sang Python",
+        "placement_done": true
+      },
+      "events": [
+        { "days_ago": 0.3, "type": "code_submit", "payload": { "lesson_id": "blockly-loops", "mode": "block", "first_try_correct": true } },
+        { "days_ago": 0.2, "type": "code_submit", "payload": { "lesson_id": "blockly-logic", "mode": "block", "first_try_correct": true } },
+        { "days_ago": 0.1, "type": "code_submit", "payload": { "lesson_id": "blockly-data", "mode": "block", "first_try_correct": true } }
+      ]
+    },
+    {
+      "uid": "hs_on_quen",
+      "display_name": "Học sinh lâu chưa ôn",
+      "note_vi": "Tự dựng — vong_lap 0.72 (≥ 0.6) nhưng 16 ngày không luyện → quiz ôn 2 câu (đường cong quên)",
+      "expected_rule": "R12_quen_kien_thuc",
+      "profile": {
+        "mastery": { "vong_lap": 0.72, "dieu_kien": 0.66 },
+        "n_obs": { "vong_lap": 9, "dieu_kien": 8 },
+        "skill_last_practiced_days_ago": { "vong_lap": 16, "dieu_kien": 2 },
+        "pace_sec_per_unit": 88,
+        "streak_days": 3,
+        "last_active_days_ago": 0,
+        "pref_format": "slide",
+        "grade": 7,
+        "goal_vi": "Ôn chắc để thi học kỳ",
+        "placement_done": true
+      }
+    },
+    {
+      "uid": "hs_binh_thuong_1",
+      "display_name": "Học sinh nhịp chuẩn 1",
+      "note_vi": "Tự dựng — hồ sơ 🟡 bình thường để log không toàn cảnh báo",
+      "expected_rule": "R11_du_lieu_thieu_fallback",
+      "profile": {
+        "mastery": { "bien_so": 0.58, "dieu_kien": 0.55, "vong_lap": 0.6 },
+        "n_obs": { "bien_so": 8, "dieu_kien": 7, "vong_lap": 8 },
+        "pace_sec_per_unit": 95,
+        "streak_days": 7,
+        "last_active_days_ago": 0,
+        "pref_format": "video",
+        "grade": 6,
+        "goal_vi": "Làm hoạt hình bằng block",
+        "placement_done": true
+      }
+    },
+    {
+      "uid": "hs_binh_thuong_2",
+      "display_name": "Học sinh nhịp chuẩn 2",
+      "note_vi": "Tự dựng — hồ sơ 🟡 bình thường thứ 2",
+      "expected_rule": "R11_du_lieu_thieu_fallback",
+      "profile": {
+        "mastery": { "nhap_xuat": 0.5, "bien_so": 0.52 },
+        "n_obs": { "nhap_xuat": 7, "bien_so": 6 },
+        "pace_sec_per_unit": 100,
+        "streak_days": 2,
+        "last_active_days_ago": 1,
+        "pref_format": "slide",
+        "grade": 7,
+        "goal_vi": "Viết chương trình tính điểm trung bình",
+        "placement_done": true
+      }
+    },
+    {
+      "uid": "hs_kha",
+      "display_name": "Học sinh khá",
+      "note_vi": "Tự dựng — mastery 0.75, nhanh hơn chuẩn một chút nhưng chưa chạm ngưỡng R3 (0.85)",
+      "expected_rule": "R11_du_lieu_thieu_fallback",
+      "profile": {
+        "mastery": { "dieu_kien": 0.75, "vong_lap": 0.74, "ham": 0.7 },
+        "n_obs": { "dieu_kien": 10, "vong_lap": 9, "ham": 6 },
+        "pace_sec_per_unit": 70,
+        "streak_days": 10,
+        "last_active_days_ago": 0,
+        "pref_format": "slide",
+        "grade": 8,
+        "goal_vi": "Làm web nhỏ giới thiệu trường",
+        "placement_done": true
+      }
+    },
+    {
+      "uid": "hs_yeu",
+      "display_name": "Học sinh cần củng cố",
+      "note_vi": "Tự dựng — mastery vong_lap 0.22 với n_obs 7 (≥ 6) → chèn bài 🟢 củng cố",
+      "expected_rule": "R1_mastery_thap",
+      "profile": {
+        "mastery": { "vong_lap": 0.22, "dieu_kien": 0.3, "bien_so": 0.42 },
+        "n_obs": { "vong_lap": 7, "dieu_kien": 6, "bien_so": 8 },
+        "pace_sec_per_unit": 150,
+        "streak_days": 3,
+        "last_active_days_ago": 0,
+        "pref_format": "slide",
+        "grade": 9,
+        "goal_vi": "Không bị hổng kiến thức nền",
+        "placement_done": true
+      }
+    },
+    {
+      "uid": "hs_gioi",
+      "display_name": "Học sinh vững vàng",
+      "note_vi": "Tự dựng — mastery 0.9, tốc độ 1.8× chuẩn → ứng viên học vượt như Lan",
+      "expected_rule": "R3_hoc_vuot",
+      "profile": {
+        "mastery": { "vong_lap": 0.9, "ham": 0.87, "danh_sach": 0.88 },
+        "n_obs": { "vong_lap": 12, "ham": 9, "danh_sach": 8 },
+        "pace_sec_per_unit": 50,
+        "streak_days": 15,
+        "last_active_days_ago": 0,
+        "pref_format": "video",
+        "grade": 9,
+        "goal_vi": "Thi học sinh giỏi Tin",
+        "placement_done": true
+      }
+    },
+    {
+      "uid": "hs_moi_kha",
+      "display_name": "Học sinh giai đoạn placement kéo dài",
+      "note_vi": "Tự dựng — n_obs < 6 mọi skill: rule lớn bị chặn, ưu tiên lộ trình 🟡 (1–2 buổi đầu = placement kéo dài)",
+      "expected_rule": "R11_du_lieu_thieu_fallback",
+      "profile": {
+        "mastery": { "bien_so": 0.45, "nhap_xuat": 0.48 },
+        "n_obs": { "bien_so": 3, "nhap_xuat": 2 },
+        "pace_sec_per_unit": 90,
+        "streak_days": 1,
+        "last_active_days_ago": 0,
+        "pref_format": "video",
+        "grade": 8,
+        "goal_vi": "Làm quen lập trình",
+        "placement_done": true
+      }
+    }
+  ]
+}

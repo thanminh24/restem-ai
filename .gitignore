@@ -1,0 +1,71 @@
+# Secrets / credentials — never commit these
+.env
+.env.local
+.env.*.local
+*.env
+!.env.example
+*-service-account.json
+*-sa.json
+service-account*.json
+serviceAccountKey.json
+firebase-adminsdk*.json
+*.credentials.json
+# Local Admin SDK JSON restored outside git (docker bind-mount source)
+secrets/
+backend/firebase-service-account.json
+# Belt-and-suspenders: never accidentally add a real env dump
+.env.bak
+.env.backup
+.env.*.backup
+.env.production
+.env.staging
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+.hypothesis/
+
+# Node / frontend
+node_modules/
+.next/
+dist/
+.cache/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local archives — kept on disk for reference, not versioned
+archive/
+
+# Working notes and drafts — local only
+specs/
+references/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+.agents/*
+.claude/*
+.codex/*
+.pytest_cache/*
+node_modules/*
+.tests/*
+.test-results/*
+.tools/*
+plans/*
+db/firestore-debug.log
+firestore-debug.log
+firebase-debug.log
+*-debug.log

@@ -1,0 +1,467 @@
+rules_version = '2';
+
+// =============================================================================
+// ReSTEM AI — Firestore rules v2 (viết mới theo SPEC.md §2.11, P0)
+//
+// Nguyên tắc:
+//   1. Vai trò đọc từ custom claim `request.auth.token.role`
+//      (student | teacher | content | reviewer | admin) — KHÔNG hard-code email.
+//      Token thiếu claim role → coi là student (fallback an toàn nhất).
+//   2. Client KHÔNG BAO GIỜ ghi trực tiếp: mọi write đi qua backend Admin SDK
+//      (Admin SDK bypass rules). Rules này DENY toàn bộ write từ client.
+//   3. Học sinh chỉ thấy nội dung `status == 'published'`; draft/in_review
+//      vô hình ở tầng rules (bất biến I2).
+//   4. `quizzes`/`lectures` legacy chứa answer key → học sinh KHÔNG đọc trực
+//      tiếp; đề bài lấy qua API backend đã strip đáp án.
+//   5. Dữ liệu cá nhân riêng tư mặc định: chính chủ + teacher/admin đọc.
+//   6. Mặc định deny toàn bộ ở cuối file.
+// =============================================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ------------------------------------------------------------------
+    // Helpers vai trò
+    // ------------------------------------------------------------------
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // Token chưa có claim role → mặc định 'student' (fallback an toàn nhất)
+    function userRole() {
+      return request.auth.token.get('role', 'student');
+    }
+
+    function isTeacherOrAdmin() {
+      return signedIn() && userRole() in ['teacher', 'admin'];
+    }
+
+    // Đội nội dung: thấy content_items mọi status (kể cả draft/in_review)
+    function isContentTeam() {
+      return signedIn() && userRole() in ['content', 'reviewer', 'admin'];
+    }
+
+    // Mọi vai KHÔNG phải student (vai thiếu claim bị coi là student)
+    function isElevated() {
+      return signedIn() && userRole() in ['teacher', 'content', 'reviewer', 'admin'];
+    }
+
+    function isAdminRole() {
+      return signedIn() && userRole() == 'admin';
+    }
+
+    function isOwnerUid(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    // Doc cá nhân: khớp chính chủ qua field `userId` hoặc `uid`
+    function ownsDocByUserField() {
+      return signedIn() && (
+        (('userId' in resource.data) && resource.data.userId == request.auth.uid)
+        || (('uid' in resource.data) && resource.data.uid == request.auth.uid)
+      );
+    }
+
+    // P2: events dùng field `student_uid`, recommendation_logs dùng
+    // `student_id` (schema §5.4 nguyên văn) — chính chủ khớp thêm 2 field này
+    function ownsStudentDoc() {
+      return ownsDocByUserField() || (signedIn() && (
+        (('student_uid' in resource.data) && resource.data.student_uid == request.auth.uid)
+        || (('student_id' in resource.data) && resource.data.student_id == request.auth.uid)
+      ));
+    }
+
+    // Legacy — FAIL-CLOSED: vai không-elevated CHỈ đọc được khi doc khai báo
+    // TƯỜNG MINH status=='published' HOẶC isPublic==true. Doc thiếu cả hai
+    // field → DENY (trước đây "thiếu field = cho qua" là lỗ hổng mặc-mở).
+    // Vai elevated (teacher/content/reviewer/admin) thấy hết.
+    function legacyVisibleToViewer() {
+      return isElevated()
+        || ('status' in resource.data && resource.data.status == 'published')
+        || ('isPublic' in resource.data && resource.data.isPublic == true);
+    }
+
+    // ------------------------------------------------------------------
+    // users — riêng tư mặc định; client KHÔNG ghi (role/xp chỉ backend ghi)
+    // ------------------------------------------------------------------
+    match /users/{userId} {
+      allow read: if isOwnerUid(userId) || isTeacherOrAdmin();
+      allow write: if false;
+
+      match /history/{docId} {
+        allow read: if isOwnerUid(userId) || isTeacherOrAdmin();
+        allow write: if false;
+      }
+    }
+
+    // ------------------------------------------------------------------
+    // content_items (schema mới D5) — student/teacher chỉ thấy published;
+    // content/reviewer/admin thấy mọi status; client không ghi
+    // ------------------------------------------------------------------
+    match /content_items/{itemId} {
+      allow read: if isContentTeam()
+        || (signedIn() && resource.data.status == 'published');
+      allow write: if false;
+    }
+
+    // ------------------------------------------------------------------
+    // P1 courses/lessons (schema mới — đè legacy, spec p1 "Seed + rules delta"):
+    // student/teacher CHỈ đọc published; content/reviewer/admin đọc mọi status;
+    // client write DENY (chỉ backend Admin SDK ghi)
+    // ------------------------------------------------------------------
+    match /courses/{courseId} {
+      allow read: if isContentTeam()
+        || (signedIn() && resource.data.status == 'published');
+      allow write: if false;
+    }
+
+    match /lessons/{lessonId} {
+      allow read: if isContentTeam()
+        || (signedIn() && resource.data.status == 'published');
+      allow write: if false;
+    }
+
+    // ------------------------------------------------------------------
+    // P1 server-only TUYỆT ĐỐI — client mọi vai DENY đọc lẫn ghi:
+    //   answer_keys    — đáp án quiz, bất biến "client không bao giờ cầm answer key"
+    //   pipeline_runs  — content/reviewer/admin chỉ xem qua API backend
+    //   render_jobs    — job dựng video, chỉ worker backend đọc/ghi
+    //   llm_cache      — cache content-hash Gemini, chỉ backend
+    // (default deny cuối file đã chặn, khai báo tường minh để chống match
+    //  rộng vô tình mở ra sau này)
+    // ------------------------------------------------------------------
+    match /answer_keys/{itemId} {
+      allow read, write: if false;
+    }
+
+    match /pipeline_runs/{runId} {
+      allow read, write: if false;
+    }
+
+    match /render_jobs/{jobId} {
+      allow read, write: if false;
+    }
+
+    match /llm_cache/{cacheId} {
+      allow read, write: if false;
+    }
+
+    // ------------------------------------------------------------------
+    // Legacy (khóa lại): đọc cần đăng nhập + visibility; write client DENY
+    // ------------------------------------------------------------------
+    match /curricula/{curriculumId} {
+      allow read: if signedIn() && legacyVisibleToViewer();
+      allow write: if false;
+    }
+
+    // ------------------------------------------------------------------
+    // NỘI DUNG CỘNG ĐỒNG (posts + projects) — NGOẠI LỆ DUY NHẤT của nguyên
+    // tắc 2 ("client không bao giờ ghi trực tiếp"). Client được ghi trực tiếp
+    // với các kẹp per-field bên dưới; blast radius = nội dung xã hội do học
+    // sinh tự đăng, không đụng tới điểm/tiến độ/đáp án.
+    //
+    // Khác bản đầu tiên: quyền admin đọc từ claim `role`
+    // (nguyên tắc 1) chứ KHÔNG so email hard-code.
+    //
+    // Doc do `frontend/shared/schema.js` (buildPost/buildProject) dựng:
+    // author_id, status ('approved'|'rejected'), type ('community'|'system'),
+    // is_verified, likes[], executions.
+    // ------------------------------------------------------------------
+
+    function communityOwnedBySelf() {
+      return signedIn() && resource.data.get('author_id', '') == request.auth.uid;
+    }
+
+    function communityCreatingAsSelf() {
+      return signedIn() && request.resource.data.get('author_id', '') == request.auth.uid;
+    }
+
+    // Lúc TẠO: chỉ admin dựng được bài "hệ thống" hoặc gắn tích xanh.
+    // (`resource` chưa tồn tại ở nhánh create nên chỉ soi được doc gửi lên.)
+    function badgeClaimIsHonestOnCreate() {
+      return isAdminRole()
+        || (request.resource.data.get('is_verified', false) == false
+            && request.resource.data.get('type', 'community') != 'system');
+    }
+
+    // Lúc SỬA: soi theo "có ĐỔI không" thay vì "có bằng false không".
+    // Nếu dùng lại điều kiện của nhánh create, bài đã được admin gắn tích xanh
+    // sẽ khoá cứng: mọi lần chủ bài sửa chính tả đều gửi lại is_verified==true
+    // và bị chặn, tức tác giả mất quyền sửa bài của mình sau khi được duyệt.
+    // Ở đây tích xanh và type chỉ cần GIỮ NGUYÊN; admin đổi thì đi nhánh
+    // isAdminRole() ở `allow update`.
+    function badgeClaimUnchanged() {
+      return request.resource.data.get('is_verified', false) == resource.data.get('is_verified', false)
+        && request.resource.data.get('type', 'community') == resource.data.get('type', 'community');
+    }
+
+    // Người dùng thường không tự duyệt / tự gỡ bài của mình, và cũng không
+    // gỡ được cái mác 'rejected' mà admin đã đóng. Phải chặn CẢ HAI chiều:
+    // chỉ chặn chiều đặt TỚI 'rejected' thì tác giả vẫn tự lật bài đã bị gỡ
+    // về 'approved' được, tức là kiểm duyệt bị vô hiệu ngay bởi người bị gỡ.
+    function statusClaimIsHonest() {
+      return isAdminRole()
+        || (request.resource.data.get('status', 'approved') != 'rejected'
+            && resource.data.get('status', 'approved') != 'rejected');
+    }
+
+    // Bật/tắt like: mảng likes mới chỉ được khác mảng cũ đúng ở uid người gọi.
+    function togglesOwnLikeOnly() {
+      return signedIn()
+        && request.resource.data.likes.hasOnly(resource.data.get('likes', []).concat([request.auth.uid]))
+        && resource.data.get('likes', []).hasOnly(request.resource.data.likes.concat([request.auth.uid]));
+    }
+
+    // Bộ đếm "đã làm xong" chỉ được tăng đúng 1 mỗi lần.
+    function incrementsExecutionsByOne() {
+      return signedIn()
+        && request.resource.data.executions == resource.data.get('executions', 0) + 1;
+    }
+
+    function communityChangedKeys() {
+      return request.resource.data.diff(resource.data).affectedKeys();
+    }
+
+    // Hành động xã hội được phép làm trên bài của người khác.
+    function isSocialUpdate() {
+      return (communityChangedKeys().hasOnly(['likes']) && togglesOwnLikeOnly())
+        || (communityChangedKeys().hasOnly(['executions']) && incrementsExecutionsByOne());
+    }
+
+    // Chủ bài sửa nội dung nhưng không tự phong tích xanh, không tự duyệt,
+    // không sang tên bài cho người khác.
+    //
+    // likes/executions bị loại khỏi đường này (chặt hơn
+    // bản đầu tiên): nếu không, tác giả tự nhồi likes trên bài CỦA MÌNH được,
+    // mà feed sắp xếp theo like_count (`shared/schema.js` byPopular) nên đó là
+    // đường leo top thẳng. Hai field đó chỉ đi qua isSocialUpdate, nơi mỗi
+    // người chỉ đụng được đúng like của mình và tăng đếm từng 1.
+    function isOwnerContentUpdate() {
+      return communityOwnedBySelf()
+        && !communityChangedKeys().hasAny(['likes', 'executions'])
+        && badgeClaimUnchanged()
+        && statusClaimIsHonest()
+        && request.resource.data.author_id == resource.data.author_id;
+    }
+
+    // Đọc: vai elevated thấy hết để kiểm duyệt. Vai thường chỉ thấy doc có
+    // status=='approved'. Điều kiện equality này CỐ Ý queryable: frontend phải
+    // gửi `where('status', '==', 'approved')`. Firestore rules không phải bộ
+    // lọc hậu kỳ; điều kiện kiểu `status != rejected` khiến collection query
+    // không chứng minh được mọi kết quả đều hợp lệ và bị từ chối toàn bộ.
+    // Doc legacy thiếu status fail-closed; seed/migration phải chuẩn hoá nó.
+    function communityVisible() {
+      return isElevated()
+        || resource.data.get('status', '') == 'approved';
+    }
+
+    match /posts/{postId} {
+      allow read: if signedIn() && communityVisible();
+      allow create: if communityCreatingAsSelf() && badgeClaimIsHonestOnCreate();
+      allow update: if isAdminRole() || isOwnerContentUpdate() || isSocialUpdate();
+      allow delete: if isAdminRole() || communityOwnedBySelf();
+    }
+
+    match /projects/{projectId} {
+      allow read: if signedIn() && communityVisible();
+      allow create: if communityCreatingAsSelf() && badgeClaimIsHonestOnCreate();
+      allow update: if isAdminRole() || isOwnerContentUpdate() || isSocialUpdate();
+      allow delete: if isAdminRole() || communityOwnedBySelf();
+    }
+
+    // lectures/quizzes legacy chứa answer key → student KHÔNG đọc trực tiếp;
+    // client lấy đề qua API backend đã strip đáp án (mẫu diagnostics)
+    match /lectures/{lectureId} {
+      allow read: if isElevated();
+      allow write: if false;
+    }
+
+    match /quizzes/{quizId} {
+      allow read: if isElevated();
+      allow write: if false;
+    }
+
+    // Legacy cá nhân: chính chủ + teacher/admin đọc; write client DENY
+    match /mastery_scores/{docId} {
+      allow read: if ownsDocByUserField() || isTeacherOrAdmin();
+      allow write: if false;
+    }
+
+    match /progress/{docId} {
+      allow read: if ownsDocByUserField() || isTeacherOrAdmin();
+      allow write: if false;
+    }
+
+    match /diagnostics/{docId} {
+      allow read: if ownsDocByUserField() || isTeacherOrAdmin();
+      allow write: if false;
+    }
+
+    // ------------------------------------------------------------------
+    // Server-only (chỉ backend Admin SDK ghi): mọi write client DENY;
+    // đọc = chính chủ + teacher/admin (P0 đơn giản hóa)
+    // ------------------------------------------------------------------
+    match /events/{eventId} {
+      allow read: if ownsStudentDoc() || isTeacherOrAdmin();
+      allow write: if false;
+    }
+
+    match /recommendation_logs/{logId} {
+      allow read: if ownsStudentDoc() || isTeacherOrAdmin();
+      allow write: if false;
+    }
+
+    // learner_profiles: content team KHÔNG được đọc (chỉ số liệu gộp ẩn danh
+    // qua API); doc id thường = uid học sinh
+    match /learner_profiles/{profileId} {
+      allow read: if isOwnerUid(profileId) || ownsDocByUserField() || isTeacherOrAdmin();
+      allow write: if false;
+    }
+
+    // xp_ledger (P3 — khóa tất định {uid}__{reason}__{ref}, field student_uid):
+    // chính chủ + teacher/admin đọc; write CHỈ backend (XP server-tính,
+    // idempotent — client tự ghi là gian lận)
+    match /xp_ledger/{entryId} {
+      allow read: if ownsStudentDoc() || isTeacherOrAdmin();
+      allow write: if false;
+    }
+
+    // attempts (P3 — bài làm quiz: student_uid, item_id, answers, score_pct):
+    // chính chủ + teacher/admin đọc; content KHÔNG đọc (dữ liệu riêng tư);
+    // MỌI write DENY — chấm điểm/ghi bài làm chỉ backend Admin SDK
+    match /attempts/{attemptId} {
+      allow read: if ownsStudentDoc() || isTeacherOrAdmin();
+      allow write: if false;
+    }
+
+    // review_queue: đội nội dung đọc để duyệt; write chỉ backend
+    match /review_queue/{itemId} {
+      allow read: if isContentTeam();
+      allow write: if false;
+    }
+
+    // rules_config: cấu hình rule engine R0–R12 — CHỈ teacher/admin đọc
+    // (spec P2 "Rules delta": client đọc teacher/admin, write DENY — admin
+    // chỉnh ngưỡng qua API backend, không sửa trực tiếp từ client)
+    match /rules_config/{configId} {
+      allow read: if isTeacherOrAdmin();
+      allow write: if false;
+    }
+
+    // teacher_overrides (P2 — R0): teacher/admin đọc; write CHỈ qua API
+    // backend (POST /reco/override) — client DENY kể cả teacher
+    match /teacher_overrides/{overrideId} {
+      allow read: if isTeacherOrAdmin();
+      allow write: if false;
+    }
+
+    // demo_state (P2 — đồng hồ ảo demo/injector): DENY TUYỆT ĐỐI mọi vai —
+    // chỉ backend Admin SDK đọc/ghi (default deny đã chặn, khai báo tường minh)
+    match /demo_state/{docId} {
+      allow read, write: if false;
+    }
+
+    // ------------------------------------------------------------------
+    // P5 STEM (spec p5-stem "Workstream C" — rules delta)
+    // ------------------------------------------------------------------
+
+    // stem_projects: thư viện dự án STEM (seed C) — mọi user đăng nhập đọc
+    // để chọn dự án; write DENY (chỉ backend Admin SDK seed/ghi)
+    match /stem_projects/{projectId} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+
+    // stem_submissions (bài nộp STEM): chứa vision_feedback_vi ở trạng thái
+    // pending_review CHỈ GV được thấy. Rào an toàn trẻ em: rules DENY read
+    // TUYỆT ĐỐI mọi vai (kể cả chính chủ) — mọi truy cập đi qua API backend
+    // (GET /submissions/mine strip vision khi pending; GET /submissions/pending
+    // chỉ teacher/admin). Write DENY: XP/status/vision chỉ backend ghi.
+    match /stem_submissions/{submissionId} {
+      allow read, write: if false;
+    }
+
+    // feed_posts (feed lớp — tạo khi GV approve): mọi user đăng nhập đọc
+    // (đã strip vision, chỉ còn feedback_vi đã duyệt); write DENY (chỉ backend
+    // Admin SDK tạo khi duyệt).
+    match /feed_posts/{postId} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+
+    // ------------------------------------------------------------------
+    // Cá nhân hóa học tập — client KHÔNG đọc/ghi trực tiếp.
+    //
+    // Frontend trước đây setDoc/addDoc thẳng vào 3 collection này
+    // (`shared/course-engine/index.js`, `detect/main.js`). Các write đó ĐÃ
+    // fail sẵn hôm nay vì cả ba chưa từng có mặt trong rules (default deny) —
+    // khai báo tường minh ở đây để lỗi đọc ra được ý đồ thay vì trông như
+    // thiếu sót. Đường đi đúng: POST /progress và /reco/events, backend chấm
+    // và ghi bằng Admin SDK. Điểm/tiến độ client tự ghi là gian lận.
+    //
+    // Đọc cũng DENY: rollup hiển thị lấy qua API backend, không query thẳng.
+    // ------------------------------------------------------------------
+    match /studentProgress/{docId} {
+      allow read, write: if false;
+    }
+
+    match /placementResults/{docId} {
+      allow read, write: if false;
+    }
+
+    // ladder_scores: điểm do server chấm, làm bằng chứng cho bậc thang nhận
+    // thức. Client ghi được vào đây là tự mở khoá cả thang mà không làm bài.
+    match /ladder_scores/{docId} {
+      allow read, write: if false;
+    }
+
+    match /recommendations/{docId} {
+      allow read, write: if false;
+    }
+
+    // ------------------------------------------------------------------
+    // Giáo án riêng + lớp học — backend-routed. Router ĐÃ CÓ:
+    //   backend/classes/          -> /api/v1/classes
+    //   backend/lesson_projects/  -> /api/v1/lesson-projects
+    //
+    // Khác bản đầu tiên (cho client ghi trực tiếp): ba nhóm
+    // dưới đây có business logic thật cần chạy và test được ở server —
+    // uniqueness mã lớp cần transaction, còn máy trạng thái xin-vào/duyệt/thành
+    // viên không diễn đạt nổi bằng rules. Deny ở đây là ĐÍCH ĐẾN, không phải
+    // trạng thái tạm: client đi qua API, backend ghi bằng Admin SDK.
+    // ------------------------------------------------------------------
+    match /lesson_projects/{projectId} {
+      allow read, write: if false;
+    }
+
+    match /classCodes/{code} {
+      allow read, write: if false;
+    }
+
+    match /classes/{classId} {
+      allow read, write: if false;
+
+      match /{sub=**} {
+        allow read, write: if false;
+      }
+    }
+
+    // emailIndex: bản đầu tiên có collection này làm bảng tra
+    // email -> uid. CỐ Ý không tạo ở đây — mặc định deny cuối file chặn nó.
+    //
+    // Frontend CÓ đụng tới: `login.html` ghi một dòng lúc đăng ký và
+    // `shared/classes.js` (inviteByEmail) đọc để mời học sinh theo email. Cả
+    // hai đường đó ngừng hoạt động theo đúng chủ đích: mời vào lớp đi bằng mã
+    // lớp, còn `inviteByEmail` là code chết cần gỡ. Đổi lại, hệ thống không
+    // giữ bảng email -> uid nào mà client đọc được, nên cũng không có gì để
+    // quét. Cần tra cứu học sinh về sau thì làm endpoint backend có kiểm vai
+    // giáo viên, đừng mở lại bảng email.
+
+    // ------------------------------------------------------------------
+    // MẶC ĐỊNH DENY TOÀN BỘ
+    // ------------------------------------------------------------------
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

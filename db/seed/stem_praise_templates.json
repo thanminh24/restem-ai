@@ -1,0 +1,74 @@
+{
+  "praise_templates": [
+    {
+      "id": "praise_stem_du_vat_lieu",
+      "type": "praise_template",
+      "context": "stem",
+      "status": "published",
+      "origin": "human",
+      "title_vi": "Lời khen: chuẩn bị đủ vật liệu & bắt tay làm",
+      "variant": { "difficulty": "chuan" },
+      "skill": [],
+      "checklist_hint": "du_vat_lieu",
+      "payload": {
+        "text_vi": "Hoan hô em! Em đã gom đủ vật liệu tái chế và bắt tay vào làm — đúng tinh thần của một nhà sáng chế nhí. Biến đồ bỏ đi thành sản phẩm hữu ích là điều thật đáng tự hào."
+      }
+    },
+    {
+      "id": "praise_stem_dung_buoc",
+      "type": "praise_template",
+      "context": "stem",
+      "status": "published",
+      "origin": "human",
+      "title_vi": "Lời khen: làm đúng từng bước, kiên nhẫn",
+      "variant": { "difficulty": "chuan" },
+      "skill": [],
+      "checklist_hint": "dung_buoc",
+      "payload": {
+        "text_vi": "Em làm tốt lắm! Em đã kiên nhẫn làm theo từng bước và hoàn thành sản phẩm của mình. Tinh thần không bỏ cuộc này rất đáng quý, em hãy giữ mãi nhé."
+      }
+    },
+    {
+      "id": "praise_stem_an_toan",
+      "type": "praise_template",
+      "context": "stem",
+      "status": "published",
+      "origin": "human",
+      "title_vi": "Lời khen: chú ý an toàn khi thực hiện",
+      "variant": { "difficulty": "chuan" },
+      "skill": [],
+      "checklist_hint": "an_toan",
+      "payload": {
+        "text_vi": "Giỏi quá em ơi! Em đã cẩn thận và chú ý an toàn trong lúc làm. Một nhà khoa học nhí luôn đặt an toàn lên hàng đầu như em vậy đó."
+      }
+    },
+    {
+      "id": "praise_stem_sang_tao",
+      "type": "praise_template",
+      "context": "stem",
+      "status": "published",
+      "origin": "human",
+      "title_vi": "Lời khen: sáng tạo & bảo vệ môi trường",
+      "variant": { "difficulty": "chuan" },
+      "skill": [],
+      "checklist_hint": "sang_tao",
+      "payload": {
+        "text_vi": "Sản phẩm tái chế của em thật ấn tượng! Em vừa giúp giảm rác thải, vừa học được điều mới. Cứ giữ ngọn lửa tò mò và sáng tạo ấy nhé."
+      }
+    },
+    {
+      "id": "praise_stem_hoan_thanh",
+      "type": "praise_template",
+      "context": "stem",
+      "status": "published",
+      "origin": "human",
+      "title_vi": "Lời khen: hoàn thành trọn vẹn dự án",
+      "variant": { "difficulty": "chuan" },
+      "skill": [],
+      "checklist_hint": "hoan_thanh",
+      "payload": {
+        "text_vi": "Chúc mừng em đã hoàn thành dự án STEM của mình! Mỗi lần tự tay làm ra một sản phẩm là một lần em lớn hơn một chút. Hãy tự hào về bản thân nhé."
+      }
+    }
+  ]
+}

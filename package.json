@@ -1,0 +1,12 @@
+{
+  "name": "restem-ai",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "test:rules": "cd db && npm run test:rules"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.48.2",
+    "firebase-tools": "^15.24.0"
+  }
+}

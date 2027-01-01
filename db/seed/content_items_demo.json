@@ -1,0 +1,4081 @@
+{
+  "_meta": {
+    "nguon": "Sửa tích hợp P2 (verify): bank published tối thiểu cho demo/E2E — engine chỉ SELECT content_items status='published' trong lesson đã mở (bất biến I2); P1 pipeline sinh content thật, seed này bảo đảm cold-start không gãy (content_gap fallback refs §1).",
+    "ghi_chu": "Mỗi lesson 3 biến thể chuẩn 🟡 (video/quiz/exercise) + biến thể 🟢/🔴 cho các kịch bản persona (Minh R1/R2, Lan R3/R10, Hà R6).",
+    "ghi_chu_p3": "P3 (workstream C): 3 lesson đầu (ct-thinking, blockly-basics, blockly-loops) đủ 4 loại (video/slide/quiz/exercise) × 3 mức (🟢 cung_co / 🟡 chuan / 🔴 thu_thach) với payload đầy đủ + pipeline_timestamps giả lập hợp lệ; nhánh củng cố blockly-loops-practice (persona Minh I1) cũng có payload đầy đủ. Đáp án + giải thích nằm ở answer_keys/{item_id} (server-only), KHÔNG BAO GIỜ trong payload."
+  },
+  "content_items": [
+    {
+      "id": "video_ct_thinking_chuan_01",
+      "lesson_id": "ct-thinking",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "video",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "thuat_toan"
+      ],
+      "title_vi": "Video: Tư duy lập trình & chia nhỏ vấn đề",
+      "est_minutes": 6,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {
+        "script": {
+          "ten_bai": "Tư duy lập trình & chia nhỏ vấn đề",
+          "phan_doan": [
+            {
+              "loai": "hook",
+              "loi_doc": "Em đã bao giờ chỉ đường cho một bạn robot chưa? Robot chỉ làm đúng từng bước em nói — không hơn, không kém."
+            },
+            {
+              "loai": "y_chinh",
+              "loi_doc": "Một việc lớn như làm hộp bút tái chế có thể chia thành các bước nhỏ: chuẩn bị vỏ chai, cắt, dán, trang trí. Dãy bước rõ ràng, đúng thứ tự để giải một việc gọi là thuật toán. Bước nào đổi chỗ mà kết quả sai thì thứ tự đó rất quan trọng."
+            },
+            {
+              "loai": "chot",
+              "loi_doc": "Ghi nhớ nhé: chia việc lớn thành bước nhỏ, sắp đúng thứ tự — em đã có thuật toán đầu tiên của mình rồi đó."
+            }
+          ]
+        },
+        "video_path": "",
+        "duration_s": 0
+      },
+      "created_by": "seed_demo",
+      "pipeline_timestamps": {
+        "b1_requirements_at": "2026-07-12T08:00:00+00:00",
+        "b2_giao_an_at": "2026-07-12T09:00:00+00:00",
+        "b3_reviewed_at": "2026-07-12T10:00:00+00:00",
+        "b4_summarize_at": "2026-07-12T11:00:00+00:00",
+        "b5_generated_at": "2026-07-12T12:00:00+00:00",
+        "b6_variants_at": "2026-07-12T13:00:00+00:00",
+        "b7_submitted_at": "2026-07-12T14:00:00+00:00",
+        "b8_published_at": "2026-07-12T15:00:00+00:00"
+      }
+    },
+    {
+      "id": "quiz_ct_thinking_chuan_01",
+      "lesson_id": "ct-thinking",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "quiz",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "thuat_toan"
+      ],
+      "title_vi": "Quiz: Tư duy lập trình & chia nhỏ vấn đề",
+      "est_minutes": 5,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {
+        "questions": [
+          {
+            "idx": 0,
+            "cau_hoi": "Thuật toán là gì?",
+            "lua_chon": [
+              "Dãy các bước rõ ràng, đúng thứ tự để giải một việc",
+              "Một ngôn ngữ lập trình",
+              "Một loại máy tính",
+              "Một trò chơi trên máy tính"
+            ],
+            "concept_tag": "thuat_toan",
+            "distractor_tags": {}
+          },
+          {
+            "idx": 1,
+            "cau_hoi": "Sắp xếp các bước pha mì: (1) đổ nước sôi, (2) mở gói mì cho vào bát, (3) chờ 3 phút rồi thưởng thức. Thứ tự đúng là?",
+            "lua_chon": [
+              "1 → 3 → 2",
+              "3 → 2 → 1",
+              "1 → 2 → 3",
+              "2 → 1 → 3"
+            ],
+            "concept_tag": "thuat_toan",
+            "distractor_tags": {}
+          },
+          {
+            "idx": 2,
+            "cau_hoi": "Vì sao nên chia việc lớn thành các bước nhỏ?",
+            "lua_chon": [
+              "Để việc trông dài hơn",
+              "Vì máy tính bắt buộc như vậy",
+              "Để từng phần dễ làm, dễ tìm lỗi hơn",
+              "Để tốn nhiều thời gian hơn"
+            ],
+            "concept_tag": "thuat_toan",
+            "distractor_tags": {}
+          },
+          {
+            "idx": 3,
+            "cau_hoi": "Bước nào KHÔNG thuộc thuật toán tưới cây?",
+            "lua_chon": [
+              "Hứng nước vào bình",
+              "Lấy bình tưới",
+              "Tưới đều gốc cây",
+              "Bật ti vi xem hoạt hình"
+            ],
+            "concept_tag": "thuat_toan",
+            "distractor_tags": {}
+          }
+        ]
+      },
+      "created_by": "seed_demo",
+      "pipeline_timestamps": {
+        "b1_requirements_at": "2026-07-12T08:00:00+00:00",
+        "b2_giao_an_at": "2026-07-12T09:00:00+00:00",
+        "b3_reviewed_at": "2026-07-12T10:00:00+00:00",
+        "b4_summarize_at": "2026-07-12T11:00:00+00:00",
+        "b5_generated_at": "2026-07-12T12:00:00+00:00",
+        "b6_variants_at": "2026-07-12T13:00:00+00:00",
+        "b7_submitted_at": "2026-07-12T14:00:00+00:00",
+        "b8_published_at": "2026-07-12T15:00:00+00:00"
+      }
+    },
+    {
+      "id": "bt_ct_thinking_chuan_01",
+      "lesson_id": "ct-thinking",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "exercise",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "thuat_toan"
+      ],
+      "title_vi": "Bài tập: Tư duy lập trình & chia nhỏ vấn đề",
+      "est_minutes": 8,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {
+        "trac_nghiem": [
+          {
+            "idx": 0,
+            "cau_hoi": "Em hướng dẫn em nhỏ gấp máy bay giấy. Cách viết bước nào RÕ RÀNG nhất?",
+            "lua_chon": [
+              "Gấp đôi tờ giấy theo chiều dọc rồi mở ra lấy nếp giữa",
+              "Gấp giấy sao cho đẹp",
+              "Làm như mọi người hay làm",
+              "Gấp tùy ý thích"
+            ],
+            "concept_tag": "thuat_toan"
+          },
+          {
+            "idx": 1,
+            "cau_hoi": "Trong thuật toán nấu cơm, bước vo gạo phải đứng TRƯỚC bước nào?",
+            "lua_chon": [
+              "Mua gạo",
+              "Lấy gạo ra khỏi thùng",
+              "Rửa tay",
+              "Bấm nút nấu"
+            ],
+            "concept_tag": "thuat_toan"
+          }
+        ],
+        "tu_luan": [
+          {
+            "idx": 2,
+            "de_bai": "Em hãy viết thuật toán 4–5 bước cho việc dọn góc học tập gọn gàng.",
+            "concept_tag": "thuat_toan"
+          }
+        ]
+      },
+      "created_by": "seed_demo",
+      "pipeline_timestamps": {
+        "b1_requirements_at": "2026-07-12T08:00:00+00:00",
+        "b2_giao_an_at": "2026-07-12T09:00:00+00:00",
+        "b3_reviewed_at": "2026-07-12T10:00:00+00:00",
+        "b4_summarize_at": "2026-07-12T11:00:00+00:00",
+        "b5_generated_at": "2026-07-12T12:00:00+00:00",
+        "b6_variants_at": "2026-07-12T13:00:00+00:00",
+        "b7_submitted_at": "2026-07-12T14:00:00+00:00",
+        "b8_published_at": "2026-07-12T15:00:00+00:00"
+      }
+    },
+    {
+      "id": "video_blockly_basics_chuan_01",
+      "lesson_id": "blockly-basics",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "video",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "su_kien_block"
+      ],
+      "title_vi": "Video: Làm quen Blockly: khối lệnh, sự kiện",
+      "est_minutes": 6,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {
+        "script": {
+          "ten_bai": "Làm quen Blockly: khối lệnh, sự kiện",
+          "phan_doan": [
+            {
+              "loai": "hook",
+              "loi_doc": "Không cần gõ chữ, em vẫn lập trình được — bằng cách ghép những khối lệnh như ghép hình."
+            },
+            {
+              "loai": "y_chinh",
+              "loi_doc": "Trong Blockly, mỗi khối là một lệnh. Khối sự kiện như khi bấm nút chạy là nơi chương trình bắt đầu. Các khối hành động gắn bên dưới sẽ chạy lần lượt từ trên xuống. Khối nào nằm rời, không gắn vào chuỗi thì không bao giờ chạy."
+            },
+            {
+              "loai": "chot",
+              "loi_doc": "Ghép khối sự kiện trước, hành động sau — em đã có chương trình Blockly đầu tiên rồi."
+            }
+          ]
+        },
+        "video_path": "",
+        "duration_s": 0
+      },
+      "created_by": "seed_demo",
+      "pipeline_timestamps": {
+        "b1_requirements_at": "2026-07-13T08:00:00+00:00",
+        "b2_giao_an_at": "2026-07-13T09:00:00+00:00",
+        "b3_reviewed_at": "2026-07-13T10:00:00+00:00",
+        "b4_summarize_at": "2026-07-13T11:00:00+00:00",
+        "b5_generated_at": "2026-07-13T12:00:00+00:00",
+        "b6_variants_at": "2026-07-13T13:00:00+00:00",
+        "b7_submitted_at": "2026-07-13T14:00:00+00:00",
+        "b8_published_at": "2026-07-13T15:00:00+00:00"
+      }
+    },
+    {
+      "id": "quiz_blockly_basics_chuan_01",
+      "lesson_id": "blockly-basics",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "quiz",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "su_kien_block"
+      ],
+      "title_vi": "Quiz: Làm quen Blockly: khối lệnh, sự kiện",
+      "est_minutes": 5,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {
+        "questions": [
+          {
+            "idx": 0,
+            "cau_hoi": "Trong Blockly, khối sự kiện dùng để làm gì?",
+            "lua_chon": [
+              "Vẽ hình trang trí",
+              "Cho biết KHI NÀO chương trình bắt đầu chạy",
+              "Xóa chương trình",
+              "Đổi màu nhân vật"
+            ],
+            "concept_tag": "su_kien_block",
+            "distractor_tags": {}
+          },
+          {
+            "idx": 1,
+            "cau_hoi": "Các khối gắn dưới một khối sự kiện sẽ chạy theo thứ tự nào?",
+            "lua_chon": [
+              "Lần lượt từ trên xuống dưới",
+              "Ngẫu nhiên",
+              "Từ dưới lên trên",
+              "Tất cả cùng một lúc"
+            ],
+            "concept_tag": "su_kien_block",
+            "distractor_tags": {}
+          },
+          {
+            "idx": 2,
+            "cau_hoi": "Một khối hành động nằm rời, không gắn vào chuỗi nào. Khi bấm chạy, khối đó sẽ?",
+            "lua_chon": [
+              "Chạy đầu tiên",
+              "Chạy cuối cùng",
+              "Làm hỏng chương trình",
+              "Không chạy"
+            ],
+            "concept_tag": "su_kien_block",
+            "distractor_tags": {}
+          },
+          {
+            "idx": 3,
+            "cau_hoi": "Muốn nhân vật nói Xin chào khi bấm nút chạy, em ghép thế nào?",
+            "lua_chon": [
+              "Khối nói Xin chào ở trên cùng",
+              "Chỉ cần khối nói Xin chào đặt rời",
+              "Khối khi bấm nút chạy ở trên, khối nói Xin chào gắn dưới",
+              "Hai khối đặt cạnh nhau không cần gắn"
+            ],
+            "concept_tag": "su_kien_block",
+            "distractor_tags": {}
+          }
+        ]
+      },
+      "created_by": "seed_demo",
+      "pipeline_timestamps": {
+        "b1_requirements_at": "2026-07-13T08:00:00+00:00",
+        "b2_giao_an_at": "2026-07-13T09:00:00+00:00",
+        "b3_reviewed_at": "2026-07-13T10:00:00+00:00",
+        "b4_summarize_at": "2026-07-13T11:00:00+00:00",
+        "b5_generated_at": "2026-07-13T12:00:00+00:00",
+        "b6_variants_at": "2026-07-13T13:00:00+00:00",
+        "b7_submitted_at": "2026-07-13T14:00:00+00:00",
+        "b8_published_at": "2026-07-13T15:00:00+00:00"
+      }
+    },
+    {
+      "id": "bt_blockly_basics_chuan_01",
+      "lesson_id": "blockly-basics",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "exercise",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "su_kien_block"
+      ],
+      "title_vi": "Bài tập: Làm quen Blockly: khối lệnh, sự kiện",
+      "est_minutes": 8,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {
+        "trac_nghiem": [
+          {
+            "idx": 0,
+            "cau_hoi": "Muốn nhân vật tiến 10 bước rồi kêu meo, thứ tự khối dưới sự kiện là?",
+            "lua_chon": [
+              "Nói meo → tiến 10 bước",
+              "Tiến 10 bước → nói meo",
+              "Chỉ cần khối nói meo",
+              "Đặt hai khối rời nhau"
+            ],
+            "concept_tag": "su_kien_block"
+          },
+          {
+            "idx": 1,
+            "cau_hoi": "Bấm nút chạy mà chương trình không làm gì. Nguyên nhân DỄ GẶP nhất?",
+            "lua_chon": [
+              "Các khối hành động chưa gắn vào khối sự kiện",
+              "Máy tính hết pin",
+              "Chuột bị hỏng",
+              "Blockly không hỗ trợ tiếng Việt"
+            ],
+            "concept_tag": "su_kien_block"
+          }
+        ],
+        "tu_luan": [
+          {
+            "idx": 2,
+            "de_bai": "Mô tả bằng lời chương trình Blockly để nhân vật chào người chơi rồi đi một vòng hình vuông.",
+            "concept_tag": "su_kien_block"
+          }
+        ]
+      },
+      "created_by": "seed_demo",
+      "pipeline_timestamps": {
+        "b1_requirements_at": "2026-07-13T08:00:00+00:00",
+        "b2_giao_an_at": "2026-07-13T09:00:00+00:00",
+        "b3_reviewed_at": "2026-07-13T10:00:00+00:00",
+        "b4_summarize_at": "2026-07-13T11:00:00+00:00",
+        "b5_generated_at": "2026-07-13T12:00:00+00:00",
+        "b6_variants_at": "2026-07-13T13:00:00+00:00",
+        "b7_submitted_at": "2026-07-13T14:00:00+00:00",
+        "b8_published_at": "2026-07-13T15:00:00+00:00"
+      }
+    },
+    {
+      "id": "video_blockly_loops_chuan_01",
+      "lesson_id": "blockly-loops",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "video",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "vong_lap",
+        "vong_lap_long"
+      ],
+      "title_vi": "Video: Vòng lặp: lặp lại N lần",
+      "est_minutes": 6,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {
+        "script": {
+          "ten_bai": "Vòng lặp: lặp lại N lần",
+          "phan_doan": [
+            {
+              "loai": "hook",
+              "loi_doc": "Muốn nhân vật bước 10 lần, em ghép 10 khối tiến một bước ư? Có cách gọn hơn nhiều."
+            },
+            {
+              "loai": "y_chinh",
+              "loi_doc": "Khối lặp lại 10 lần ôm lấy khối tiến một bước — máy sẽ tự làm đủ 10 lần. Số lần lặp đổi được: muốn 100 lần chỉ sửa một con số. Việc gì làm đi làm lại giống nhau, hãy nghĩ ngay đến vòng lặp."
+            },
+            {
+              "loai": "chot",
+              "loi_doc": "Vòng lặp là nói một lần, máy làm nhiều lần. Em thử đổi số lần lặp và quan sát nhé."
+            }
+          ]
+        },
+        "video_path": "",
+        "duration_s": 0
+      },
+      "created_by": "seed_demo",
+      "pipeline_timestamps": {
+        "b1_requirements_at": "2026-07-14T08:00:00+00:00",
+        "b2_giao_an_at": "2026-07-14T09:00:00+00:00",
+        "b3_reviewed_at": "2026-07-14T10:00:00+00:00",
+        "b4_summarize_at": "2026-07-14T11:00:00+00:00",
+        "b5_generated_at": "2026-07-14T12:00:00+00:00",
+        "b6_variants_at": "2026-07-14T13:00:00+00:00",
+        "b7_submitted_at": "2026-07-14T14:00:00+00:00",
+        "b8_published_at": "2026-07-14T15:00:00+00:00"
+      }
+    },
+    {
+      "id": "quiz_blockly_loops_chuan_01",
+      "lesson_id": "blockly-loops",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "quiz",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "vong_lap",
+        "vong_lap_long"
+      ],
+      "title_vi": "Quiz: Vòng lặp: lặp lại N lần",
+      "est_minutes": 5,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {
+        "questions": [
+          {
+            "idx": 0,
+            "cau_hoi": "Muốn nhân vật kêu meo đúng 5 lần, cách GỌN nhất là?",
+            "lua_chon": [
+              "Khối lặp lại 5 lần chứa khối nói meo",
+              "Ghép 5 khối nói meo nối nhau",
+              "Một khối nói meo meo meo meo meo",
+              "Không có cách nào"
+            ],
+            "concept_tag": "vong_lap",
+            "distractor_tags": {}
+          },
+          {
+            "idx": 1,
+            "cau_hoi": "Khối lặp lại 3 lần chứa tiến 10 bước. Nhân vật tiến tổng cộng bao nhiêu bước?",
+            "lua_chon": [
+              "10",
+              "3",
+              "13",
+              "30"
+            ],
+            "concept_tag": "vong_lap",
+            "distractor_tags": {}
+          },
+          {
+            "idx": 2,
+            "cau_hoi": "Việc nào NÊN dùng vòng lặp nhất?",
+            "lua_chon": [
+              "Nói Xin chào một lần",
+              "Đổi tên nhân vật",
+              "Vẽ 20 chấm tròn giống nhau thành một hàng",
+              "Chọn màu nền"
+            ],
+            "concept_tag": "vong_lap",
+            "distractor_tags": {}
+          },
+          {
+            "idx": 3,
+            "cau_hoi": "Vòng lặp: lặp lại 4 lần gồm tiến 100 bước, xoay phải 90 độ — vẽ ra hình gì?",
+            "lua_chon": [
+              "Hình tròn",
+              "Hình vuông",
+              "Hình tam giác",
+              "Đường thẳng"
+            ],
+            "concept_tag": "vong_lap",
+            "distractor_tags": {}
+          }
+        ]
+      },
+      "created_by": "seed_demo",
+      "pipeline_timestamps": {
+        "b1_requirements_at": "2026-07-14T08:00:00+00:00",
+        "b2_giao_an_at": "2026-07-14T09:00:00+00:00",
+        "b3_reviewed_at": "2026-07-14T10:00:00+00:00",
+        "b4_summarize_at": "2026-07-14T11:00:00+00:00",
+        "b5_generated_at": "2026-07-14T12:00:00+00:00",
+        "b6_variants_at": "2026-07-14T13:00:00+00:00",
+        "b7_submitted_at": "2026-07-14T14:00:00+00:00",
+        "b8_published_at": "2026-07-14T15:00:00+00:00"
+      }
+    },
+    {
+      "id": "bt_blockly_loops_chuan_01",
+      "lesson_id": "blockly-loops",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "exercise",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "vong_lap",
+        "vong_lap_long"
+      ],
+      "title_vi": "Bài tập: Vòng lặp: lặp lại N lần",
+      "est_minutes": 8,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {
+        "trac_nghiem": [
+          {
+            "idx": 0,
+            "cau_hoi": "Cách GỌN nhất để nhân vật nhảy 6 lần là?",
+            "lua_chon": [
+              "Khối lặp lại 6 lần chứa khối nhảy",
+              "Ghép 6 khối nhảy nối nhau",
+              "Ghép 12 khối nhảy",
+              "Khối nhảy đặt rời ngoài chuỗi"
+            ],
+            "concept_tag": "vong_lap"
+          },
+          {
+            "idx": 1,
+            "cau_hoi": "Khối lặp lại 10 lần chứa tiến 5 bước. Muốn nhân vật đi XA GẤP ĐÔI, cách nào đúng?",
+            "lua_chon": [
+              "Xóa vòng lặp đi",
+              "Đổi thành lặp 5 lần",
+              "Thêm khối nói nhanh lên",
+              "Đổi thành lặp 20 lần, hoặc tiến 10 bước mỗi lần"
+            ],
+            "concept_tag": "vong_lap"
+          }
+        ],
+        "tu_luan": [
+          {
+            "idx": 2,
+            "de_bai": "Dùng lời mô tả chương trình vẽ hình chữ nhật bằng vòng lặp. Gợi ý: cạnh dài và cạnh ngắn xen kẽ nhau.",
+            "concept_tag": "vong_lap"
+          }
+        ]
+      },
+      "created_by": "seed_demo",
+      "pipeline_timestamps": {
+        "b1_requirements_at": "2026-07-14T08:00:00+00:00",
+        "b2_giao_an_at": "2026-07-14T09:00:00+00:00",
+        "b3_reviewed_at": "2026-07-14T10:00:00+00:00",
+        "b4_summarize_at": "2026-07-14T11:00:00+00:00",
+        "b5_generated_at": "2026-07-14T12:00:00+00:00",
+        "b6_variants_at": "2026-07-14T13:00:00+00:00",
+        "b7_submitted_at": "2026-07-14T14:00:00+00:00",
+        "b8_published_at": "2026-07-14T15:00:00+00:00"
+      }
+    },
+    {
+      "id": "video_blockly_loops_practice_chuan_01",
+      "lesson_id": "blockly-loops-practice",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "video",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "vong_lap"
+      ],
+      "title_vi": "Video: Luyện thêm: hiểu vòng lặp qua ví dụ nhỏ",
+      "est_minutes": 6,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {
+        "script": {
+          "ten_bai": "Hiểu vòng lặp qua ví dụ nhỏ",
+          "phan_doan": [
+            {
+              "loai": "hook",
+              "loi_doc": "Vòng lặp có ở khắp nơi quanh em — cùng soi thử một ngày của em nhé."
+            },
+            {
+              "loai": "y_chinh",
+              "loi_doc": "Chép bảng: viết từng dòng cho đến hết — lặp theo dòng. Quạt trần quay: mỗi vòng quay là một lần lặp. Trong Blockly, em gói hành động vào khối lặp lại N lần; máy đếm hộ em và dừng đúng lúc."
+            },
+            {
+              "loai": "chot",
+              "loi_doc": "Nhìn ra vòng lặp trong đời thường là em đã hiểu một nửa bài học rồi."
+            }
+          ]
+        },
+        "video_path": "",
+        "duration_s": 0
+      },
+      "created_by": "seed_demo",
+      "pipeline_timestamps": {
+        "b1_requirements_at": "2026-07-15T08:00:00+00:00",
+        "b2_giao_an_at": "2026-07-15T09:00:00+00:00",
+        "b3_reviewed_at": "2026-07-15T10:00:00+00:00",
+        "b4_summarize_at": "2026-07-15T11:00:00+00:00",
+        "b5_generated_at": "2026-07-15T12:00:00+00:00",
+        "b6_variants_at": "2026-07-15T13:00:00+00:00",
+        "b7_submitted_at": "2026-07-15T14:00:00+00:00",
+        "b8_published_at": "2026-07-15T15:00:00+00:00"
+      }
+    },
+    {
+      "id": "quiz_blockly_loops_practice_chuan_01",
+      "lesson_id": "blockly-loops-practice",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "quiz",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "vong_lap"
+      ],
+      "title_vi": "Quiz: Luyện thêm: hiểu vòng lặp qua ví dụ nhỏ",
+      "est_minutes": 5,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {
+        "questions": [
+          {
+            "idx": 0,
+            "cau_hoi": "Việc nào sau đây là vòng lặp trong đời thường?",
+            "lua_chon": [
+              "Ngủ một giấc",
+              "Mở cửa một lần",
+              "Chép 10 dòng thơ, viết từng dòng cho đến hết",
+              "Tắt đèn"
+            ],
+            "concept_tag": "vong_lap",
+            "distractor_tags": {}
+          },
+          {
+            "idx": 1,
+            "cau_hoi": "Khối lặp lại 7 lần chứa vỗ tay 1 cái. Có tổng cộng mấy tiếng vỗ tay?",
+            "lua_chon": [
+              "1",
+              "7",
+              "8",
+              "70"
+            ],
+            "concept_tag": "vong_lap",
+            "distractor_tags": {}
+          },
+          {
+            "idx": 2,
+            "cau_hoi": "Máy dừng vòng lặp lặp lại N lần khi nào?",
+            "lua_chon": [
+              "Khi đã làm đủ N lần",
+              "Khi em tắt máy",
+              "Không bao giờ dừng",
+              "Khi máy mỏi"
+            ],
+            "concept_tag": "vong_lap",
+            "distractor_tags": {}
+          },
+          {
+            "idx": 3,
+            "cau_hoi": "Em muốn tưới 9 chậu cây, mỗi chậu một gáo nước. Đặt vòng lặp thế nào?",
+            "lua_chon": [
+              "Lặp 1 lần: tưới 9 gáo vào một chậu",
+              "Không dùng vòng lặp được",
+              "Lặp 90 lần",
+              "Lặp 9 lần: tưới 1 gáo cho chậu kế tiếp"
+            ],
+            "concept_tag": "vong_lap",
+            "distractor_tags": {}
+          }
+        ]
+      },
+      "created_by": "seed_demo",
+      "pipeline_timestamps": {
+        "b1_requirements_at": "2026-07-15T08:00:00+00:00",
+        "b2_giao_an_at": "2026-07-15T09:00:00+00:00",
+        "b3_reviewed_at": "2026-07-15T10:00:00+00:00",
+        "b4_summarize_at": "2026-07-15T11:00:00+00:00",
+        "b5_generated_at": "2026-07-15T12:00:00+00:00",
+        "b6_variants_at": "2026-07-15T13:00:00+00:00",
+        "b7_submitted_at": "2026-07-15T14:00:00+00:00",
+        "b8_published_at": "2026-07-15T15:00:00+00:00"
+      }
+    },
+    {
+      "id": "bt_blockly_loops_practice_chuan_01",
+      "lesson_id": "blockly-loops-practice",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "exercise",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "vong_lap"
+      ],
+      "title_vi": "Bài tập: Luyện thêm: hiểu vòng lặp qua ví dụ nhỏ",
+      "est_minutes": 8,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {
+        "trac_nghiem": [
+          {
+            "idx": 0,
+            "cau_hoi": "Xếp 5 hàng ghế, mỗi hàng làm động tác giống nhau. Vòng lặp đặt số lần là?",
+            "lua_chon": [
+              "1",
+              "50",
+              "5",
+              "10"
+            ],
+            "concept_tag": "vong_lap"
+          },
+          {
+            "idx": 1,
+            "cau_hoi": "Trong vòng lặp lặp 4 lần: đặt 1 viên gạch — sau lần đặt thứ 4 máy sẽ?",
+            "lua_chon": [
+              "Đặt thêm viên thứ 5",
+              "Dừng vòng lặp và chạy khối tiếp theo nếu có",
+              "Quay lại đặt từ đầu mãi mãi",
+              "Xóa 4 viên đã đặt"
+            ],
+            "concept_tag": "vong_lap"
+          }
+        ],
+        "tu_luan": [
+          {
+            "idx": 2,
+            "de_bai": "Kể 2 việc trong nhà em có thể mô tả bằng vòng lặp và ghi rõ số lần lặp cho từng việc.",
+            "concept_tag": "vong_lap"
+          }
+        ]
+      },
+      "created_by": "seed_demo",
+      "pipeline_timestamps": {
+        "b1_requirements_at": "2026-07-15T08:00:00+00:00",
+        "b2_giao_an_at": "2026-07-15T09:00:00+00:00",
+        "b3_reviewed_at": "2026-07-15T10:00:00+00:00",
+        "b4_summarize_at": "2026-07-15T11:00:00+00:00",
+        "b5_generated_at": "2026-07-15T12:00:00+00:00",
+        "b6_variants_at": "2026-07-15T13:00:00+00:00",
+        "b7_submitted_at": "2026-07-15T14:00:00+00:00",
+        "b8_published_at": "2026-07-15T15:00:00+00:00"
+      }
+    },
+    {
+      "id": "video_blockly_logic_chuan_01",
+      "lesson_id": "blockly-logic",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "video",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "dieu_kien"
+      ],
+      "title_vi": "Video: Điều kiện: nếu — thì",
+      "est_minutes": 6,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {},
+      "created_by": "seed_demo"
+    },
+    {
+      "id": "quiz_blockly_logic_chuan_01",
+      "lesson_id": "blockly-logic",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "quiz",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "dieu_kien"
+      ],
+      "title_vi": "Quiz: Điều kiện: nếu — thì",
+      "est_minutes": 5,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {},
+      "created_by": "seed_demo"
+    },
+    {
+      "id": "bt_blockly_logic_chuan_01",
+      "lesson_id": "blockly-logic",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "exercise",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "dieu_kien"
+      ],
+      "title_vi": "Bài tập: Điều kiện: nếu — thì",
+      "est_minutes": 8,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {},
+      "created_by": "seed_demo"
+    },
+    {
+      "id": "video_blockly_data_chuan_01",
+      "lesson_id": "blockly-data",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "video",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "bien_so"
+      ],
+      "title_vi": "Video: Biến: lưu điểm số",
+      "est_minutes": 6,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {},
+      "created_by": "seed_demo"
+    },
+    {
+      "id": "quiz_blockly_data_chuan_01",
+      "lesson_id": "blockly-data",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "quiz",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "bien_so"
+      ],
+      "title_vi": "Quiz: Biến: lưu điểm số",
+      "est_minutes": 5,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {},
+      "created_by": "seed_demo"
+    },
+    {
+      "id": "bt_blockly_data_chuan_01",
+      "lesson_id": "blockly-data",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "exercise",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "bien_so"
+      ],
+      "title_vi": "Bài tập: Biến: lưu điểm số",
+      "est_minutes": 8,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {},
+      "created_by": "seed_demo"
+    },
+    {
+      "id": "video_blockly_project_chuan_01",
+      "lesson_id": "blockly-project",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "video",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "vong_lap",
+        "dieu_kien",
+        "bien_so",
+        "thuat_toan"
+      ],
+      "title_vi": "Video: Dự án Blockly: Trò chơi bắt vật phẩm",
+      "est_minutes": 6,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {},
+      "created_by": "seed_demo"
+    },
+    {
+      "id": "quiz_blockly_project_chuan_01",
+      "lesson_id": "blockly-project",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "quiz",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "vong_lap",
+        "dieu_kien",
+        "bien_so",
+        "thuat_toan"
+      ],
+      "title_vi": "Quiz: Dự án Blockly: Trò chơi bắt vật phẩm",
+      "est_minutes": 5,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {},
+      "created_by": "seed_demo"
+    },
+    {
+      "id": "bt_blockly_project_chuan_01",
+      "lesson_id": "blockly-project",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "exercise",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "vong_lap",
+        "dieu_kien",
+        "bien_so",
+        "thuat_toan"
+      ],
+      "title_vi": "Bài tập: Dự án Blockly: Trò chơi bắt vật phẩm",
+      "est_minutes": 8,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {},
+      "created_by": "seed_demo"
+    },
+    {
+      "id": "video_py_intro_chuan_01",
+      "lesson_id": "py-intro",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "video",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "nhap_xuat"
+      ],
+      "title_vi": "Video: Bắt đầu với Python: print & input",
+      "est_minutes": 6,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {},
+      "created_by": "seed_demo"
+    },
+    {
+      "id": "quiz_py_intro_chuan_01",
+      "lesson_id": "py-intro",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "quiz",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "nhap_xuat"
+      ],
+      "title_vi": "Quiz: Bắt đầu với Python: print & input",
+      "est_minutes": 5,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {},
+      "created_by": "seed_demo"
+    },
+    {
+      "id": "bt_py_intro_chuan_01",
+      "lesson_id": "py-intro",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "exercise",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "nhap_xuat"
+      ],
+      "title_vi": "Bài tập: Bắt đầu với Python: print & input",
+      "est_minutes": 8,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {},
+      "created_by": "seed_demo"
+    },
+    {
+      "id": "video_py_vars_chuan_01",
+      "lesson_id": "py-vars",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "video",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "bien_so",
+        "kieu_du_lieu",
+        "chuoi_ky_tu"
+      ],
+      "title_vi": "Video: Biến & kiểu dữ liệu trong Python",
+      "est_minutes": 6,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {},
+      "created_by": "seed_demo"
+    },
+    {
+      "id": "quiz_py_vars_chuan_01",
+      "lesson_id": "py-vars",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "quiz",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "bien_so",
+        "kieu_du_lieu",
+        "chuoi_ky_tu"
+      ],
+      "title_vi": "Quiz: Biến & kiểu dữ liệu trong Python",
+      "est_minutes": 5,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {},
+      "created_by": "seed_demo"
+    },
+    {
+      "id": "bt_py_vars_chuan_01",
+      "lesson_id": "py-vars",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "exercise",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "bien_so",
+        "kieu_du_lieu",
+        "chuoi_ky_tu"
+      ],
+      "title_vi": "Bài tập: Biến & kiểu dữ liệu trong Python",
+      "est_minutes": 8,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {},
+      "created_by": "seed_demo"
+    },
+    {
+      "id": "video_py_if_chuan_01",
+      "lesson_id": "py-if",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "video",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "dieu_kien",
+        "dieu_kien_long",
+        "toan_tu"
+      ],
+      "title_vi": "Video: Câu lệnh if / elif / else",
+      "est_minutes": 6,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {},
+      "created_by": "seed_demo"
+    },
+    {
+      "id": "quiz_py_if_chuan_01",
+      "lesson_id": "py-if",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "quiz",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "dieu_kien",
+        "dieu_kien_long",
+        "toan_tu"
+      ],
+      "title_vi": "Quiz: Câu lệnh if / elif / else",
+      "est_minutes": 5,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {},
+      "created_by": "seed_demo"
+    },
+    {
+      "id": "bt_py_if_chuan_01",
+      "lesson_id": "py-if",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "exercise",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "dieu_kien",
+        "dieu_kien_long",
+        "toan_tu"
+      ],
+      "title_vi": "Bài tập: Câu lệnh if / elif / else",
+      "est_minutes": 8,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {},
+      "created_by": "seed_demo"
+    },
+    {
+      "id": "video_py_loops_chuan_01",
+      "lesson_id": "py-loops",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "video",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "vong_lap"
+      ],
+      "title_vi": "Video: Vòng lặp for & while",
+      "est_minutes": 6,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {},
+      "created_by": "seed_demo"
+    },
+    {
+      "id": "quiz_py_loops_chuan_01",
+      "lesson_id": "py-loops",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "quiz",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "vong_lap"
+      ],
+      "title_vi": "Quiz: Vòng lặp for & while",
+      "est_minutes": 5,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {},
+      "created_by": "seed_demo"
+    },
+    {
+      "id": "bt_py_loops_chuan_01",
+      "lesson_id": "py-loops",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "exercise",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "vong_lap"
+      ],
+      "title_vi": "Bài tập: Vòng lặp for & while",
+      "est_minutes": 8,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {},
+      "created_by": "seed_demo"
+    },
+    {
+      "id": "video_py_func_chuan_01",
+      "lesson_id": "py-func",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "video",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "ham",
+        "tham_so"
+      ],
+      "title_vi": "Video: Hàm: def & tái sử dụng",
+      "est_minutes": 6,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {},
+      "created_by": "seed_demo"
+    },
+    {
+      "id": "quiz_py_func_chuan_01",
+      "lesson_id": "py-func",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "quiz",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "ham",
+        "tham_so"
+      ],
+      "title_vi": "Quiz: Hàm: def & tái sử dụng",
+      "est_minutes": 5,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {},
+      "created_by": "seed_demo"
+    },
+    {
+      "id": "bt_py_func_chuan_01",
+      "lesson_id": "py-func",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "exercise",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "ham",
+        "tham_so"
+      ],
+      "title_vi": "Bài tập: Hàm: def & tái sử dụng",
+      "est_minutes": 8,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {},
+      "created_by": "seed_demo"
+    },
+    {
+      "id": "video_py_list_chuan_01",
+      "lesson_id": "py-list",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "video",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "danh_sach",
+        "vong_lap"
+      ],
+      "title_vi": "Video: Danh sách (list) & duyệt dữ liệu",
+      "est_minutes": 6,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {},
+      "created_by": "seed_demo"
+    },
+    {
+      "id": "quiz_py_list_chuan_01",
+      "lesson_id": "py-list",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "quiz",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "danh_sach",
+        "vong_lap"
+      ],
+      "title_vi": "Quiz: Danh sách (list) & duyệt dữ liệu",
+      "est_minutes": 5,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {},
+      "created_by": "seed_demo"
+    },
+    {
+      "id": "bt_py_list_chuan_01",
+      "lesson_id": "py-list",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "exercise",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "danh_sach",
+        "vong_lap"
+      ],
+      "title_vi": "Bài tập: Danh sách (list) & duyệt dữ liệu",
+      "est_minutes": 8,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {},
+      "created_by": "seed_demo"
+    },
+    {
+      "id": "video_py_debug_chuan_01",
+      "lesson_id": "py-debug",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "video",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "go_loi"
+      ],
+      "title_vi": "Video: Gỡ lỗi & đọc thông báo lỗi",
+      "est_minutes": 6,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {},
+      "created_by": "seed_demo"
+    },
+    {
+      "id": "quiz_py_debug_chuan_01",
+      "lesson_id": "py-debug",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "quiz",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "go_loi"
+      ],
+      "title_vi": "Quiz: Gỡ lỗi & đọc thông báo lỗi",
+      "est_minutes": 5,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {},
+      "created_by": "seed_demo"
+    },
+    {
+      "id": "bt_py_debug_chuan_01",
+      "lesson_id": "py-debug",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "exercise",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "go_loi"
+      ],
+      "title_vi": "Bài tập: Gỡ lỗi & đọc thông báo lỗi",
+      "est_minutes": 8,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {},
+      "created_by": "seed_demo"
+    },
+    {
+      "id": "video_py_project_chuan_01",
+      "lesson_id": "py-project",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "video",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "ham",
+        "danh_sach",
+        "go_loi",
+        "thuat_toan"
+      ],
+      "title_vi": "Video: Dự án Python: Ứng dụng nhỏ tự chọn",
+      "est_minutes": 6,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {},
+      "created_by": "seed_demo"
+    },
+    {
+      "id": "quiz_py_project_chuan_01",
+      "lesson_id": "py-project",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "quiz",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "ham",
+        "danh_sach",
+        "go_loi",
+        "thuat_toan"
+      ],
+      "title_vi": "Quiz: Dự án Python: Ứng dụng nhỏ tự chọn",
+      "est_minutes": 5,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {},
+      "created_by": "seed_demo"
+    },
+    {
+      "id": "bt_py_project_chuan_01",
+      "lesson_id": "py-project",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "exercise",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "ham",
+        "danh_sach",
+        "go_loi",
+        "thuat_toan"
+      ],
+      "title_vi": "Bài tập: Dự án Python: Ứng dụng nhỏ tự chọn",
+      "est_minutes": 8,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {},
+      "created_by": "seed_demo"
+    },
+    {
+      "id": "video_ct_thinking_cungco_01",
+      "lesson_id": "ct-thinking",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "video",
+      "variant": {
+        "difficulty": "cung_co",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "thuat_toan"
+      ],
+      "title_vi": "Video 2 phút: chia nhỏ vấn đề bằng ví dụ xếp cặp sách",
+      "est_minutes": 2,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {
+        "script": {
+          "ten_bai": "Chia nhỏ vấn đề bằng ví dụ xếp cặp sách",
+          "phan_doan": [
+            {
+              "loai": "hook",
+              "loi_doc": "Sáng nay em xếp cặp sách thế nào nhỉ?"
+            },
+            {
+              "loai": "y_chinh",
+              "loi_doc": "Xếp cặp cũng là một thuật toán: xem thời khóa biểu, lấy sách từng môn, bỏ vào cặp, kéo khóa. Làm đúng thứ tự thì không quên món nào cả."
+            },
+            {
+              "loai": "chot",
+              "loi_doc": "Việc quen thuộc nào cũng tách được thành bước nhỏ — em thử tách một việc em thích xem sao."
+            }
+          ]
+        },
+        "video_path": "",
+        "duration_s": 0
+      },
+      "created_by": "seed_demo",
+      "pipeline_timestamps": {
+        "b1_requirements_at": "2026-07-12T08:00:00+00:00",
+        "b2_giao_an_at": "2026-07-12T09:00:00+00:00",
+        "b3_reviewed_at": "2026-07-12T10:00:00+00:00",
+        "b4_summarize_at": "2026-07-12T11:00:00+00:00",
+        "b5_generated_at": "2026-07-12T12:00:00+00:00",
+        "b6_variants_at": "2026-07-12T13:00:00+00:00",
+        "b7_submitted_at": "2026-07-12T14:00:00+00:00",
+        "b8_published_at": "2026-07-12T15:00:00+00:00"
+      }
+    },
+    {
+      "id": "quiz_ct_thinking_cungco_01",
+      "lesson_id": "ct-thinking",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "quiz",
+      "variant": {
+        "difficulty": "cung_co",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "thuat_toan"
+      ],
+      "title_vi": "Quiz 2 câu khởi động: thứ tự các bước",
+      "est_minutes": 3,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {
+        "questions": [
+          {
+            "idx": 0,
+            "cau_hoi": "Muốn dán một bức tranh lên bảng, bước ĐẦU TIÊN nên là gì?",
+            "lua_chon": [
+              "Dán tranh lên bảng ngay",
+              "Chuẩn bị tranh và băng dính",
+              "Gỡ tranh xuống",
+              "Mời cả lớp xem tranh"
+            ],
+            "concept_tag": "thuat_toan",
+            "distractor_tags": {}
+          },
+          {
+            "idx": 1,
+            "cau_hoi": "Dãy bước rõ ràng, đúng thứ tự để làm xong một việc gọi là gì?",
+            "lua_chon": [
+              "Thuật toán",
+              "Bài văn",
+              "Trò chơi",
+              "Bức tranh"
+            ],
+            "concept_tag": "thuat_toan",
+            "distractor_tags": {}
+          }
+        ]
+      },
+      "created_by": "seed_demo",
+      "pipeline_timestamps": {
+        "b1_requirements_at": "2026-07-12T08:00:00+00:00",
+        "b2_giao_an_at": "2026-07-12T09:00:00+00:00",
+        "b3_reviewed_at": "2026-07-12T10:00:00+00:00",
+        "b4_summarize_at": "2026-07-12T11:00:00+00:00",
+        "b5_generated_at": "2026-07-12T12:00:00+00:00",
+        "b6_variants_at": "2026-07-12T13:00:00+00:00",
+        "b7_submitted_at": "2026-07-12T14:00:00+00:00",
+        "b8_published_at": "2026-07-12T15:00:00+00:00"
+      }
+    },
+    {
+      "id": "video_blockly_basics_cungco_01",
+      "lesson_id": "blockly-basics",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "video",
+      "variant": {
+        "difficulty": "cung_co",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "su_kien_block"
+      ],
+      "title_vi": "Video 2 phút: khối lệnh đầu tiên của em",
+      "est_minutes": 2,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {
+        "script": {
+          "ten_bai": "Khối lệnh đầu tiên của em",
+          "phan_doan": [
+            {
+              "loai": "hook",
+              "loi_doc": "Khối lệnh đầu tiên của em giống cái chuông cửa đấy."
+            },
+            {
+              "loai": "y_chinh",
+              "loi_doc": "Bấm chuông thì chuông kêu — trong Blockly, khối sự kiện khi bấm nút chính là cái chuông. Em gắn khối nhân vật nói xin chào bên dưới, bấm nút là nhân vật nói ngay."
+            },
+            {
+              "loai": "chot",
+              "loi_doc": "Sự kiện là khi nào, hành động là làm gì — ghép hai thứ đó lại là thành chương trình."
+            }
+          ]
+        },
+        "video_path": "",
+        "duration_s": 0
+      },
+      "created_by": "seed_demo",
+      "pipeline_timestamps": {
+        "b1_requirements_at": "2026-07-13T08:00:00+00:00",
+        "b2_giao_an_at": "2026-07-13T09:00:00+00:00",
+        "b3_reviewed_at": "2026-07-13T10:00:00+00:00",
+        "b4_summarize_at": "2026-07-13T11:00:00+00:00",
+        "b5_generated_at": "2026-07-13T12:00:00+00:00",
+        "b6_variants_at": "2026-07-13T13:00:00+00:00",
+        "b7_submitted_at": "2026-07-13T14:00:00+00:00",
+        "b8_published_at": "2026-07-13T15:00:00+00:00"
+      }
+    },
+    {
+      "id": "bt_vonglap_cungco_03",
+      "lesson_id": "blockly-loops-practice",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "exercise",
+      "variant": {
+        "difficulty": "cung_co",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "vong_lap"
+      ],
+      "title_vi": "Chia 12 viên kẹo cho 4 bạn bằng vòng lặp",
+      "est_minutes": 8,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {
+        "trac_nghiem": [
+          {
+            "idx": 0,
+            "cau_hoi": "Chia 12 viên kẹo cho 4 bạn, MỖI LƯỢT em phát cho mỗi bạn 1 viên. Sau lượt phát đầu tiên, còn lại mấy viên?",
+            "lua_chon": [
+              "8",
+              "4",
+              "12",
+              "0"
+            ],
+            "concept_tag": "vong_lap"
+          },
+          {
+            "idx": 1,
+            "cau_hoi": "Cần mấy lượt phát để hết 12 viên kẹo?",
+            "lua_chon": [
+              "4",
+              "12",
+              "6",
+              "3"
+            ],
+            "concept_tag": "vong_lap"
+          }
+        ],
+        "tu_luan": []
+      },
+      "created_by": "seed_demo",
+      "pipeline_timestamps": {
+        "b1_requirements_at": "2026-07-15T08:00:00+00:00",
+        "b2_giao_an_at": "2026-07-15T09:00:00+00:00",
+        "b3_reviewed_at": "2026-07-15T10:00:00+00:00",
+        "b4_summarize_at": "2026-07-15T11:00:00+00:00",
+        "b5_generated_at": "2026-07-15T12:00:00+00:00",
+        "b6_variants_at": "2026-07-15T13:00:00+00:00",
+        "b7_submitted_at": "2026-07-15T14:00:00+00:00",
+        "b8_published_at": "2026-07-15T15:00:00+00:00"
+      }
+    },
+    {
+      "id": "video_vonglap_xephang_chaoco_01",
+      "lesson_id": "blockly-loops-practice",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "video",
+      "variant": {
+        "difficulty": "cung_co",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "vong_lap"
+      ],
+      "title_vi": "Video 2 phút: vòng lặp qua trò xếp hàng chào cờ",
+      "est_minutes": 2,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {
+        "script": {
+          "ten_bai": "Vòng lặp qua trò xếp hàng chào cờ",
+          "phan_doan": [
+            {
+              "loai": "hook",
+              "loi_doc": "Sáng thứ hai, cả trường xếp hàng chào cờ — đó là một vòng lặp khổng lồ đấy."
+            },
+            {
+              "loai": "y_chinh",
+              "loi_doc": "Từng lớp một đi vào vị trí: lớp 6A xong đến 6B, rồi 6C. Cùng MỘT việc đi vào vị trí được lặp cho mỗi lớp. Vòng lặp trong Blockly cũng thế: một việc, làm từng lượt cho đến khi đủ số lần."
+            },
+            {
+              "loai": "chot",
+              "loi_doc": "Nếu ví dụ chia kẹo chưa quen, em cứ nhớ hàng chào cờ: mỗi lớp một lượt, việc giống nhau lặp lại."
+            }
+          ]
+        },
+        "video_path": "",
+        "duration_s": 0
+      },
+      "created_by": "seed_demo",
+      "pipeline_timestamps": {
+        "b1_requirements_at": "2026-07-15T08:00:00+00:00",
+        "b2_giao_an_at": "2026-07-15T09:00:00+00:00",
+        "b3_reviewed_at": "2026-07-15T10:00:00+00:00",
+        "b4_summarize_at": "2026-07-15T11:00:00+00:00",
+        "b5_generated_at": "2026-07-15T12:00:00+00:00",
+        "b6_variants_at": "2026-07-15T13:00:00+00:00",
+        "b7_submitted_at": "2026-07-15T14:00:00+00:00",
+        "b8_published_at": "2026-07-15T15:00:00+00:00"
+      }
+    },
+    {
+      "id": "quiz_vonglap_cungco_01",
+      "lesson_id": "blockly-loops-practice",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "quiz",
+      "variant": {
+        "difficulty": "cung_co",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "vong_lap"
+      ],
+      "title_vi": "Quiz củng cố vòng lặp (phiên bản khác)",
+      "est_minutes": 4,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {
+        "questions": [
+          {
+            "idx": 0,
+            "cau_hoi": "Xếp hàng chào cờ: 6 lớp lần lượt đi vào vị trí. Việc đi vào vị trí được lặp mấy lần?",
+            "lua_chon": [
+              "1",
+              "60",
+              "0",
+              "6"
+            ],
+            "concept_tag": "vong_lap",
+            "distractor_tags": {}
+          },
+          {
+            "idx": 1,
+            "cau_hoi": "Khối lặp lại 3 lần chứa vỗ tay 2 cái. Tổng cộng mấy tiếng vỗ tay?",
+            "lua_chon": [
+              "3",
+              "2",
+              "6",
+              "5"
+            ],
+            "concept_tag": "vong_lap",
+            "distractor_tags": {}
+          },
+          {
+            "idx": 2,
+            "cau_hoi": "Vòng lặp giúp em điều gì?",
+            "lua_chon": [
+              "Làm chương trình chạy sai",
+              "Không phải ghép nhiều khối giống nhau lặp đi lặp lại",
+              "Vẽ đẹp hơn",
+              "Đổi màu nhân vật"
+            ],
+            "concept_tag": "vong_lap",
+            "distractor_tags": {}
+          },
+          {
+            "idx": 3,
+            "cau_hoi": "Muốn máy làm một việc ĐÚNG 10 lần rồi dừng, em dùng gì?",
+            "lua_chon": [
+              "Khối lặp lại 10 lần",
+              "Ghép 10 khối sự kiện",
+              "Khối nói số 10",
+              "Không thể làm được"
+            ],
+            "concept_tag": "vong_lap",
+            "distractor_tags": {}
+          }
+        ]
+      },
+      "created_by": "seed_demo",
+      "pipeline_timestamps": {
+        "b1_requirements_at": "2026-07-15T08:00:00+00:00",
+        "b2_giao_an_at": "2026-07-15T09:00:00+00:00",
+        "b3_reviewed_at": "2026-07-15T10:00:00+00:00",
+        "b4_summarize_at": "2026-07-15T11:00:00+00:00",
+        "b5_generated_at": "2026-07-15T12:00:00+00:00",
+        "b6_variants_at": "2026-07-15T13:00:00+00:00",
+        "b7_submitted_at": "2026-07-15T14:00:00+00:00",
+        "b8_published_at": "2026-07-15T15:00:00+00:00"
+      }
+    },
+    {
+      "id": "bt_hoavan_thuthach_01",
+      "lesson_id": "blockly-loops",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "exercise",
+      "variant": {
+        "difficulty": "thu_thach",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "vong_lap_long"
+      ],
+      "title_vi": "Vẽ hoa văn gạch bông bằng 2 vòng lặp lồng nhau",
+      "est_minutes": 15,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {
+        "trac_nghiem": [
+          {
+            "idx": 0,
+            "cau_hoi": "Hoa văn gạch bông 4 hàng, mỗi hàng 4 ô cần hai vòng lặp đặt thế nào?",
+            "lua_chon": [
+              "Hai vòng lặp đặt cạnh nhau, không lồng",
+              "Một vòng lặp 16 lần là tự xuống hàng",
+              "Không cần vòng lặp",
+              "Vòng lặp 4 lần cho hàng, bên trong chứa vòng lặp 4 lần vẽ từng ô"
+            ],
+            "concept_tag": "vong_lap_long"
+          },
+          {
+            "idx": 1,
+            "cau_hoi": "Vẽ xong một hàng hoa văn, TRƯỚC khi vẽ hàng mới cần làm gì?",
+            "lua_chon": [
+              "Xóa hàng vừa vẽ",
+              "Tắt chương trình",
+              "Quay về đầu hàng và dịch xuống một hàng",
+              "Vẽ đè lên hàng cũ"
+            ],
+            "concept_tag": "vong_lap_long"
+          }
+        ],
+        "tu_luan": [
+          {
+            "idx": 2,
+            "de_bai": "Thiết kế hoa văn của riêng em bằng 2 vòng lặp lồng nhau: mô tả vòng ngoài làm gì, vòng trong làm gì và khối vẽ bên trong.",
+            "concept_tag": "vong_lap_long"
+          }
+        ]
+      },
+      "created_by": "seed_demo",
+      "pipeline_timestamps": {
+        "b1_requirements_at": "2026-07-14T08:00:00+00:00",
+        "b2_giao_an_at": "2026-07-14T09:00:00+00:00",
+        "b3_reviewed_at": "2026-07-14T10:00:00+00:00",
+        "b4_summarize_at": "2026-07-14T11:00:00+00:00",
+        "b5_generated_at": "2026-07-14T12:00:00+00:00",
+        "b6_variants_at": "2026-07-14T13:00:00+00:00",
+        "b7_submitted_at": "2026-07-14T14:00:00+00:00",
+        "b8_published_at": "2026-07-14T15:00:00+00:00"
+      }
+    },
+    {
+      "id": "bt_caunoi_block_python_01",
+      "lesson_id": "blockly-loops",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "exercise",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "vong_lap"
+      ],
+      "title_vi": "Bài cầu nối: cùng bài toán giải bằng block và Python",
+      "est_minutes": 12,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {
+        "cau_noi": true,
+        "trac_nghiem": [
+          {
+            "idx": 0,
+            "cau_hoi": "Khối Blockly lặp lại 4 lần tương ứng dòng Python nào?",
+            "lua_chon": [
+              "print(4)",
+              "if 4:",
+              "x = 4",
+              "for i in range(4):"
+            ],
+            "concept_tag": "vong_lap"
+          },
+          {
+            "idx": 1,
+            "cau_hoi": "Điểm GIỐNG nhau giữa khối lặp Blockly và vòng for trong Python là gì?",
+            "lua_chon": [
+              "Cùng phải gõ bằng bàn phím",
+              "Cùng chỉ chạy một lần",
+              "Cùng chạy phần việc bên trong đủ số lần định trước",
+              "Không có điểm giống nhau"
+            ],
+            "concept_tag": "vong_lap"
+          }
+        ],
+        "tu_luan": [
+          {
+            "idx": 2,
+            "de_bai": "Viết đoạn Python in Xin chào 5 lần bằng vòng for, rồi mô tả chương trình Blockly làm việc tương tự.",
+            "concept_tag": "vong_lap"
+          }
+        ]
+      },
+      "created_by": "seed_demo",
+      "pipeline_timestamps": {
+        "b1_requirements_at": "2026-07-14T08:00:00+00:00",
+        "b2_giao_an_at": "2026-07-14T09:00:00+00:00",
+        "b3_reviewed_at": "2026-07-14T10:00:00+00:00",
+        "b4_summarize_at": "2026-07-14T11:00:00+00:00",
+        "b5_generated_at": "2026-07-14T12:00:00+00:00",
+        "b6_variants_at": "2026-07-14T13:00:00+00:00",
+        "b7_submitted_at": "2026-07-14T14:00:00+00:00",
+        "b8_published_at": "2026-07-14T15:00:00+00:00"
+      }
+    },
+    {
+      "id": "video_ct_thinking_thuthach_01",
+      "lesson_id": "ct-thinking",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "video",
+      "variant": {
+        "difficulty": "thu_thach",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "thuat_toan"
+      ],
+      "title_vi": "Video thử thách: dặn robot tự thoát mê cung",
+      "est_minutes": 4,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {
+        "script": {
+          "ten_bai": "Dặn robot tự thoát mê cung",
+          "phan_doan": [
+            {
+              "loai": "hook",
+              "loi_doc": "Nếu mê cung chỉ có tường và lối đi, làm sao dặn robot tự tìm đường ra?"
+            },
+            {
+              "loai": "y_chinh",
+              "loi_doc": "Thử quy tắc men tường phải: đi thẳng, luôn giữ tay phải chạm tường, hết đường thì rẽ. Lặp lại đến khi ra cửa. Một quy tắc ngắn, lặp nhiều lần, giải được cả mê cung lớn — đó là sức mạnh của thuật toán."
+            },
+            {
+              "loai": "chot",
+              "loi_doc": "Thuật toán hay không cần dài — nó cần đúng trong mọi tình huống. Em thử vẽ một mê cung và kiểm tra quy tắc này nhé."
+            }
+          ]
+        },
+        "video_path": "",
+        "duration_s": 0
+      },
+      "pipeline_timestamps": {
+        "b1_requirements_at": "2026-07-12T08:00:00+00:00",
+        "b2_giao_an_at": "2026-07-12T09:00:00+00:00",
+        "b3_reviewed_at": "2026-07-12T10:00:00+00:00",
+        "b4_summarize_at": "2026-07-12T11:00:00+00:00",
+        "b5_generated_at": "2026-07-12T12:00:00+00:00",
+        "b6_variants_at": "2026-07-12T13:00:00+00:00",
+        "b7_submitted_at": "2026-07-12T14:00:00+00:00",
+        "b8_published_at": "2026-07-12T15:00:00+00:00"
+      },
+      "created_by": "seed_demo"
+    },
+    {
+      "id": "slide_ct_thinking_cungco_01",
+      "lesson_id": "ct-thinking",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "slide",
+      "variant": {
+        "difficulty": "cung_co",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "thuat_toan"
+      ],
+      "title_vi": "Slide củng cố: chia nhỏ vấn đề — bước một",
+      "est_minutes": 3,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {
+        "ten_bai": "Chia nhỏ vấn đề — bước một",
+        "slides": [
+          {
+            "so_thu_tu": 1,
+            "tieu_de": "Việc lớn làm ta rối",
+            "gach_dau_dong": [
+              "Nhìn cả núi việc rất dễ nản",
+              "Chia nhỏ thì từng phần dễ làm"
+            ],
+            "concept_tag": "thuat_toan"
+          },
+          {
+            "so_thu_tu": 2,
+            "tieu_de": "Ví dụ: pha một cốc nước cam",
+            "gach_dau_dong": [
+              "Chuẩn bị cam, cốc, thìa",
+              "Vắt cam lấy nước",
+              "Thêm nước và đường, khuấy đều"
+            ],
+            "concept_tag": "thuat_toan"
+          },
+          {
+            "so_thu_tu": 3,
+            "tieu_de": "Em thử nhé",
+            "gach_dau_dong": [
+              "Chọn 1 việc em làm mỗi sáng",
+              "Tách thành 3–4 bước nhỏ"
+            ],
+            "concept_tag": "thuat_toan"
+          }
+        ]
+      },
+      "pipeline_timestamps": {
+        "b1_requirements_at": "2026-07-12T08:00:00+00:00",
+        "b2_giao_an_at": "2026-07-12T09:00:00+00:00",
+        "b3_reviewed_at": "2026-07-12T10:00:00+00:00",
+        "b4_summarize_at": "2026-07-12T11:00:00+00:00",
+        "b5_generated_at": "2026-07-12T12:00:00+00:00",
+        "b6_variants_at": "2026-07-12T13:00:00+00:00",
+        "b7_submitted_at": "2026-07-12T14:00:00+00:00",
+        "b8_published_at": "2026-07-12T15:00:00+00:00"
+      },
+      "created_by": "seed_demo"
+    },
+    {
+      "id": "slide_ct_thinking_chuan_01",
+      "lesson_id": "ct-thinking",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "slide",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "thuat_toan"
+      ],
+      "title_vi": "Slide: thuật toán là gì?",
+      "est_minutes": 4,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {
+        "ten_bai": "Thuật toán là gì?",
+        "slides": [
+          {
+            "so_thu_tu": 1,
+            "tieu_de": "Từ việc lớn thành bước nhỏ",
+            "gach_dau_dong": [
+              "Chia để trị: mỗi bước chỉ làm một việc",
+              "Bước rõ ràng thì ai làm cũng ra cùng kết quả"
+            ],
+            "concept_tag": "thuat_toan"
+          },
+          {
+            "so_thu_tu": 2,
+            "tieu_de": "Thuật toán = dãy bước có thứ tự",
+            "gach_dau_dong": [
+              "Đầu vào → các bước → kết quả",
+              "Đổi thứ tự có thể làm sai kết quả"
+            ],
+            "concept_tag": "thuat_toan"
+          },
+          {
+            "so_thu_tu": 3,
+            "tieu_de": "Ví dụ: đánh răng",
+            "gach_dau_dong": [
+              "Lấy kem → chải răng → súc miệng",
+              "Thử đổi thứ tự xem có hợp lý không?"
+            ],
+            "concept_tag": "thuat_toan"
+          },
+          {
+            "so_thu_tu": 4,
+            "tieu_de": "Luyện tập",
+            "gach_dau_dong": [
+              "Viết thuật toán 4 bước cho việc trực nhật lớp"
+            ],
+            "concept_tag": "thuat_toan"
+          }
+        ]
+      },
+      "pipeline_timestamps": {
+        "b1_requirements_at": "2026-07-12T08:00:00+00:00",
+        "b2_giao_an_at": "2026-07-12T09:00:00+00:00",
+        "b3_reviewed_at": "2026-07-12T10:00:00+00:00",
+        "b4_summarize_at": "2026-07-12T11:00:00+00:00",
+        "b5_generated_at": "2026-07-12T12:00:00+00:00",
+        "b6_variants_at": "2026-07-12T13:00:00+00:00",
+        "b7_submitted_at": "2026-07-12T14:00:00+00:00",
+        "b8_published_at": "2026-07-12T15:00:00+00:00"
+      },
+      "created_by": "seed_demo"
+    },
+    {
+      "id": "slide_ct_thinking_thuthach_01",
+      "lesson_id": "ct-thinking",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "slide",
+      "variant": {
+        "difficulty": "thu_thach",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "thuat_toan"
+      ],
+      "title_vi": "Slide thử thách: thuật toán nào tốt hơn?",
+      "est_minutes": 5,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {
+        "ten_bai": "Thuật toán nào tốt hơn?",
+        "slides": [
+          {
+            "so_thu_tu": 1,
+            "tieu_de": "Hai cách tìm một trang sách",
+            "gach_dau_dong": [
+              "Cách 1: lật từng trang từ đầu",
+              "Cách 2: mở giữa sách rồi thu hẹp dần"
+            ],
+            "concept_tag": "thuat_toan"
+          },
+          {
+            "so_thu_tu": 2,
+            "tieu_de": "So sánh",
+            "gach_dau_dong": [
+              "Cách 1 chắc chắn nhưng chậm",
+              "Cách 2 nhanh hơn nhiều khi sách dày"
+            ],
+            "concept_tag": "thuat_toan"
+          },
+          {
+            "so_thu_tu": 3,
+            "tieu_de": "Bài toán mở",
+            "gach_dau_dong": [
+              "Tìm cách đếm học sinh toàn trường nhanh nhất",
+              "Gợi ý: chia theo lớp rồi cộng lại"
+            ],
+            "concept_tag": "thuat_toan"
+          }
+        ]
+      },
+      "pipeline_timestamps": {
+        "b1_requirements_at": "2026-07-12T08:00:00+00:00",
+        "b2_giao_an_at": "2026-07-12T09:00:00+00:00",
+        "b3_reviewed_at": "2026-07-12T10:00:00+00:00",
+        "b4_summarize_at": "2026-07-12T11:00:00+00:00",
+        "b5_generated_at": "2026-07-12T12:00:00+00:00",
+        "b6_variants_at": "2026-07-12T13:00:00+00:00",
+        "b7_submitted_at": "2026-07-12T14:00:00+00:00",
+        "b8_published_at": "2026-07-12T15:00:00+00:00"
+      },
+      "created_by": "seed_demo"
+    },
+    {
+      "id": "quiz_ct_thinking_thuthach_01",
+      "lesson_id": "ct-thinking",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "quiz",
+      "variant": {
+        "difficulty": "thu_thach",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "thuat_toan"
+      ],
+      "title_vi": "Quiz thử thách: thuật toán trong tình huống mới",
+      "est_minutes": 6,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {
+        "questions": [
+          {
+            "idx": 0,
+            "cau_hoi": "Robot quét nhà theo quy tắc: đi thẳng; đụng tường thì xoay phải 90 độ. Trong căn phòng hình vuông trống, robot sẽ đi theo hình gì?",
+            "lua_chon": [
+              "Đường chéo phòng",
+              "Hình tròn",
+              "Men theo viền phòng hình vuông",
+              "Đứng yên một chỗ"
+            ],
+            "concept_tag": "thuat_toan",
+            "distractor_tags": {}
+          },
+          {
+            "idx": 1,
+            "cau_hoi": "Thuật toán tìm trang 200 của cuốn sách 400 trang NHANH nhất là?",
+            "lua_chon": [
+              "Lật từng trang từ trang 1",
+              "Mở giữa sách, so số trang rồi thu hẹp dần",
+              "Lật từ trang cuối lật về",
+              "Mở ngẫu nhiên đến khi trúng"
+            ],
+            "concept_tag": "thuat_toan",
+            "distractor_tags": {}
+          },
+          {
+            "idx": 2,
+            "cau_hoi": "Một thuật toán TỐT cần điều gì trước tiên?",
+            "lua_chon": [
+              "Cho kết quả đúng trong mọi tình huống của bài toán",
+              "Thật dài và phức tạp",
+              "Chỉ chạy trên máy tính đắt tiền",
+              "Không ai hiểu được"
+            ],
+            "concept_tag": "thuat_toan",
+            "distractor_tags": {}
+          },
+          {
+            "idx": 3,
+            "cau_hoi": "Chia nhỏ bài toán tổ chức hội chợ lớp hợp lý nhất là?",
+            "lua_chon": [
+              "Cả lớp cùng làm mọi việc một lúc",
+              "Chỉ một bạn làm tất cả",
+              "Không cần chuẩn bị gì",
+              "Phân nhóm việc: gian hàng, trang trí, hậu cần, truyền thông"
+            ],
+            "concept_tag": "thuat_toan",
+            "distractor_tags": {}
+          }
+        ]
+      },
+      "pipeline_timestamps": {
+        "b1_requirements_at": "2026-07-12T08:00:00+00:00",
+        "b2_giao_an_at": "2026-07-12T09:00:00+00:00",
+        "b3_reviewed_at": "2026-07-12T10:00:00+00:00",
+        "b4_summarize_at": "2026-07-12T11:00:00+00:00",
+        "b5_generated_at": "2026-07-12T12:00:00+00:00",
+        "b6_variants_at": "2026-07-12T13:00:00+00:00",
+        "b7_submitted_at": "2026-07-12T14:00:00+00:00",
+        "b8_published_at": "2026-07-12T15:00:00+00:00"
+      },
+      "created_by": "seed_demo"
+    },
+    {
+      "id": "bt_ct_thinking_cungco_01",
+      "lesson_id": "ct-thinking",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "exercise",
+      "variant": {
+        "difficulty": "cung_co",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "thuat_toan"
+      ],
+      "title_vi": "Bài tập củng cố: bước nhỏ đầu tiên",
+      "est_minutes": 5,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {
+        "trac_nghiem": [
+          {
+            "idx": 0,
+            "cau_hoi": "Bước ĐẦU TIÊN khi rửa cốc là gì?",
+            "lua_chon": [
+              "Úp cốc lên giá",
+              "Cầm cốc đến chỗ vòi nước",
+              "Lau khô cốc",
+              "Cất cốc vào tủ"
+            ],
+            "concept_tag": "thuat_toan"
+          },
+          {
+            "idx": 1,
+            "cau_hoi": "Việc tô màu bức tranh nên chia thành các bước nào?",
+            "lua_chon": [
+              "Chọn màu → tô từng mảng → kiểm tra lại",
+              "Cứ tô, không cần nghĩ",
+              "Tô xong rồi mới chọn màu",
+              "Kiểm tra lại trước khi tô bất kỳ nét nào"
+            ],
+            "concept_tag": "thuat_toan"
+          }
+        ],
+        "tu_luan": []
+      },
+      "pipeline_timestamps": {
+        "b1_requirements_at": "2026-07-12T08:00:00+00:00",
+        "b2_giao_an_at": "2026-07-12T09:00:00+00:00",
+        "b3_reviewed_at": "2026-07-12T10:00:00+00:00",
+        "b4_summarize_at": "2026-07-12T11:00:00+00:00",
+        "b5_generated_at": "2026-07-12T12:00:00+00:00",
+        "b6_variants_at": "2026-07-12T13:00:00+00:00",
+        "b7_submitted_at": "2026-07-12T14:00:00+00:00",
+        "b8_published_at": "2026-07-12T15:00:00+00:00"
+      },
+      "created_by": "seed_demo"
+    },
+    {
+      "id": "bt_ct_thinking_thuthach_01",
+      "lesson_id": "ct-thinking",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "exercise",
+      "variant": {
+        "difficulty": "thu_thach",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "thuat_toan"
+      ],
+      "title_vi": "Bài tập thử thách: sửa thuật toán bị sai",
+      "est_minutes": 12,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {
+        "trac_nghiem": [
+          {
+            "idx": 0,
+            "cau_hoi": "Quy tắc men tường phải giúp robot thoát mê cung vì sao?",
+            "lua_chon": [
+              "Robot đi nhanh hơn bình thường",
+              "Mê cung tự mở đường",
+              "Tay phải luôn chạm tường nên robot lần theo tường tới cửa ra",
+              "Robot nhìn thấy toàn bộ mê cung"
+            ],
+            "concept_tag": "thuat_toan"
+          },
+          {
+            "idx": 1,
+            "cau_hoi": "Khi thuật toán cho kết quả sai ở MỘT tình huống, ta nên làm gì?",
+            "lua_chon": [
+              "Bỏ luôn bài toán",
+              "Tìm bước gây sai và sửa lại quy tắc",
+              "Chạy lại y nguyên nhiều lần",
+              "Đổ lỗi cho máy tính"
+            ],
+            "concept_tag": "thuat_toan"
+          }
+        ],
+        "tu_luan": [
+          {
+            "idx": 2,
+            "de_bai": "Thiết kế thuật toán giúp bạn trực nhật chia đều 30 quyển vở cho 5 tổ: mô tả từng bước và giải thích vì sao cách của em chia đều.",
+            "concept_tag": "thuat_toan"
+          }
+        ]
+      },
+      "pipeline_timestamps": {
+        "b1_requirements_at": "2026-07-12T08:00:00+00:00",
+        "b2_giao_an_at": "2026-07-12T09:00:00+00:00",
+        "b3_reviewed_at": "2026-07-12T10:00:00+00:00",
+        "b4_summarize_at": "2026-07-12T11:00:00+00:00",
+        "b5_generated_at": "2026-07-12T12:00:00+00:00",
+        "b6_variants_at": "2026-07-12T13:00:00+00:00",
+        "b7_submitted_at": "2026-07-12T14:00:00+00:00",
+        "b8_published_at": "2026-07-12T15:00:00+00:00"
+      },
+      "created_by": "seed_demo"
+    },
+    {
+      "id": "video_blockly_basics_thuthach_01",
+      "lesson_id": "blockly-basics",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "video",
+      "variant": {
+        "difficulty": "thu_thach",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "su_kien_block"
+      ],
+      "title_vi": "Video thử thách: nhiều sự kiện trong một trò chơi",
+      "est_minutes": 4,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {
+        "script": {
+          "ten_bai": "Nhiều sự kiện trong một trò chơi",
+          "phan_doan": [
+            {
+              "loai": "hook",
+              "loi_doc": "Một chương trình có thể chờ nhiều sự kiện cùng lúc không? Có chứ!"
+            },
+            {
+              "loai": "y_chinh",
+              "loi_doc": "Em có thể đặt hai khối sự kiện song song: khi bấm phím cách cho nhân vật nhảy, khi chạm biên cho nhân vật quay đầu. Mỗi sự kiện mở một nhánh chạy riêng — như hai người trực hai cái chuông khác nhau. Thứ tự khối trong mỗi nhánh vẫn chạy từ trên xuống."
+            },
+            {
+              "loai": "chot",
+              "loi_doc": "Biết dùng nhiều sự kiện, em điều khiển được trò chơi thật sự — thử làm nhân vật vừa chạy vừa nhảy xem."
+            }
+          ]
+        },
+        "video_path": "",
+        "duration_s": 0
+      },
+      "pipeline_timestamps": {
+        "b1_requirements_at": "2026-07-13T08:00:00+00:00",
+        "b2_giao_an_at": "2026-07-13T09:00:00+00:00",
+        "b3_reviewed_at": "2026-07-13T10:00:00+00:00",
+        "b4_summarize_at": "2026-07-13T11:00:00+00:00",
+        "b5_generated_at": "2026-07-13T12:00:00+00:00",
+        "b6_variants_at": "2026-07-13T13:00:00+00:00",
+        "b7_submitted_at": "2026-07-13T14:00:00+00:00",
+        "b8_published_at": "2026-07-13T15:00:00+00:00"
+      },
+      "created_by": "seed_demo"
+    },
+    {
+      "id": "slide_blockly_basics_cungco_01",
+      "lesson_id": "blockly-basics",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "slide",
+      "variant": {
+        "difficulty": "cung_co",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "su_kien_block"
+      ],
+      "title_vi": "Slide củng cố: khối lệnh là gì?",
+      "est_minutes": 3,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {
+        "ten_bai": "Khối lệnh là gì?",
+        "slides": [
+          {
+            "so_thu_tu": 1,
+            "tieu_de": "Khối lệnh như mảnh ghép",
+            "gach_dau_dong": [
+              "Mỗi khối = một lệnh",
+              "Ghép khít nhau thành chuỗi"
+            ],
+            "concept_tag": "su_kien_block"
+          },
+          {
+            "so_thu_tu": 2,
+            "tieu_de": "Khối sự kiện là điểm bắt đầu",
+            "gach_dau_dong": [
+              "Khi bấm nút chạy là điểm xuất phát",
+              "Không có nó, chương trình đứng im"
+            ],
+            "concept_tag": "su_kien_block"
+          },
+          {
+            "so_thu_tu": 3,
+            "tieu_de": "Thử ngay",
+            "gach_dau_dong": [
+              "Ghép khối nói Xin chào dưới khối sự kiện",
+              "Bấm chạy và quan sát"
+            ],
+            "concept_tag": "su_kien_block"
+          }
+        ]
+      },
+      "pipeline_timestamps": {
+        "b1_requirements_at": "2026-07-13T08:00:00+00:00",
+        "b2_giao_an_at": "2026-07-13T09:00:00+00:00",
+        "b3_reviewed_at": "2026-07-13T10:00:00+00:00",
+        "b4_summarize_at": "2026-07-13T11:00:00+00:00",
+        "b5_generated_at": "2026-07-13T12:00:00+00:00",
+        "b6_variants_at": "2026-07-13T13:00:00+00:00",
+        "b7_submitted_at": "2026-07-13T14:00:00+00:00",
+        "b8_published_at": "2026-07-13T15:00:00+00:00"
+      },
+      "created_by": "seed_demo"
+    },
+    {
+      "id": "slide_blockly_basics_chuan_01",
+      "lesson_id": "blockly-basics",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "slide",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "su_kien_block"
+      ],
+      "title_vi": "Slide: khối lệnh & sự kiện trong Blockly",
+      "est_minutes": 4,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {
+        "ten_bai": "Khối lệnh & sự kiện trong Blockly",
+        "slides": [
+          {
+            "so_thu_tu": 1,
+            "tieu_de": "Ba loại khối cơ bản",
+            "gach_dau_dong": [
+              "Khối sự kiện: khi nào chạy",
+              "Khối hành động: làm gì",
+              "Khối điều khiển: chạy thế nào"
+            ],
+            "concept_tag": "su_kien_block"
+          },
+          {
+            "so_thu_tu": 2,
+            "tieu_de": "Chương trình chạy từ trên xuống",
+            "gach_dau_dong": [
+              "Các khối gắn dưới sự kiện chạy lần lượt",
+              "Khối rời chuỗi sẽ không chạy"
+            ],
+            "concept_tag": "su_kien_block"
+          },
+          {
+            "so_thu_tu": 3,
+            "tieu_de": "Ví dụ",
+            "gach_dau_dong": [
+              "Khi bấm nút chạy → tiến 10 bước → nói Chào bạn"
+            ],
+            "concept_tag": "su_kien_block"
+          },
+          {
+            "so_thu_tu": 4,
+            "tieu_de": "Ghi nhớ",
+            "gach_dau_dong": [
+              "Luôn bắt đầu từ một khối sự kiện",
+              "Kiểm tra các khối đã ghép khít chưa"
+            ],
+            "concept_tag": "su_kien_block"
+          }
+        ]
+      },
+      "pipeline_timestamps": {
+        "b1_requirements_at": "2026-07-13T08:00:00+00:00",
+        "b2_giao_an_at": "2026-07-13T09:00:00+00:00",
+        "b3_reviewed_at": "2026-07-13T10:00:00+00:00",
+        "b4_summarize_at": "2026-07-13T11:00:00+00:00",
+        "b5_generated_at": "2026-07-13T12:00:00+00:00",
+        "b6_variants_at": "2026-07-13T13:00:00+00:00",
+        "b7_submitted_at": "2026-07-13T14:00:00+00:00",
+        "b8_published_at": "2026-07-13T15:00:00+00:00"
+      },
+      "created_by": "seed_demo"
+    },
+    {
+      "id": "slide_blockly_basics_thuthach_01",
+      "lesson_id": "blockly-basics",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "slide",
+      "variant": {
+        "difficulty": "thu_thach",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "su_kien_block"
+      ],
+      "title_vi": "Slide thử thách: nhiều sự kiện — một chương trình",
+      "est_minutes": 5,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {
+        "ten_bai": "Nhiều sự kiện — một chương trình",
+        "slides": [
+          {
+            "so_thu_tu": 1,
+            "tieu_de": "Hai chuông, hai người trực",
+            "gach_dau_dong": [
+              "Mỗi khối sự kiện mở một nhánh riêng",
+              "Các nhánh hoạt động độc lập"
+            ],
+            "concept_tag": "su_kien_block"
+          },
+          {
+            "so_thu_tu": 2,
+            "tieu_de": "Ví dụ trò chơi",
+            "gach_dau_dong": [
+              "Khi bấm phím cách → nhảy",
+              "Khi chạm biên → quay đầu"
+            ],
+            "concept_tag": "su_kien_block"
+          },
+          {
+            "so_thu_tu": 3,
+            "tieu_de": "Thử thách",
+            "gach_dau_dong": [
+              "Thêm sự kiện khi chạm vật phẩm → cộng điểm",
+              "Đoán xem: hai sự kiện xảy ra cùng lúc thì sao?"
+            ],
+            "concept_tag": "su_kien_block"
+          }
+        ]
+      },
+      "pipeline_timestamps": {
+        "b1_requirements_at": "2026-07-13T08:00:00+00:00",
+        "b2_giao_an_at": "2026-07-13T09:00:00+00:00",
+        "b3_reviewed_at": "2026-07-13T10:00:00+00:00",
+        "b4_summarize_at": "2026-07-13T11:00:00+00:00",
+        "b5_generated_at": "2026-07-13T12:00:00+00:00",
+        "b6_variants_at": "2026-07-13T13:00:00+00:00",
+        "b7_submitted_at": "2026-07-13T14:00:00+00:00",
+        "b8_published_at": "2026-07-13T15:00:00+00:00"
+      },
+      "created_by": "seed_demo"
+    },
+    {
+      "id": "quiz_blockly_basics_cungco_01",
+      "lesson_id": "blockly-basics",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "quiz",
+      "variant": {
+        "difficulty": "cung_co",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "su_kien_block"
+      ],
+      "title_vi": "Quiz 2 câu khởi động: khối sự kiện",
+      "est_minutes": 3,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {
+        "questions": [
+          {
+            "idx": 0,
+            "cau_hoi": "Khối nào PHẢI có để chương trình biết lúc nào bắt đầu?",
+            "lua_chon": [
+              "Khối màu tím bất kỳ",
+              "Không cần khối nào",
+              "Khối sự kiện, ví dụ khi bấm nút chạy",
+              "Khối nói Xin chào"
+            ],
+            "concept_tag": "su_kien_block",
+            "distractor_tags": {}
+          },
+          {
+            "idx": 1,
+            "cau_hoi": "Ghép các khối trong Blockly giống trò chơi nào?",
+            "lua_chon": [
+              "Đá bóng",
+              "Ghép mảnh hình khít vào nhau",
+              "Nhảy dây",
+              "Trốn tìm"
+            ],
+            "concept_tag": "su_kien_block",
+            "distractor_tags": {}
+          }
+        ]
+      },
+      "pipeline_timestamps": {
+        "b1_requirements_at": "2026-07-13T08:00:00+00:00",
+        "b2_giao_an_at": "2026-07-13T09:00:00+00:00",
+        "b3_reviewed_at": "2026-07-13T10:00:00+00:00",
+        "b4_summarize_at": "2026-07-13T11:00:00+00:00",
+        "b5_generated_at": "2026-07-13T12:00:00+00:00",
+        "b6_variants_at": "2026-07-13T13:00:00+00:00",
+        "b7_submitted_at": "2026-07-13T14:00:00+00:00",
+        "b8_published_at": "2026-07-13T15:00:00+00:00"
+      },
+      "created_by": "seed_demo"
+    },
+    {
+      "id": "quiz_blockly_basics_thuthach_01",
+      "lesson_id": "blockly-basics",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "quiz",
+      "variant": {
+        "difficulty": "thu_thach",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "su_kien_block"
+      ],
+      "title_vi": "Quiz thử thách: phối hợp nhiều sự kiện",
+      "est_minutes": 6,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {
+        "questions": [
+          {
+            "idx": 0,
+            "cau_hoi": "Chương trình có 2 sự kiện: bấm phím cách → nhảy; chạm biên → quay đầu. Nhân vật chạm biên ĐÚNG LÚC em bấm phím cách. Chuyện gì xảy ra?",
+            "lua_chon": [
+              "Chỉ nhảy, bỏ qua quay đầu",
+              "Chương trình dừng hẳn",
+              "Cả hai nhánh đều không chạy",
+              "Nhân vật vừa quay đầu vừa nhảy — hai nhánh cùng chạy"
+            ],
+            "concept_tag": "su_kien_block",
+            "distractor_tags": {}
+          },
+          {
+            "idx": 1,
+            "cau_hoi": "Vì sao nên tách trò chơi thành nhiều khối sự kiện thay vì dồn hết vào một chuỗi?",
+            "lua_chon": [
+              "Để chương trình dài hơn",
+              "Vì một chuỗi chỉ chứa được 3 khối",
+              "Mỗi tình huống được xử lý riêng, dễ hiểu dễ sửa",
+              "Để máy chạy chậm lại"
+            ],
+            "concept_tag": "su_kien_block",
+            "distractor_tags": {}
+          },
+          {
+            "idx": 2,
+            "cau_hoi": "Khối khi bấm phím mũi tên phải gắn với tiến 10 bước. Em bấm phím 3 lần thì nhân vật tiến bao nhiêu bước?",
+            "lua_chon": [
+              "10",
+              "30",
+              "3",
+              "0"
+            ],
+            "concept_tag": "su_kien_block",
+            "distractor_tags": {}
+          },
+          {
+            "idx": 3,
+            "cau_hoi": "Trong một nhánh sự kiện, đổi chỗ tiến 10 bước và nói Tới nơi rồi thì?",
+            "lua_chon": [
+              "Nhân vật nói trước rồi mới tiến — thứ tự trong nhánh vẫn từ trên xuống",
+              "Không có gì thay đổi",
+              "Chương trình báo lỗi",
+              "Cả hai khối chạy cùng một lúc"
+            ],
+            "concept_tag": "su_kien_block",
+            "distractor_tags": {}
+          }
+        ]
+      },
+      "pipeline_timestamps": {
+        "b1_requirements_at": "2026-07-13T08:00:00+00:00",
+        "b2_giao_an_at": "2026-07-13T09:00:00+00:00",
+        "b3_reviewed_at": "2026-07-13T10:00:00+00:00",
+        "b4_summarize_at": "2026-07-13T11:00:00+00:00",
+        "b5_generated_at": "2026-07-13T12:00:00+00:00",
+        "b6_variants_at": "2026-07-13T13:00:00+00:00",
+        "b7_submitted_at": "2026-07-13T14:00:00+00:00",
+        "b8_published_at": "2026-07-13T15:00:00+00:00"
+      },
+      "created_by": "seed_demo"
+    },
+    {
+      "id": "bt_blockly_basics_cungco_01",
+      "lesson_id": "blockly-basics",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "exercise",
+      "variant": {
+        "difficulty": "cung_co",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "su_kien_block"
+      ],
+      "title_vi": "Bài tập củng cố: nhận diện khối sự kiện",
+      "est_minutes": 5,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {
+        "trac_nghiem": [
+          {
+            "idx": 0,
+            "cau_hoi": "Khối khi bấm nút chạy thuộc loại khối nào?",
+            "lua_chon": [
+              "Khối hành động",
+              "Khối trang trí",
+              "Khối sự kiện",
+              "Khối âm thanh"
+            ],
+            "concept_tag": "su_kien_block"
+          },
+          {
+            "idx": 1,
+            "cau_hoi": "Em ghép khối nói Xin chào dưới khối khi bấm nút chạy. Bấm nút thì chuyện gì xảy ra?",
+            "lua_chon": [
+              "Không có gì xảy ra",
+              "Nhân vật nói Xin chào",
+              "Nhân vật biến mất",
+              "Máy phát nhạc"
+            ],
+            "concept_tag": "su_kien_block"
+          }
+        ],
+        "tu_luan": []
+      },
+      "pipeline_timestamps": {
+        "b1_requirements_at": "2026-07-13T08:00:00+00:00",
+        "b2_giao_an_at": "2026-07-13T09:00:00+00:00",
+        "b3_reviewed_at": "2026-07-13T10:00:00+00:00",
+        "b4_summarize_at": "2026-07-13T11:00:00+00:00",
+        "b5_generated_at": "2026-07-13T12:00:00+00:00",
+        "b6_variants_at": "2026-07-13T13:00:00+00:00",
+        "b7_submitted_at": "2026-07-13T14:00:00+00:00",
+        "b8_published_at": "2026-07-13T15:00:00+00:00"
+      },
+      "created_by": "seed_demo"
+    },
+    {
+      "id": "bt_blockly_basics_thuthach_01",
+      "lesson_id": "blockly-basics",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "exercise",
+      "variant": {
+        "difficulty": "thu_thach",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "su_kien_block"
+      ],
+      "title_vi": "Bài tập thử thách: thiết kế trò chơi nhiều sự kiện",
+      "est_minutes": 12,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {
+        "trac_nghiem": [
+          {
+            "idx": 0,
+            "cau_hoi": "Trò chơi cần: bấm phím cách để nhảy, chạm vật phẩm để cộng điểm. Cần ÍT NHẤT mấy khối sự kiện?",
+            "lua_chon": [
+              "1",
+              "3",
+              "0",
+              "2"
+            ],
+            "concept_tag": "su_kien_block"
+          },
+          {
+            "idx": 1,
+            "cau_hoi": "Hai nhánh sự kiện cùng điều khiển một nhân vật dễ gây ra điều gì nếu không cẩn thận?",
+            "lua_chon": [
+              "Máy tính bị hỏng",
+              "Blockly tự xóa khối",
+              "Hành động chồng chéo, ví dụ vừa nhảy vừa quay đầu, khó lường",
+              "Không thể bấm nút chạy"
+            ],
+            "concept_tag": "su_kien_block"
+          }
+        ],
+        "tu_luan": [
+          {
+            "idx": 2,
+            "de_bai": "Thiết kế bằng lời các nhánh sự kiện cho trò chơi hứng táo: táo rơi từ trên xuống, giỏ di chuyển theo phím trái phải, hứng trúng thì cộng điểm.",
+            "concept_tag": "su_kien_block"
+          }
+        ]
+      },
+      "pipeline_timestamps": {
+        "b1_requirements_at": "2026-07-13T08:00:00+00:00",
+        "b2_giao_an_at": "2026-07-13T09:00:00+00:00",
+        "b3_reviewed_at": "2026-07-13T10:00:00+00:00",
+        "b4_summarize_at": "2026-07-13T11:00:00+00:00",
+        "b5_generated_at": "2026-07-13T12:00:00+00:00",
+        "b6_variants_at": "2026-07-13T13:00:00+00:00",
+        "b7_submitted_at": "2026-07-13T14:00:00+00:00",
+        "b8_published_at": "2026-07-13T15:00:00+00:00"
+      },
+      "created_by": "seed_demo"
+    },
+    {
+      "id": "video_blockly_loops_cungco_01",
+      "lesson_id": "blockly-loops",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "video",
+      "variant": {
+        "difficulty": "cung_co",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "vong_lap"
+      ],
+      "title_vi": "Video 2 phút: vòng lặp qua trò phát kẹo",
+      "est_minutes": 2,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {
+        "script": {
+          "ten_bai": "Vòng lặp qua trò phát kẹo",
+          "phan_doan": [
+            {
+              "loai": "hook",
+              "loi_doc": "Phát 12 viên kẹo cho các bạn, em làm động tác gì lặp đi lặp lại?"
+            },
+            {
+              "loai": "y_chinh",
+              "loi_doc": "Mỗi lần phát một viên: lấy kẹo, đưa bạn. Lặp 12 lần là xong. Khối lặp lại 12 lần trong Blockly cũng vậy — việc bên trong được máy làm đủ số lần, em không phải ghép 12 khối giống nhau."
+            },
+            {
+              "loai": "chot",
+              "loi_doc": "Thấy việc lặp đi lặp lại — dùng vòng lặp. Đơn giản vậy thôi!"
+            }
+          ]
+        },
+        "video_path": "",
+        "duration_s": 0
+      },
+      "pipeline_timestamps": {
+        "b1_requirements_at": "2026-07-14T08:00:00+00:00",
+        "b2_giao_an_at": "2026-07-14T09:00:00+00:00",
+        "b3_reviewed_at": "2026-07-14T10:00:00+00:00",
+        "b4_summarize_at": "2026-07-14T11:00:00+00:00",
+        "b5_generated_at": "2026-07-14T12:00:00+00:00",
+        "b6_variants_at": "2026-07-14T13:00:00+00:00",
+        "b7_submitted_at": "2026-07-14T14:00:00+00:00",
+        "b8_published_at": "2026-07-14T15:00:00+00:00"
+      },
+      "created_by": "seed_demo"
+    },
+    {
+      "id": "video_blockly_loops_thuthach_01",
+      "lesson_id": "blockly-loops",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "video",
+      "variant": {
+        "difficulty": "thu_thach",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "vong_lap",
+        "vong_lap_long"
+      ],
+      "title_vi": "Video thử thách: vòng lặp trong vòng lặp",
+      "est_minutes": 4,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {
+        "script": {
+          "ten_bai": "Vòng lặp trong vòng lặp",
+          "phan_doan": [
+            {
+              "loai": "hook",
+              "loi_doc": "Vẽ một hàng gạch thì dễ rồi. Nhưng vẽ cả bức tường 5 hàng, mỗi hàng 8 viên thì sao?"
+            },
+            {
+              "loai": "y_chinh",
+              "loi_doc": "Đặt vòng lặp trong vòng lặp: vòng ngoài lặp 5 lần cho từng hàng, vòng trong lặp 8 lần vẽ từng viên gạch của hàng đó. Vòng trong chạy trọn vẹn 8 lần cho MỖI lần của vòng ngoài — tổng cộng 40 viên gạch."
+            },
+            {
+              "loai": "chot",
+              "loi_doc": "Vòng lặp lồng nhau: ngoài đếm hàng, trong đếm cột. Nắm được nó, em vẽ được cả hoa văn gạch bông."
+            }
+          ]
+        },
+        "video_path": "",
+        "duration_s": 0
+      },
+      "pipeline_timestamps": {
+        "b1_requirements_at": "2026-07-14T08:00:00+00:00",
+        "b2_giao_an_at": "2026-07-14T09:00:00+00:00",
+        "b3_reviewed_at": "2026-07-14T10:00:00+00:00",
+        "b4_summarize_at": "2026-07-14T11:00:00+00:00",
+        "b5_generated_at": "2026-07-14T12:00:00+00:00",
+        "b6_variants_at": "2026-07-14T13:00:00+00:00",
+        "b7_submitted_at": "2026-07-14T14:00:00+00:00",
+        "b8_published_at": "2026-07-14T15:00:00+00:00"
+      },
+      "created_by": "seed_demo"
+    },
+    {
+      "id": "slide_blockly_loops_cungco_01",
+      "lesson_id": "blockly-loops",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "slide",
+      "variant": {
+        "difficulty": "cung_co",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "vong_lap"
+      ],
+      "title_vi": "Slide củng cố: vòng lặp qua ví dụ phát kẹo",
+      "est_minutes": 3,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {
+        "ten_bai": "Vòng lặp qua ví dụ phát kẹo",
+        "slides": [
+          {
+            "so_thu_tu": 1,
+            "tieu_de": "Việc lặp đi lặp lại",
+            "gach_dau_dong": [
+              "Phát kẹo: lấy 1 viên, đưa 1 bạn",
+              "Làm 12 lần giống hệt nhau"
+            ],
+            "concept_tag": "vong_lap"
+          },
+          {
+            "so_thu_tu": 2,
+            "tieu_de": "Khối lặp lại N lần",
+            "gach_dau_dong": [
+              "Việc cần lặp đặt VÀO TRONG khối",
+              "N là số lần máy tự làm"
+            ],
+            "concept_tag": "vong_lap"
+          },
+          {
+            "so_thu_tu": 3,
+            "tieu_de": "Em thử",
+            "gach_dau_dong": [
+              "Đổi N từ 12 thành 4 thì phát được mấy viên?"
+            ],
+            "concept_tag": "vong_lap"
+          }
+        ]
+      },
+      "pipeline_timestamps": {
+        "b1_requirements_at": "2026-07-14T08:00:00+00:00",
+        "b2_giao_an_at": "2026-07-14T09:00:00+00:00",
+        "b3_reviewed_at": "2026-07-14T10:00:00+00:00",
+        "b4_summarize_at": "2026-07-14T11:00:00+00:00",
+        "b5_generated_at": "2026-07-14T12:00:00+00:00",
+        "b6_variants_at": "2026-07-14T13:00:00+00:00",
+        "b7_submitted_at": "2026-07-14T14:00:00+00:00",
+        "b8_published_at": "2026-07-14T15:00:00+00:00"
+      },
+      "created_by": "seed_demo"
+    },
+    {
+      "id": "slide_blockly_loops_chuan_01",
+      "lesson_id": "blockly-loops",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "slide",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "vong_lap"
+      ],
+      "title_vi": "Slide: vòng lặp — lặp lại N lần",
+      "est_minutes": 4,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {
+        "ten_bai": "Vòng lặp: lặp lại N lần",
+        "slides": [
+          {
+            "so_thu_tu": 1,
+            "tieu_de": "Vì sao cần vòng lặp?",
+            "gach_dau_dong": [
+              "Ghép 10 khối tiến một bước rất dài",
+              "1 khối lặp + 1 khối tiến là đủ"
+            ],
+            "concept_tag": "vong_lap"
+          },
+          {
+            "so_thu_tu": 2,
+            "tieu_de": "Cấu tạo khối lặp",
+            "gach_dau_dong": [
+              "Số lần lặp N ghi ở đầu khối",
+              "Các khối bên trong chạy N lần"
+            ],
+            "concept_tag": "vong_lap"
+          },
+          {
+            "so_thu_tu": 3,
+            "tieu_de": "Vẽ hình vuông",
+            "gach_dau_dong": [
+              "Lặp 4 lần: tiến 100 bước, xoay phải 90 độ"
+            ],
+            "concept_tag": "vong_lap"
+          },
+          {
+            "so_thu_tu": 4,
+            "tieu_de": "Ghi nhớ",
+            "gach_dau_dong": [
+              "Việc giống nhau lặp nhiều lần → vòng lặp",
+              "Đổi N để đổi số lần, không ghép thêm khối"
+            ],
+            "concept_tag": "vong_lap"
+          }
+        ]
+      },
+      "pipeline_timestamps": {
+        "b1_requirements_at": "2026-07-14T08:00:00+00:00",
+        "b2_giao_an_at": "2026-07-14T09:00:00+00:00",
+        "b3_reviewed_at": "2026-07-14T10:00:00+00:00",
+        "b4_summarize_at": "2026-07-14T11:00:00+00:00",
+        "b5_generated_at": "2026-07-14T12:00:00+00:00",
+        "b6_variants_at": "2026-07-14T13:00:00+00:00",
+        "b7_submitted_at": "2026-07-14T14:00:00+00:00",
+        "b8_published_at": "2026-07-14T15:00:00+00:00"
+      },
+      "created_by": "seed_demo"
+    },
+    {
+      "id": "slide_blockly_loops_thuthach_01",
+      "lesson_id": "blockly-loops",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "slide",
+      "variant": {
+        "difficulty": "thu_thach",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "vong_lap_long"
+      ],
+      "title_vi": "Slide thử thách: vòng lặp lồng nhau",
+      "est_minutes": 5,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {
+        "ten_bai": "Vòng lặp lồng nhau",
+        "slides": [
+          {
+            "so_thu_tu": 1,
+            "tieu_de": "Bài toán bức tường",
+            "gach_dau_dong": [
+              "5 hàng gạch, mỗi hàng 8 viên",
+              "Không lẽ ghép 40 khối vẽ?"
+            ],
+            "concept_tag": "vong_lap_long"
+          },
+          {
+            "so_thu_tu": 2,
+            "tieu_de": "Vòng trong vòng",
+            "gach_dau_dong": [
+              "Vòng ngoài: lặp 5 lần — từng hàng",
+              "Vòng trong: lặp 8 lần — từng viên",
+              "Vòng trong chạy đủ 8 lần cho mỗi hàng"
+            ],
+            "concept_tag": "vong_lap_long"
+          },
+          {
+            "so_thu_tu": 3,
+            "tieu_de": "Đếm tổng số lần",
+            "gach_dau_dong": [
+              "5 × 8 = 40 lần vẽ gạch",
+              "Đổi 5 và 8 để có tường to nhỏ tùy ý"
+            ],
+            "concept_tag": "vong_lap_long"
+          },
+          {
+            "so_thu_tu": 4,
+            "tieu_de": "Thử thách",
+            "gach_dau_dong": [
+              "Dùng 2 vòng lặp vẽ hoa văn ô vuông 3 × 3"
+            ],
+            "concept_tag": "vong_lap_long"
+          }
+        ]
+      },
+      "pipeline_timestamps": {
+        "b1_requirements_at": "2026-07-14T08:00:00+00:00",
+        "b2_giao_an_at": "2026-07-14T09:00:00+00:00",
+        "b3_reviewed_at": "2026-07-14T10:00:00+00:00",
+        "b4_summarize_at": "2026-07-14T11:00:00+00:00",
+        "b5_generated_at": "2026-07-14T12:00:00+00:00",
+        "b6_variants_at": "2026-07-14T13:00:00+00:00",
+        "b7_submitted_at": "2026-07-14T14:00:00+00:00",
+        "b8_published_at": "2026-07-14T15:00:00+00:00"
+      },
+      "created_by": "seed_demo"
+    },
+    {
+      "id": "quiz_blockly_loops_cungco_01",
+      "lesson_id": "blockly-loops",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "quiz",
+      "variant": {
+        "difficulty": "cung_co",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "vong_lap"
+      ],
+      "title_vi": "Quiz 2 câu khởi động: đếm số lần lặp",
+      "est_minutes": 3,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {
+        "questions": [
+          {
+            "idx": 0,
+            "cau_hoi": "Khối lặp lại 12 lần chứa phát 1 viên kẹo. Máy phát tổng cộng mấy viên?",
+            "lua_chon": [
+              "1",
+              "12",
+              "6",
+              "24"
+            ],
+            "concept_tag": "vong_lap",
+            "distractor_tags": {}
+          },
+          {
+            "idx": 1,
+            "cau_hoi": "Việc đặt bên trong khối lặp sẽ được máy làm thế nào?",
+            "lua_chon": [
+              "Tự làm đủ số lần ghi trên khối",
+              "Chỉ làm 1 lần",
+              "Không bao giờ làm",
+              "Làm mãi không dừng"
+            ],
+            "concept_tag": "vong_lap",
+            "distractor_tags": {}
+          }
+        ]
+      },
+      "pipeline_timestamps": {
+        "b1_requirements_at": "2026-07-14T08:00:00+00:00",
+        "b2_giao_an_at": "2026-07-14T09:00:00+00:00",
+        "b3_reviewed_at": "2026-07-14T10:00:00+00:00",
+        "b4_summarize_at": "2026-07-14T11:00:00+00:00",
+        "b5_generated_at": "2026-07-14T12:00:00+00:00",
+        "b6_variants_at": "2026-07-14T13:00:00+00:00",
+        "b7_submitted_at": "2026-07-14T14:00:00+00:00",
+        "b8_published_at": "2026-07-14T15:00:00+00:00"
+      },
+      "created_by": "seed_demo"
+    },
+    {
+      "id": "quiz_blockly_loops_thuthach_01",
+      "lesson_id": "blockly-loops",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "quiz",
+      "variant": {
+        "difficulty": "thu_thach",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "vong_lap_long"
+      ],
+      "title_vi": "Quiz thử thách: vòng lặp lồng nhau",
+      "est_minutes": 6,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {
+        "questions": [
+          {
+            "idx": 0,
+            "cau_hoi": "Vòng ngoài lặp 5 lần chứa vòng trong lặp 8 lần chứa vẽ 1 viên gạch. Tổng số viên gạch được vẽ?",
+            "lua_chon": [
+              "13",
+              "5",
+              "8",
+              "40"
+            ],
+            "concept_tag": "vong_lap_long",
+            "distractor_tags": {}
+          },
+          {
+            "idx": 1,
+            "cau_hoi": "Trong vòng lặp lồng nhau, vòng TRONG chạy thế nào?",
+            "lua_chon": [
+              "Chỉ chạy một lần duy nhất",
+              "Chạy song song với vòng ngoài",
+              "Chạy trọn vẹn số lần của nó cho MỖI lần lặp của vòng ngoài",
+              "Chạy trước khi vòng ngoài bắt đầu"
+            ],
+            "concept_tag": "vong_lap_long",
+            "distractor_tags": {}
+          },
+          {
+            "idx": 2,
+            "cau_hoi": "Muốn vẽ hoa văn 3 hàng, mỗi hàng 6 ô, em đặt số lần lặp thế nào?",
+            "lua_chon": [
+              "Vòng ngoài 18, vòng trong 18",
+              "Vòng ngoài 3, vòng trong 6",
+              "Một vòng duy nhất 9 lần",
+              "Vòng ngoài 6, vòng trong 6"
+            ],
+            "concept_tag": "vong_lap_long",
+            "distractor_tags": {}
+          },
+          {
+            "idx": 3,
+            "cau_hoi": "Đổi vòng lặp vẽ hình vuông thành lặp 3 lần: tiến 100 bước, xoay phải 120 độ — vẽ ra hình gì?",
+            "lua_chon": [
+              "Tam giác đều",
+              "Hình vuông",
+              "Lục giác",
+              "Ngôi sao"
+            ],
+            "concept_tag": "vong_lap",
+            "distractor_tags": {}
+          }
+        ]
+      },
+      "pipeline_timestamps": {
+        "b1_requirements_at": "2026-07-14T08:00:00+00:00",
+        "b2_giao_an_at": "2026-07-14T09:00:00+00:00",
+        "b3_reviewed_at": "2026-07-14T10:00:00+00:00",
+        "b4_summarize_at": "2026-07-14T11:00:00+00:00",
+        "b5_generated_at": "2026-07-14T12:00:00+00:00",
+        "b6_variants_at": "2026-07-14T13:00:00+00:00",
+        "b7_submitted_at": "2026-07-14T14:00:00+00:00",
+        "b8_published_at": "2026-07-14T15:00:00+00:00"
+      },
+      "created_by": "seed_demo"
+    },
+    {
+      "id": "bt_blockly_loops_cungco_01",
+      "lesson_id": "blockly-loops",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "exercise",
+      "variant": {
+        "difficulty": "cung_co",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "vong_lap"
+      ],
+      "title_vi": "Bài tập củng cố: đặt số lần lặp",
+      "est_minutes": 5,
+      "status": "published",
+      "origin": "ai_draft",
+      "payload": {
+        "trac_nghiem": [
+          {
+            "idx": 0,
+            "cau_hoi": "Phát 8 viên kẹo cho các bạn bằng vòng lặp, em đặt số lần lặp là?",
+            "lua_chon": [
+              "1",
+              "8",
+              "80",
+              "0"
+            ],
+            "concept_tag": "vong_lap"
+          },
+          {
+            "idx": 1,
+            "cau_hoi": "Việc nào đặt VÀO TRONG khối lặp?",
+            "lua_chon": [
+              "Việc cần làm đi làm lại, ví dụ phát 1 viên kẹo",
+              "Việc chỉ làm 1 lần lúc đầu",
+              "Tên chương trình",
+              "Màu của khối"
+            ],
+            "concept_tag": "vong_lap"
+          }
+        ],
+        "tu_luan": []
+      },
+      "pipeline_timestamps": {
+        "b1_requirements_at": "2026-07-14T08:00:00+00:00",
+        "b2_giao_an_at": "2026-07-14T09:00:00+00:00",
+        "b3_reviewed_at": "2026-07-14T10:00:00+00:00",
+        "b4_summarize_at": "2026-07-14T11:00:00+00:00",
+        "b5_generated_at": "2026-07-14T12:00:00+00:00",
+        "b6_variants_at": "2026-07-14T13:00:00+00:00",
+        "b7_submitted_at": "2026-07-14T14:00:00+00:00",
+        "b8_published_at": "2026-07-14T15:00:00+00:00"
+      },
+      "created_by": "seed_demo"
+    },
+    {
+      "id": "code_py_loops_stdout_01",
+      "lesson_id": "py-loops",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "exercise",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "vong_lap"
+      ],
+      "title_vi": "Luyện code: in tổng các số từ 1 đến N",
+      "origin": "ai_draft",
+      "created_by": "seed_demo",
+      "est_minutes": 10,
+      "status": "published",
+      "payload": {
+        "kind_practice": "python",
+        "starter_code": "n = int(input())\n# TODO: in ra tổng các số từ 1 đến n\n",
+        "tests_public": [
+          {
+            "idx": 0,
+            "kind": "stdout",
+            "input": "3",
+            "expected": "6",
+            "mo_ta": "Nhập 3 → in tổng 1+2+3 = 6"
+          },
+          {
+            "idx": 1,
+            "kind": "stdout",
+            "input": "5",
+            "expected": "15",
+            "mo_ta": "Nhập 5 → in tổng 1+2+3+4+5 = 15"
+          }
+        ],
+        "hints": [
+          "Gợi ý hướng: em cần một biến để cộng dồn, rồi dùng vòng lặp for chạy qua từng số từ 1 đến n.",
+          "Gợi ý cụ thể: tong = 0; sau đó for i in range(1, n + 1): tong += i; cuối cùng print(tong)."
+        ]
+      },
+      "pipeline_timestamps": {
+        "b1_requirements_at": "2026-07-15T08:00:00+00:00",
+        "b2_giao_an_at": "2026-07-15T09:00:00+00:00",
+        "b3_reviewed_at": "2026-07-15T10:00:00+00:00",
+        "b4_summarize_at": "2026-07-15T11:00:00+00:00",
+        "b5_generated_at": "2026-07-15T12:00:00+00:00",
+        "b6_variants_at": "2026-07-15T13:00:00+00:00",
+        "b7_submitted_at": "2026-07-15T14:00:00+00:00",
+        "b8_published_at": "2026-07-15T15:00:00+00:00"
+      }
+    },
+    {
+      "id": "code_py_loops_func_01",
+      "lesson_id": "py-loops",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "exercise",
+      "variant": {
+        "difficulty": "thu_thach",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "vong_lap",
+        "ham"
+      ],
+      "title_vi": "Luyện code: viết hàm đếm số chẵn từ 1 đến n",
+      "origin": "ai_draft",
+      "created_by": "seed_demo",
+      "est_minutes": 10,
+      "status": "published",
+      "payload": {
+        "kind_practice": "python",
+        "starter_code": "def dem_chan(n):\n    # TODO: trả về số lượng số chẵn từ 1 đến n\n    pass\n",
+        "tests_public": [
+          {
+            "idx": 0,
+            "kind": "function",
+            "call": "dem_chan(10)",
+            "expected": "5",
+            "mo_ta": "Từ 1 đến 10 có 5 số chẵn: 2,4,6,8,10"
+          },
+          {
+            "idx": 1,
+            "kind": "function",
+            "call": "dem_chan(1)",
+            "expected": "0",
+            "mo_ta": "Từ 1 đến 1 không có số chẵn nào"
+          }
+        ],
+        "hints": [
+          "Gợi ý hướng: duyệt qua các số từ 1 đến n bằng vòng lặp, đếm những số chia hết cho 2.",
+          "Gợi ý cụ thể: dem = 0; for i in range(1, n + 1): if i % 2 == 0: dem += 1; return dem."
+        ]
+      },
+      "pipeline_timestamps": {
+        "b1_requirements_at": "2026-07-15T08:00:00+00:00",
+        "b2_giao_an_at": "2026-07-15T09:00:00+00:00",
+        "b3_reviewed_at": "2026-07-15T10:00:00+00:00",
+        "b4_summarize_at": "2026-07-15T11:00:00+00:00",
+        "b5_generated_at": "2026-07-15T12:00:00+00:00",
+        "b6_variants_at": "2026-07-15T13:00:00+00:00",
+        "b7_submitted_at": "2026-07-15T14:00:00+00:00",
+        "b8_published_at": "2026-07-15T15:00:00+00:00"
+      }
+    },
+    {
+      "id": "code_blockly_loops_01",
+      "lesson_id": "blockly-loops",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "exercise",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "vong_lap"
+      ],
+      "title_vi": "Luyện khối: lặp in dấu sao N lần",
+      "origin": "ai_draft",
+      "created_by": "seed_demo",
+      "est_minutes": 10,
+      "status": "published",
+      "payload": {
+        "kind_practice": "blockly",
+        "starter_code": "# Kéo thả khối: đọc số n, lặp lại n lần → in một dấu '*' mỗi lần\n",
+        "blockly_starter_xml": "<xml xmlns=\"https://developers.google.com/blockly/xml\">\n  <block type=\"controls_repeat_ext\" x=\"20\" y=\"20\"></block>\n</xml>",
+        "tests_public": [
+          {
+            "idx": 0,
+            "kind": "stdout",
+            "input": "3",
+            "expected": "*\n*\n*",
+            "mo_ta": "Nhập 3 → in 3 dòng, mỗi dòng một dấu sao"
+          }
+        ],
+        "hints": [
+          "Gợi ý hướng: dùng khối 'lặp lại N lần', bên trong đặt khối in dấu '*'.",
+          "Gợi ý cụ thể: khối lặp lại n lần chứa khối in '*' — sinh ra for i in range(n): print('*')."
+        ]
+      },
+      "pipeline_timestamps": {
+        "b1_requirements_at": "2026-07-15T08:00:00+00:00",
+        "b2_giao_an_at": "2026-07-15T09:00:00+00:00",
+        "b3_reviewed_at": "2026-07-15T10:00:00+00:00",
+        "b4_summarize_at": "2026-07-15T11:00:00+00:00",
+        "b5_generated_at": "2026-07-15T12:00:00+00:00",
+        "b6_variants_at": "2026-07-15T13:00:00+00:00",
+        "b7_submitted_at": "2026-07-15T14:00:00+00:00",
+        "b8_published_at": "2026-07-15T15:00:00+00:00"
+      }
+    },
+    {
+      "id": "code_caunoi_loops_01",
+      "lesson_id": "blockly-loops",
+      "course_id": "nhap_mon_lap_trinh",
+      "type": "exercise",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "vong_lap"
+      ],
+      "title_vi": "Bài cầu nối: khối lặp Blockly ↔ vòng for Python",
+      "origin": "ai_draft",
+      "created_by": "seed_demo",
+      "est_minutes": 10,
+      "status": "published",
+      "payload": {
+        "kind_practice": "blockly",
+        "bridge": true,
+        "starter_code": "# Ghép khối lặp in các số 1..n, rồi đối chiếu với vòng for Python tương đương\n",
+        "blockly_starter_xml": "<xml xmlns=\"https://developers.google.com/blockly/xml\">\n  <block type=\"controls_repeat_ext\" x=\"20\" y=\"20\"></block>\n</xml>",
+        "python_tuong_duong": "Khối 'lặp lại N lần' của Blockly tương ứng dòng Python for i in range(1, N + 1): print(i) — cả hai cùng chạy phần thân đúng N lần, chỉ khác cách viết (kéo thả khối vs gõ chữ).",
+        "tests_public": [
+          {
+            "idx": 0,
+            "kind": "stdout",
+            "input": "4",
+            "expected": "1\n2\n3\n4",
+            "mo_ta": "Nhập 4 → in lần lượt các số 1, 2, 3, 4 trên từng dòng"
+          }
+        ],
+        "hints": [
+          "Gợi ý hướng: khối lặp chạy N lần; mỗi lần in số thứ tự hiện tại (1, 2, 3...).",
+          "Gợi ý cụ thể: khối lặp lại n lần in biến đếm — tương đương for i in range(1, n + 1): print(i)."
+        ]
+      },
+      "pipeline_timestamps": {
+        "b1_requirements_at": "2026-07-15T08:00:00+00:00",
+        "b2_giao_an_at": "2026-07-15T09:00:00+00:00",
+        "b3_reviewed_at": "2026-07-15T10:00:00+00:00",
+        "b4_summarize_at": "2026-07-15T11:00:00+00:00",
+        "b5_generated_at": "2026-07-15T12:00:00+00:00",
+        "b6_variants_at": "2026-07-15T13:00:00+00:00",
+        "b7_submitted_at": "2026-07-15T14:00:00+00:00",
+        "b8_published_at": "2026-07-15T15:00:00+00:00"
+      }
+    }
+  ],
+  "answer_keys": {
+    "quiz_ct_thinking_chuan_01": {
+      "questions": [
+        {
+          "idx": 0,
+          "correct": 0,
+          "explain_vi": "Thuật toán là dãy bước rõ ràng, sắp đúng thứ tự để giải quyết một việc — chưa cần tới máy tính hay ngôn ngữ lập trình nào em nhé."
+        },
+        {
+          "idx": 1,
+          "correct": 3,
+          "explain_vi": "Phải mở gói mì cho vào bát trước, rồi mới đổ nước sôi và chờ 3 phút — đổi thứ tự là mì sống đấy."
+        },
+        {
+          "idx": 2,
+          "correct": 2,
+          "explain_vi": "Chia nhỏ giúp từng phần dễ làm, dễ kiểm tra; nếu sai chỉ cần sửa đúng bước sai."
+        },
+        {
+          "idx": 3,
+          "correct": 1,
+          "explain_vi": "Bật ti vi không giúp gì cho việc tưới cây — thuật toán chỉ gồm các bước phục vụ mục tiêu."
+        }
+      ]
+    },
+    "quiz_ct_thinking_cungco_01": {
+      "questions": [
+        {
+          "idx": 0,
+          "correct": 1,
+          "explain_vi": "Chưa có tranh và băng dính trong tay thì chưa dán được — bước chuẩn bị luôn đứng đầu."
+        },
+        {
+          "idx": 1,
+          "correct": 0,
+          "explain_vi": "Đó chính là thuật toán — em vừa học khái niệm quan trọng nhất của bài rồi đó."
+        }
+      ]
+    },
+    "quiz_ct_thinking_thuthach_01": {
+      "questions": [
+        {
+          "idx": 0,
+          "correct": 2,
+          "explain_vi": "Đi thẳng rồi xoay phải mỗi khi đụng tường sẽ đưa robot chạy men theo bốn cạnh của phòng."
+        },
+        {
+          "idx": 1,
+          "correct": 1,
+          "explain_vi": "Mở giữa rồi thu hẹp dần là tìm kiếm nhị phân — mỗi lần loại bỏ được một nửa số trang."
+        },
+        {
+          "idx": 2,
+          "correct": 0,
+          "explain_vi": "Đúng trước đã, nhanh tính sau — thuật toán sai thì nhanh mấy cũng vô nghĩa."
+        },
+        {
+          "idx": 3,
+          "correct": 3,
+          "explain_vi": "Chia theo nhóm việc giúp mỗi nhóm tập trung một mảng, dễ phối hợp và kiểm tra tiến độ."
+        }
+      ]
+    },
+    "bt_ct_thinking_chuan_01": {
+      "questions": [
+        {
+          "idx": 0,
+          "correct": 0,
+          "explain_vi": "Bước tốt phải cụ thể, ai đọc cũng làm được giống nhau — 'gấp cho đẹp' thì mỗi người hiểu một kiểu."
+        },
+        {
+          "idx": 1,
+          "correct": 3,
+          "explain_vi": "Phải vo gạo xong mới bấm nút nấu; còn mua gạo và lấy gạo đều đứng trước cả bước vo gạo."
+        },
+        {
+          "idx": 2,
+          "correct": null,
+          "explain_vi": "Gợi ý chấm: đủ 4–5 bước • thứ tự hợp lý • mỗi bước một hành động cụ thể, rõ ràng."
+        }
+      ]
+    },
+    "bt_ct_thinking_cungco_01": {
+      "questions": [
+        {
+          "idx": 0,
+          "correct": 1,
+          "explain_vi": "Muốn rửa thì cốc phải ở chỗ có nước trước đã — các bước lau, úp, cất đều ở sau."
+        },
+        {
+          "idx": 1,
+          "correct": 0,
+          "explain_vi": "Chọn màu trước, tô từng mảng, rồi kiểm tra — đúng thứ tự thì tranh đẹp và không sót mảng nào."
+        }
+      ]
+    },
+    "bt_ct_thinking_thuthach_01": {
+      "questions": [
+        {
+          "idx": 0,
+          "correct": 2,
+          "explain_vi": "Giữ tay phải chạm tường nghĩa là robot đi dọc theo tường liên tục — tường nào rồi cũng dẫn tới cửa ra."
+        },
+        {
+          "idx": 1,
+          "correct": 1,
+          "explain_vi": "Sai một tình huống nghĩa là quy tắc còn lỗ hổng: tìm đúng bước sai để sửa, chạy lại y nguyên sẽ vẫn sai."
+        },
+        {
+          "idx": 2,
+          "correct": null,
+          "explain_vi": "Gợi ý chấm: có bước tính 30 ÷ 5 = 6 hoặc phát vòng tròn từng quyển • nêu được cách kiểm tra mỗi tổ nhận đúng 6 quyển."
+        }
+      ]
+    },
+    "quiz_blockly_basics_chuan_01": {
+      "questions": [
+        {
+          "idx": 0,
+          "correct": 1,
+          "explain_vi": "Khối sự kiện trả lời câu hỏi KHI NÀO: bấm nút, bấm phím, chạm biên... chương trình bắt đầu từ đó."
+        },
+        {
+          "idx": 1,
+          "correct": 0,
+          "explain_vi": "Trong một chuỗi khối, máy luôn chạy lần lượt từ trên xuống dưới — giống em đọc một danh sách việc."
+        },
+        {
+          "idx": 2,
+          "correct": 3,
+          "explain_vi": "Khối không gắn vào chuỗi nào thì không thuộc chương trình — máy bỏ qua, không chạy."
+        },
+        {
+          "idx": 3,
+          "correct": 2,
+          "explain_vi": "Sự kiện đứng trên mở đầu nhánh, hành động gắn khít bên dưới thì mới được chạy."
+        }
+      ]
+    },
+    "quiz_blockly_basics_cungco_01": {
+      "questions": [
+        {
+          "idx": 0,
+          "correct": 2,
+          "explain_vi": "Không có khối sự kiện thì chương trình không biết lúc nào bắt đầu — mọi thứ đứng im."
+        },
+        {
+          "idx": 1,
+          "correct": 1,
+          "explain_vi": "Các khối Blockly ghép khít vào nhau như mảnh ghép hình — khớp nhau thì chương trình mới chạy liền mạch."
+        }
+      ]
+    },
+    "quiz_blockly_basics_thuthach_01": {
+      "questions": [
+        {
+          "idx": 0,
+          "correct": 3,
+          "explain_vi": "Mỗi sự kiện mở một nhánh độc lập; hai sự kiện nổ cùng lúc thì hai nhánh cùng chạy."
+        },
+        {
+          "idx": 1,
+          "correct": 2,
+          "explain_vi": "Tách theo tình huống giúp mỗi nhánh ngắn gọn, tìm lỗi ở tình huống nào thì sửa đúng nhánh đó."
+        },
+        {
+          "idx": 2,
+          "correct": 1,
+          "explain_vi": "Mỗi lần bấm phím, sự kiện kích hoạt một lần: 3 lần bấm × 10 bước = 30 bước."
+        },
+        {
+          "idx": 3,
+          "correct": 0,
+          "explain_vi": "Trong một nhánh, máy luôn chạy từ trên xuống — đảo khối là đảo thứ tự hành động."
+        }
+      ]
+    },
+    "bt_blockly_basics_chuan_01": {
+      "questions": [
+        {
+          "idx": 0,
+          "correct": 1,
+          "explain_vi": "Muốn tiến trước, kêu sau thì khối tiến phải nằm trên khối nói — máy chạy từ trên xuống."
+        },
+        {
+          "idx": 1,
+          "correct": 0,
+          "explain_vi": "Khối rời chuỗi là lỗi kinh điển của người mới: chương trình chạy nhưng chẳng có khối nào thuộc về nó."
+        },
+        {
+          "idx": 2,
+          "correct": null,
+          "explain_vi": "Gợi ý chấm: có khối sự kiện mở đầu • khối nói lời chào • lặp 4 lần tiến + xoay phải 90 độ (hoặc 4 cặp tiến-xoay)."
+        }
+      ]
+    },
+    "bt_blockly_basics_cungco_01": {
+      "questions": [
+        {
+          "idx": 0,
+          "correct": 2,
+          "explain_vi": "Nó cho biết KHI NÀO chương trình chạy nên là khối sự kiện — điểm xuất phát của mọi chuỗi khối."
+        },
+        {
+          "idx": 1,
+          "correct": 1,
+          "explain_vi": "Sự kiện kích hoạt, hành động gắn dưới được chạy: nhân vật nói Xin chào ngay khi em bấm nút."
+        }
+      ]
+    },
+    "bt_blockly_basics_thuthach_01": {
+      "questions": [
+        {
+          "idx": 0,
+          "correct": 3,
+          "explain_vi": "Hai tình huống kích hoạt khác nhau (bấm phím cách, chạm vật phẩm) cần 2 khối sự kiện riêng."
+        },
+        {
+          "idx": 1,
+          "correct": 2,
+          "explain_vi": "Hai nhánh chạy độc lập nên hành động có thể chồng lên nhau — cần nghĩ trước các tình huống trùng."
+        },
+        {
+          "idx": 2,
+          "correct": null,
+          "explain_vi": "Gợi ý chấm: đủ 3 nhánh sự kiện (phím trái, phím phải, chạm táo/giỏ) • nêu hành động từng nhánh • có cộng điểm khi hứng trúng."
+        }
+      ]
+    },
+    "quiz_blockly_loops_chuan_01": {
+      "questions": [
+        {
+          "idx": 0,
+          "correct": 0,
+          "explain_vi": "Một khối lặp 5 lần thay cho 5 khối giống nhau — đó chính là sức mạnh của vòng lặp."
+        },
+        {
+          "idx": 1,
+          "correct": 3,
+          "explain_vi": "Mỗi lần lặp tiến 10 bước, lặp 3 lần: 3 × 10 = 30 bước."
+        },
+        {
+          "idx": 2,
+          "correct": 2,
+          "explain_vi": "20 chấm giống nhau là việc lặp đi lặp lại — dùng vòng lặp 20 lần chứa khối vẽ chấm."
+        },
+        {
+          "idx": 3,
+          "correct": 1,
+          "explain_vi": "4 cạnh 100 bước, mỗi lần xoay phải 90 độ — khép kín thành hình vuông."
+        }
+      ]
+    },
+    "quiz_blockly_loops_cungco_01": {
+      "questions": [
+        {
+          "idx": 0,
+          "correct": 1,
+          "explain_vi": "Mỗi lần lặp phát 1 viên, lặp 12 lần là phát đúng 12 viên."
+        },
+        {
+          "idx": 1,
+          "correct": 0,
+          "explain_vi": "Máy đếm hộ em: việc bên trong chạy đủ N lần ghi trên khối rồi dừng."
+        }
+      ]
+    },
+    "quiz_blockly_loops_thuthach_01": {
+      "questions": [
+        {
+          "idx": 0,
+          "correct": 3,
+          "explain_vi": "Mỗi hàng vẽ 8 viên, có 5 hàng: 5 × 8 = 40 viên gạch."
+        },
+        {
+          "idx": 1,
+          "correct": 2,
+          "explain_vi": "Vòng ngoài lặp một lần thì vòng trong chạy đủ trọn bộ số lần của nó, rồi mới sang lần kế của vòng ngoài."
+        },
+        {
+          "idx": 2,
+          "correct": 1,
+          "explain_vi": "Vòng ngoài đếm hàng (3), vòng trong đếm ô mỗi hàng (6) — đúng cấu trúc hàng × cột."
+        },
+        {
+          "idx": 3,
+          "correct": 0,
+          "explain_vi": "3 cạnh, mỗi lần xoay 120 độ, tổng 360 độ — khép kín thành tam giác đều."
+        }
+      ]
+    },
+    "bt_blockly_loops_chuan_01": {
+      "questions": [
+        {
+          "idx": 0,
+          "correct": 0,
+          "explain_vi": "6 khối nhảy vẫn chạy được nhưng dài dòng — một khối lặp 6 lần gọn và dễ sửa hơn nhiều."
+        },
+        {
+          "idx": 1,
+          "correct": 3,
+          "explain_vi": "Quãng đường = số lần lặp × số bước mỗi lần; nhân đôi một trong hai thừa số là quãng đường gấp đôi."
+        },
+        {
+          "idx": 2,
+          "correct": null,
+          "explain_vi": "Gợi ý chấm: lặp 2 lần khối gồm tiến cạnh dài → xoay 90 → tiến cạnh ngắn → xoay 90 • hoặc cách tương đương."
+        }
+      ]
+    },
+    "bt_blockly_loops_cungco_01": {
+      "questions": [
+        {
+          "idx": 0,
+          "correct": 1,
+          "explain_vi": "Phát 8 viên, mỗi lần 1 viên thì lặp đúng 8 lần."
+        },
+        {
+          "idx": 1,
+          "correct": 0,
+          "explain_vi": "Chỉ việc lặp đi lặp lại mới đặt trong khối lặp; việc làm một lần thì đặt ngoài."
+        }
+      ]
+    },
+    "bt_hoavan_thuthach_01": {
+      "questions": [
+        {
+          "idx": 0,
+          "correct": 3,
+          "explain_vi": "Vòng ngoài đếm hàng, vòng trong vẽ từng ô trong hàng — một vòng 16 lần sẽ vẽ thành một hàng dài vì không tự xuống hàng."
+        },
+        {
+          "idx": 1,
+          "correct": 2,
+          "explain_vi": "Không quay về đầu hàng và dịch xuống thì hàng mới sẽ vẽ nối đuôi hoặc đè lên hàng cũ."
+        },
+        {
+          "idx": 2,
+          "correct": null,
+          "explain_vi": "Gợi ý chấm: nêu rõ số lần vòng ngoài/vòng trong • có bước xuống hàng • mô tả họa tiết được vẽ ở vòng trong."
+        }
+      ]
+    },
+    "bt_caunoi_block_python_01": {
+      "questions": [
+        {
+          "idx": 0,
+          "correct": 3,
+          "explain_vi": "for i in range(4) chạy phần thân đúng 4 lần — y hệt khối lặp lại 4 lần, chỉ khác cách viết."
+        },
+        {
+          "idx": 1,
+          "correct": 2,
+          "explain_vi": "Cả hai cùng một ý tưởng vòng lặp: việc bên trong chạy đủ số lần định trước rồi dừng."
+        },
+        {
+          "idx": 2,
+          "correct": null,
+          "explain_vi": "Gợi ý chấm: có for i in range(5): print(...) đúng cú pháp • mô tả khối lặp 5 lần chứa khối nói tương ứng."
+        }
+      ]
+    },
+    "quiz_blockly_loops_practice_chuan_01": {
+      "questions": [
+        {
+          "idx": 0,
+          "correct": 2,
+          "explain_vi": "Viết từng dòng, hết dòng này đến dòng khác — cùng một việc lặp lại 10 lần."
+        },
+        {
+          "idx": 1,
+          "correct": 1,
+          "explain_vi": "Mỗi lần lặp vỗ 1 cái, lặp 7 lần là 7 tiếng vỗ tay."
+        },
+        {
+          "idx": 2,
+          "correct": 0,
+          "explain_vi": "Khối lặp lại N lần tự đếm và dừng đúng khi đủ N lần — em không phải canh."
+        },
+        {
+          "idx": 3,
+          "correct": 3,
+          "explain_vi": "9 chậu, mỗi lượt tưới 1 chậu: vòng lặp 9 lần, mỗi lần tưới chậu kế tiếp."
+        }
+      ]
+    },
+    "bt_blockly_loops_practice_chuan_01": {
+      "questions": [
+        {
+          "idx": 0,
+          "correct": 2,
+          "explain_vi": "5 hàng, mỗi hàng một lượt động tác giống nhau — lặp đúng 5 lần."
+        },
+        {
+          "idx": 1,
+          "correct": 1,
+          "explain_vi": "Đủ 4 lần là vòng lặp kết thúc; máy chuyển sang khối đứng sau vòng lặp."
+        },
+        {
+          "idx": 2,
+          "correct": null,
+          "explain_vi": "Gợi ý chấm: nêu đúng 2 việc có tính lặp • số lần lặp hợp lý với từng việc."
+        }
+      ]
+    },
+    "bt_vonglap_cungco_03": {
+      "questions": [
+        {
+          "idx": 0,
+          "correct": 0,
+          "explain_vi": "Mỗi lượt phát 4 viên — mỗi bạn 1 viên. 12 trừ 4 còn 8 viên."
+        },
+        {
+          "idx": 1,
+          "correct": 3,
+          "explain_vi": "Mỗi lượt hết 4 viên, 12 chia 4 bằng 3 — vòng lặp chạy 3 lần là hết kẹo."
+        }
+      ]
+    },
+    "quiz_vonglap_cungco_01": {
+      "questions": [
+        {
+          "idx": 0,
+          "correct": 3,
+          "explain_vi": "Mỗi lớp một lượt đi vào vị trí, 6 lớp là 6 lần lặp."
+        },
+        {
+          "idx": 1,
+          "correct": 2,
+          "explain_vi": "Mỗi lần lặp vỗ 2 cái, lặp 3 lần: 3 × 2 = 6 tiếng vỗ tay."
+        },
+        {
+          "idx": 2,
+          "correct": 1,
+          "explain_vi": "Vòng lặp thay cho việc ghép nhiều khối giống nhau — nói một lần, máy làm nhiều lần."
+        },
+        {
+          "idx": 3,
+          "correct": 0,
+          "explain_vi": "Khối lặp lại 10 lần tự đếm đủ 10 rồi dừng — đúng yêu cầu của em."
+        }
+      ]
+    },
+    "code_py_loops_stdout_01": {
+      "solution_code": "n = int(input())\ntong = 0\nfor i in range(1, n + 1):\n    tong += i\nprint(tong)\n",
+      "tests_all": [
+        {
+          "idx": 0,
+          "kind": "stdout",
+          "input": "3",
+          "expected": "6",
+          "skill": "vong_lap"
+        },
+        {
+          "idx": 1,
+          "kind": "stdout",
+          "input": "5",
+          "expected": "15",
+          "skill": "vong_lap"
+        },
+        {
+          "idx": 2,
+          "kind": "stdout",
+          "input": "1",
+          "expected": "1",
+          "skill": "vong_lap"
+        },
+        {
+          "idx": 3,
+          "kind": "stdout",
+          "input": "10",
+          "expected": "55",
+          "skill": "vong_lap"
+        },
+        {
+          "idx": 4,
+          "kind": "stdout",
+          "input": "100",
+          "expected": "5050",
+          "skill": "vong_lap"
+        }
+      ]
+    },
+    "code_py_loops_func_01": {
+      "solution_code": "def dem_chan(n):\n    dem = 0\n    for i in range(1, n + 1):\n        if i % 2 == 0:\n            dem += 1\n    return dem\n",
+      "tests_all": [
+        {
+          "idx": 0,
+          "kind": "function",
+          "call": "dem_chan(10)",
+          "expected": "5",
+          "skill": "ham"
+        },
+        {
+          "idx": 1,
+          "kind": "function",
+          "call": "dem_chan(1)",
+          "expected": "0",
+          "skill": "ham"
+        },
+        {
+          "idx": 2,
+          "kind": "function",
+          "call": "dem_chan(2)",
+          "expected": "1",
+          "skill": "vong_lap"
+        },
+        {
+          "idx": 3,
+          "kind": "function",
+          "call": "dem_chan(9)",
+          "expected": "4",
+          "skill": "vong_lap"
+        },
+        {
+          "idx": 4,
+          "kind": "function",
+          "call": "dem_chan(0)",
+          "expected": "0",
+          "skill": "ham"
+        }
+      ]
+    },
+    "code_blockly_loops_01": {
+      "solution_code": "n = int(input())\nfor i in range(n):\n    print('*')\n",
+      "tests_all": [
+        {
+          "idx": 0,
+          "kind": "stdout",
+          "input": "3",
+          "expected": "*\n*\n*",
+          "skill": "vong_lap"
+        },
+        {
+          "idx": 1,
+          "kind": "stdout",
+          "input": "5",
+          "expected": "*\n*\n*\n*\n*",
+          "skill": "vong_lap"
+        },
+        {
+          "idx": 2,
+          "kind": "stdout",
+          "input": "1",
+          "expected": "*",
+          "skill": "vong_lap"
+        }
+      ]
+    },
+    "code_caunoi_loops_01": {
+      "solution_code": "n = int(input())\nfor i in range(1, n + 1):\n    print(i)\n",
+      "tests_all": [
+        {
+          "idx": 0,
+          "kind": "stdout",
+          "input": "4",
+          "expected": "1\n2\n3\n4",
+          "skill": "vong_lap"
+        },
+        {
+          "idx": 1,
+          "kind": "stdout",
+          "input": "1",
+          "expected": "1",
+          "skill": "vong_lap"
+        },
+        {
+          "idx": 2,
+          "kind": "stdout",
+          "input": "6",
+          "expected": "1\n2\n3\n4\n5\n6",
+          "skill": "vong_lap"
+        }
+      ]
+    }
+  }
+}

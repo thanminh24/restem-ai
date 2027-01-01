@@ -1,0 +1,582 @@
+{
+  "version": "2025-07",
+  "source": "W3Schools Python Tutorial",
+  "source_url": "https://www.w3schools.com/python/",
+  "note": "Static corpus derived from W3Schools Python Tutorial reference pages. Used only as internal prompt-construction context, never returned verbatim in API responses.",
+  "topics": [
+    {
+      "slug": "python-intro",
+      "title": "Python Introduction",
+      "url": "https://www.w3schools.com/python/python_intro.asp",
+      "difficulty": "easy",
+      "order": 1,
+      "keywords": ["introduction", "python", "overview", "what is python", "giới thiệu", "lịch sử", "ứng dụng"],
+      "summary": "Python is a popular high-level, general-purpose programming language created by Guido van Rossum and first released in 1991. It is used for web development (Django, Flask), data science (NumPy, Pandas), machine learning (TensorFlow, Keras), scripting, automation, and more. Python emphasises code readability with significant whitespace and a clean syntax.",
+      "key_points": [
+        "Python is interpreted — code runs line by line, making debugging easier.",
+        "Python is dynamically typed — variable types are inferred at runtime.",
+        "Python supports multiple programming paradigms: procedural, object-oriented, and functional.",
+        "Python runs on Windows, macOS, Linux, and can be embedded in applications.",
+        "Python 3 (3.x) is the current version; Python 2 reached end-of-life in 2020.",
+        "Python files use the .py extension.",
+        "Common use cases: web back-end, data analysis, AI/ML, automation, scripting, education."
+      ],
+      "code_examples": [
+        {"description": "First Python program", "code": "print(\"Hello, World!\")"},
+        {"description": "Check Python version", "code": "import sys\nprint(sys.version)"}
+      ]
+    },
+    {
+      "slug": "python-syntax",
+      "title": "Python Syntax",
+      "url": "https://www.w3schools.com/python/python_syntax.asp",
+      "difficulty": "easy",
+      "order": 2,
+      "keywords": ["syntax", "indentation", "comments", "execute", "cú pháp", "thụt lề", "chú thích"],
+      "summary": "Python syntax refers to the rules that define the structure of Python programs. Unlike many languages, Python uses indentation (whitespace) instead of curly braces to define code blocks. A statement ends at a line break unless continued with a backslash or open parenthesis. Single-line comments start with #; multi-line strings (triple quotes) serve as docstrings or multi-line comments.",
+      "key_points": [
+        "Indentation (4 spaces recommended) defines code blocks — it is mandatory, not optional.",
+        "Incorrect indentation raises an IndentationError.",
+        "Single-line comments: # This is a comment",
+        "Multi-line comments: use triple quotes '''...''' or \"\"\"...\"\"\"",
+        "Python statements do not need a semicolon at the end.",
+        "Line continuation: use \\ or wrap in parentheses ().",
+        "Python is case-sensitive: `Variable` and `variable` are different."
+      ],
+      "code_examples": [
+        {"description": "Indentation example", "code": "if 5 > 2:\n    print(\"Five is greater than two!\")"},
+        {"description": "Comment styles", "code": "# Single-line comment\n\"\"\"\nMulti-line\ncomment\n\"\"\""},
+        {"description": "Line continuation", "code": "x = 1 + 2 + \\\n    3 + 4\nprint(x)  # 10"}
+      ]
+    },
+    {
+      "slug": "python-variables",
+      "title": "Python Variables",
+      "url": "https://www.w3schools.com/python/python_variables.asp",
+      "difficulty": "easy",
+      "order": 3,
+      "keywords": ["variables", "assignment", "naming", "biến", "gán giá trị", "khai báo"],
+      "summary": "A variable in Python is a container for storing data. Variables are created when you assign a value to them — there is no explicit declaration. Variable names must start with a letter or underscore, can contain letters, digits, and underscores, and are case-sensitive. Python supports multiple assignment and unpacking.",
+      "key_points": [
+        "Variables are created on first assignment: x = 5",
+        "No keyword needed to declare variables (unlike Java/C).",
+        "Variable names: start with letter or _, no spaces, case-sensitive.",
+        "Multiple assignment: x = y = z = 0",
+        "Unpacking: a, b, c = 1, 2, 3",
+        "Type can change after assignment (dynamic typing): x = 5; x = \"Hello\"",
+        "Global variables: defined outside functions, accessible everywhere.",
+        "global keyword: use inside a function to modify a global variable.",
+        "del statement removes a variable: del x"
+      ],
+      "code_examples": [
+        {"description": "Variable creation", "code": "x = 5\ny = \"John\"\nprint(x, y)"},
+        {"description": "Multiple assignment", "code": "x = y = z = 0\na, b, c = 1, 2, 3"},
+        {"description": "Global keyword", "code": "x = 10\ndef my_func():\n    global x\n    x = 20\nmy_func()\nprint(x)  # 20"}
+      ]
+    },
+    {
+      "slug": "python-data-types",
+      "title": "Python Data Types",
+      "url": "https://www.w3schools.com/python/python_datatypes.asp",
+      "difficulty": "easy",
+      "order": 4,
+      "keywords": ["data types", "int", "float", "str", "list", "tuple", "dict", "set", "bool", "kiểu dữ liệu", "type"],
+      "summary": "Python has the following built-in data types: Text (str), Numeric (int, float, complex), Sequence (list, tuple, range), Mapping (dict), Set (set, frozenset), Boolean (bool), Binary (bytes, bytearray, memoryview), None (NoneType). Use type() to get the type of a variable and isinstance() to check type membership.",
+      "key_points": [
+        "str: text string — 'hello' or \"hello\"",
+        "int: whole number — 42, -7",
+        "float: decimal number — 3.14, -0.5",
+        "complex: complex number — 1+2j",
+        "list: ordered, mutable sequence — [1, 2, 3]",
+        "tuple: ordered, immutable sequence — (1, 2, 3)",
+        "dict: key-value mapping — {\"name\": \"Alice\"}",
+        "set: unordered, unique items — {1, 2, 3}",
+        "bool: True or False",
+        "NoneType: the None value (absence of value)",
+        "type(x) returns the type; isinstance(x, int) checks type."
+      ],
+      "code_examples": [
+        {"description": "type() function", "code": "x = 5\nprint(type(x))   # <class 'int'>\ny = \"Hello\"\nprint(type(y))   # <class 'str'>"},
+        {"description": "Casting types", "code": "x = int(\"42\")    # 42\ny = float(\"3.14\") # 3.14\nz = str(99)       # '99'"}
+      ]
+    },
+    {
+      "slug": "python-numbers",
+      "title": "Python Numbers",
+      "url": "https://www.w3schools.com/python/python_numbers.asp",
+      "difficulty": "easy",
+      "order": 5,
+      "keywords": ["numbers", "int", "float", "complex", "arithmetic", "math", "số", "toán học", "số học"],
+      "summary": "Python supports three numeric types: int (arbitrary precision integers), float (64-bit double-precision floating-point), and complex (real + imaginary). Arithmetic operators: + - * / // % **. The math module provides advanced functions. random module provides random number generation.",
+      "key_points": [
+        "int: unlimited precision — 10, -3, 1_000_000",
+        "float: 1.5, -0.3, 2.7e10 (scientific notation)",
+        "complex: 3+4j — access real/imag with .real and .imag",
+        "Arithmetic: + (add), - (subtract), * (multiply), / (true divide), // (floor divide), % (modulo), ** (power)",
+        "int(x), float(x) for explicit conversion",
+        "abs(x): absolute value; round(x, n): round to n decimals",
+        "math.sqrt(), math.ceil(), math.floor(), math.pi",
+        "random.random(): 0.0–1.0; random.randint(a, b): int in [a, b]"
+      ],
+      "code_examples": [
+        {"description": "Arithmetic operations", "code": "x = 10\nprint(x // 3)   # 3 (floor divide)\nprint(x % 3)    # 1 (modulo)\nprint(2 ** 8)   # 256 (power)"},
+        {"description": "math module", "code": "import math\nprint(math.sqrt(16))  # 4.0\nprint(math.pi)        # 3.14159..."}
+      ]
+    },
+    {
+      "slug": "python-strings",
+      "title": "Python Strings",
+      "url": "https://www.w3schools.com/python/python_strings.asp",
+      "difficulty": "easy",
+      "order": 6,
+      "keywords": ["strings", "str", "text", "slicing", "methods", "format", "chuỗi", "văn bản", "xử lý chuỗi"],
+      "summary": "Strings in Python are sequences of Unicode characters enclosed in single or double quotes. They are immutable — you cannot change individual characters. Python provides rich string operations: indexing, slicing, concatenation, repetition, and dozens of built-in string methods. f-strings (PEP 498) provide concise string formatting.",
+      "key_points": [
+        "String literals: 'hello', \"world\", '''multi\\nline'''",
+        "Immutable: s[0] = 'H' raises TypeError",
+        "Indexing: s[0] = first char; s[-1] = last char",
+        "Slicing: s[1:4], s[:3], s[2:], s[::2] (every 2nd char), s[::-1] (reverse)",
+        "len(s): length of string",
+        "Concatenation: s1 + s2; Repetition: s * 3",
+        "Methods: .upper(), .lower(), .strip(), .split(), .join(), .replace(), .find(), .startswith(), .endswith(), .format()",
+        "f-string: f\"Hello, {name}!\" (Python 3.6+)",
+        "Escape characters: \\n (newline), \\t (tab), \\\\ (backslash), \\' (quote)"
+      ],
+      "code_examples": [
+        {"description": "String slicing", "code": "s = \"Hello, World!\"\nprint(s[7:12])   # World\nprint(s[::-1])   # !dlroW ,olleH"},
+        {"description": "f-string formatting", "code": "name = \"Alice\"\nage = 25\nprint(f\"My name is {name} and I am {age} years old.\")"},
+        {"description": "String methods", "code": "txt = \"  Hello Python  \"\nprint(txt.strip())          # Hello Python\nprint(txt.upper())          # HELLO PYTHON\nwords = txt.split()         # ['Hello', 'Python']"}
+      ]
+    },
+    {
+      "slug": "python-booleans",
+      "title": "Python Booleans",
+      "url": "https://www.w3schools.com/python/python_booleans.asp",
+      "difficulty": "easy",
+      "order": 7,
+      "keywords": ["boolean", "bool", "true", "false", "logic", "boolean logic", "bool()", "kiểu boolean", "đúng sai"],
+      "summary": "Booleans represent one of two values: True or False. They are the result of comparison or logical operations. In Python, many values are truthy (non-zero numbers, non-empty strings/lists) and some are falsy (0, None, empty string/list/dict). The bool() function converts any value to Boolean.",
+      "key_points": [
+        "Boolean values: True and False (capital T and F, unlike 'true'/'false' in JS).",
+        "Comparison operators return bool: ==, !=, <, >, <=, >=",
+        "Logical operators: and, or, not",
+        "Falsy values: False, None, 0, 0.0, \"\", [], {}, ()",
+        "Truthy: anything not falsy",
+        "bool(0) = False; bool(\"hello\") = True; bool([]) = False",
+        "isinstance(True, int) is True — bool is a subclass of int in Python.",
+        "Short-circuit evaluation: in `a and b`, b is not evaluated if a is False."
+      ],
+      "code_examples": [
+        {"description": "Boolean comparisons", "code": "print(10 > 9)    # True\nprint(10 == 9)   # False\nprint(bool(\"\"))  # False\nprint(bool(\"Hi\"))# True"},
+        {"description": "Logical operators", "code": "x = 5\nprint(x > 0 and x < 10)  # True\nprint(x < 0 or x > 3)    # True\nprint(not x > 0)          # False"}
+      ]
+    },
+    {
+      "slug": "python-operators",
+      "title": "Python Operators",
+      "url": "https://www.w3schools.com/python/python_operators.asp",
+      "difficulty": "easy",
+      "order": 8,
+      "keywords": ["operators", "arithmetic", "comparison", "logical", "assignment", "bitwise", "identity", "membership", "toán tử"],
+      "summary": "Python supports: Arithmetic (+, -, *, /, //, %, **), Assignment (=, +=, -=, *=, /=, //=, **=, %=), Comparison (==, !=, <, >, <=, >=), Logical (and, or, not), Identity (is, is not), Membership (in, not in), Bitwise (&, |, ^, ~, <<, >>). Operator precedence follows PEMDAS/BODMAS order.",
+      "key_points": [
+        "// is floor division (integer result), / is true division (float result).",
+        "** is exponentiation: 2**10 = 1024.",
+        "% is modulo (remainder): 10 % 3 = 1.",
+        "Augmented assignment: x += 1 is equivalent to x = x + 1.",
+        "is checks identity (same object in memory); == checks value equality.",
+        "in operator: checks membership — 'a' in 'apple' → True.",
+        "Bitwise: & (AND), | (OR), ^ (XOR), ~ (NOT), << (left shift), >> (right shift).",
+        "Operator precedence: ** > unary +/- > * / // % > + - > comparisons > not > and > or."
+      ],
+      "code_examples": [
+        {"description": "Division types", "code": "print(10 / 3)   # 3.3333 (true division)\nprint(10 // 3)  # 3 (floor division)\nprint(10 % 3)   # 1 (remainder)"},
+        {"description": "Identity vs equality", "code": "x = [1, 2, 3]\ny = x\nz = [1, 2, 3]\nprint(x == z)   # True (same values)\nprint(x is z)   # False (different objects)\nprint(x is y)   # True (same object)"}
+      ]
+    },
+    {
+      "slug": "python-if-else",
+      "title": "Python If...Else (Conditional Statements)",
+      "url": "https://www.w3schools.com/python/python_conditions.asp",
+      "difficulty": "easy",
+      "order": 9,
+      "keywords": ["if", "else", "elif", "conditions", "conditional", "rẽ nhánh", "điều kiện", "if-else"],
+      "summary": "Python uses if, elif, and else keywords for conditional execution. The colon (:) ends the condition and the indented block defines the branch body. A ternary (one-line) conditional expression is also supported: value_if_true if condition else value_if_false.",
+      "key_points": [
+        "if condition: — executes block only when condition is True.",
+        "elif (else if): chain multiple conditions.",
+        "else: default branch when all conditions are False.",
+        "pass statement: placeholder for an empty block.",
+        "Ternary: x = 'yes' if condition else 'no'",
+        "Nested if: if inside another if block.",
+        "No switch statement in Python (use if/elif chain or dict dispatch).",
+        "Condition can be any truthy/falsy expression."
+      ],
+      "code_examples": [
+        {"description": "Basic if-elif-else", "code": "score = 75\nif score >= 90:\n    print(\"Excellent\")\nelif score >= 70:\n    print(\"Good\")\nelse:\n    print(\"Need improvement\")"},
+        {"description": "Ternary expression", "code": "age = 18\nstatus = \"adult\" if age >= 18 else \"minor\"\nprint(status)  # adult"}
+      ]
+    },
+    {
+      "slug": "python-while-loops",
+      "title": "Python While Loops",
+      "url": "https://www.w3schools.com/python/python_while_loops.asp",
+      "difficulty": "medium",
+      "order": 10,
+      "keywords": ["while", "loop", "iteration", "break", "continue", "else", "vòng lặp while", "lặp"],
+      "summary": "A while loop executes a block of code as long as a condition remains True. It requires careful management to avoid infinite loops. break exits the loop early; continue skips the rest of the current iteration; the optional else clause runs when the condition becomes False (not when break exits).",
+      "key_points": [
+        "Syntax: while condition: — block runs until condition is False.",
+        "break: exits the loop immediately.",
+        "continue: skips remaining code in current iteration, jumps to condition check.",
+        "else clause: executes after loop completes normally (no break).",
+        "Infinite loop: while True — must include a break to avoid hanging.",
+        "Counter pattern: i = 0; while i < 10: i += 1",
+        "Avoid mutating the iterable while iterating (use a copy if needed).",
+        "Use for loops when iterating over a sequence; while loops for condition-based iteration."
+      ],
+      "code_examples": [
+        {"description": "Basic while loop", "code": "i = 1\nwhile i <= 5:\n    print(i)\n    i += 1"},
+        {"description": "break and continue", "code": "i = 0\nwhile i < 10:\n    i += 1\n    if i == 5:\n        continue  # skip 5\n    if i == 8:\n        break     # stop at 8\n    print(i)"}
+      ]
+    },
+    {
+      "slug": "python-for-loops",
+      "title": "Python For Loops",
+      "url": "https://www.w3schools.com/python/python_for_loops.asp",
+      "difficulty": "medium",
+      "order": 11,
+      "keywords": ["for", "loop", "range", "iterate", "enumerate", "zip", "vòng lặp for", "duyệt"],
+      "summary": "Python for loops iterate over any iterable (list, tuple, string, dict, set, range). range(start, stop, step) generates a sequence of numbers. enumerate() provides index-value pairs. zip() iterates two iterables in parallel. List comprehensions provide a concise for-loop syntax to build lists.",
+      "key_points": [
+        "for item in iterable: — iterates through each element.",
+        "range(n): 0 to n-1; range(a, b): a to b-1; range(a, b, step): with step.",
+        "break and continue work the same as in while loops.",
+        "else clause: runs after normal loop completion (no break).",
+        "enumerate(iterable): yields (index, value) pairs.",
+        "zip(a, b): yields (a[i], b[i]) pairs for parallel iteration.",
+        "Nested for loops: outer × inner iterations.",
+        "List comprehension: [expr for x in iterable if condition]"
+      ],
+      "code_examples": [
+        {"description": "for with range", "code": "for i in range(1, 6):\n    print(i)   # 1 2 3 4 5"},
+        {"description": "enumerate", "code": "fruits = [\"apple\", \"banana\", \"cherry\"]\nfor idx, fruit in enumerate(fruits):\n    print(idx, fruit)"},
+        {"description": "List comprehension", "code": "squares = [x**2 for x in range(1, 6)]\nprint(squares)  # [1, 4, 9, 16, 25]"}
+      ]
+    },
+    {
+      "slug": "python-lists",
+      "title": "Python Lists",
+      "url": "https://www.w3schools.com/python/python_lists.asp",
+      "difficulty": "medium",
+      "order": 12,
+      "keywords": ["list", "array", "append", "remove", "sort", "slice", "danh sách", "mảng", "list methods"],
+      "summary": "Lists are ordered, mutable sequences that can hold items of any type, including mixed types. Defined with square brackets. Support indexing, slicing, concatenation, and a rich set of methods. Lists can be nested. List comprehensions provide a concise way to create lists from existing iterables.",
+      "key_points": [
+        "Creation: my_list = [1, 'hello', 3.14, True]",
+        "Indexing: my_list[0], my_list[-1] (last item).",
+        "Slicing: my_list[1:3], my_list[::-1] (reversed).",
+        "Mutable: items can be added, removed, or changed in-place.",
+        "append(x): add to end; insert(i, x): insert at position.",
+        "remove(x): remove first occurrence; pop(i): remove by index and return.",
+        "sort(): in-place sort; sorted(): returns new sorted list.",
+        "len(list), min(), max(), sum() for common aggregations.",
+        "copy(): shallow copy to avoid aliasing bugs.",
+        "in operator: x in my_list"
+      ],
+      "code_examples": [
+        {"description": "List operations", "code": "fruits = [\"apple\", \"banana\", \"cherry\"]\nfruits.append(\"date\")\nfruits.remove(\"banana\")\nprint(fruits)  # ['apple', 'cherry', 'date']"},
+        {"description": "List slicing and comprehension", "code": "nums = [1, 2, 3, 4, 5]\nprint(nums[1:4])      # [2, 3, 4]\nevens = [x for x in nums if x % 2 == 0]\nprint(evens)          # [2, 4]"}
+      ]
+    },
+    {
+      "slug": "python-tuples",
+      "title": "Python Tuples",
+      "url": "https://www.w3schools.com/python/python_tuples.asp",
+      "difficulty": "medium",
+      "order": 13,
+      "keywords": ["tuple", "immutable", "unpack", "packing", "bộ", "tuple immutable"],
+      "summary": "Tuples are ordered, immutable sequences defined with parentheses. Once created, items cannot be changed, added, or removed. Tuples are faster than lists and can be used as dictionary keys (since they are hashable). Tuple unpacking allows assigning multiple variables in one line. A single-item tuple requires a trailing comma: (item,).",
+      "key_points": [
+        "Creation: t = (1, 2, 3) or just 1, 2, 3 (packing).",
+        "Immutable: t[0] = 10 raises TypeError.",
+        "Single-item tuple: (42,) — the comma is essential.",
+        "Unpacking: a, b, c = (1, 2, 3)",
+        "Extended unpacking: first, *rest = (1, 2, 3, 4) → first=1, rest=[2,3,4]",
+        "Indexing and slicing work same as lists.",
+        "count(x): count occurrences; index(x): find first index.",
+        "Tuple as dict key: {(0, 0): 'origin'} — valid because hashable."
+      ],
+      "code_examples": [
+        {"description": "Tuple creation and unpacking", "code": "coords = (10, 20)\nx, y = coords\nprint(x, y)  # 10 20"},
+        {"description": "Tuple vs list mutability", "code": "t = (1, 2, 3)\n# t[0] = 10  # TypeError!\nprint(t.count(1))   # 1\nprint(t.index(2))   # 1"}
+      ]
+    },
+    {
+      "slug": "python-dictionaries",
+      "title": "Python Dictionaries",
+      "url": "https://www.w3schools.com/python/python_dictionaries.asp",
+      "difficulty": "medium",
+      "order": 14,
+      "keywords": ["dictionary", "dict", "key", "value", "map", "từ điển", "ánh xạ", "key-value"],
+      "summary": "Dictionaries are unordered (insertion-ordered since Python 3.7) key-value mappings. Keys must be hashable (str, int, tuple). Values can be any type. Provide O(1) average access by key. Rich API for iteration over keys, values, or key-value pairs. Dictionary comprehensions mirror list comprehensions.",
+      "key_points": [
+        "Creation: d = {'name': 'Alice', 'age': 25}",
+        "Access: d['name']; safe access: d.get('name', default)",
+        "Keys must be hashable (immutable): str, int, tuple are OK; list is not.",
+        "Update: d['age'] = 26 or d.update({'age': 26})",
+        "Delete: del d['age'] or d.pop('age')",
+        "Iteration: d.keys(), d.values(), d.items() (key-value pairs).",
+        "in checks keys: 'name' in d",
+        "dict comprehension: {k: v*2 for k, v in d.items()}",
+        "Nested dicts: d = {'person': {'name': 'Alice', 'age': 25}}"
+      ],
+      "code_examples": [
+        {"description": "Dictionary basics", "code": "person = {'name': 'Alice', 'age': 25}\nprint(person['name'])          # Alice\nprint(person.get('city', 'N/A'))# N/A\nfor key, val in person.items():\n    print(key, val)"},
+        {"description": "Dictionary comprehension", "code": "squares = {x: x**2 for x in range(1, 6)}\nprint(squares)  # {1: 1, 2: 4, 3: 9, 4: 16, 5: 25}"}
+      ]
+    },
+    {
+      "slug": "python-sets",
+      "title": "Python Sets",
+      "url": "https://www.w3schools.com/python/python_sets.asp",
+      "difficulty": "medium",
+      "order": 15,
+      "keywords": ["set", "unique", "union", "intersection", "difference", "tập hợp", "unique items"],
+      "summary": "Sets are unordered collections of unique elements. Defined with curly braces or set(). Useful for deduplication and fast membership testing. Support set operations: union (|), intersection (&), difference (-), symmetric difference (^). frozenset is the immutable variant that can be used as a dictionary key.",
+      "key_points": [
+        "Creation: s = {1, 2, 3} or s = set([1, 2, 2, 3]) → {1, 2, 3}",
+        "Elements are unique — duplicates are automatically removed.",
+        "Unordered — no indexing or slicing.",
+        "add(x): add element; remove(x): remove (raises KeyError if absent); discard(x): no error.",
+        "in operator: fast O(1) membership testing.",
+        "union(|): all elements; intersection(&): common elements; difference(-): in first not second.",
+        "issubset(<=), issuperset(>=), isdisjoint().",
+        "frozenset: immutable set, hashable, usable as dict key."
+      ],
+      "code_examples": [
+        {"description": "Set operations", "code": "a = {1, 2, 3, 4}\nb = {3, 4, 5, 6}\nprint(a | b)  # {1, 2, 3, 4, 5, 6} union\nprint(a & b)  # {3, 4} intersection\nprint(a - b)  # {1, 2} difference"},
+        {"description": "Deduplication with set", "code": "items = [1, 2, 2, 3, 3, 4]\nunique = list(set(items))\nprint(unique)  # [1, 2, 3, 4]"}
+      ]
+    },
+    {
+      "slug": "python-functions",
+      "title": "Python Functions",
+      "url": "https://www.w3schools.com/python/python_functions.asp",
+      "difficulty": "medium",
+      "order": 16,
+      "keywords": ["function", "def", "return", "parameters", "arguments", "scope", "hàm", "định nghĩa hàm", "đối số"],
+      "summary": "Functions are reusable blocks of code defined with def. They can accept parameters (positional, keyword, default, *args, **kwargs) and return values. Functions are first-class objects in Python — they can be passed as arguments and returned from other functions. Docstrings document what a function does.",
+      "key_points": [
+        "def function_name(params): — defines a function.",
+        "return statement: returns a value; return without argument returns None.",
+        "Default parameters: def greet(name='World').",
+        "*args: variable number of positional arguments → tuple.",
+        "**kwargs: variable number of keyword arguments → dict.",
+        "Positional vs keyword arguments at call site.",
+        "Functions are objects — can be stored in variables, passed as args.",
+        "Docstring: first string literal in body, accessed via __doc__.",
+        "Scope: LEGB — Local > Enclosing > Global > Built-in.",
+        "Recursion: function calling itself — must have a base case."
+      ],
+      "code_examples": [
+        {"description": "Function with default and return", "code": "def greet(name='World'):\n    \"\"\"Return a greeting string.\"\"\"\n    return f'Hello, {name}!'\n\nprint(greet())        # Hello, World!\nprint(greet('Alice')) # Hello, Alice!"},
+        {"description": "*args and **kwargs", "code": "def summarise(*args, **kwargs):\n    print('Positional:', args)\n    print('Keyword:', kwargs)\n\nsummarise(1, 2, name='Alice', age=25)"}
+      ]
+    },
+    {
+      "slug": "python-lambda",
+      "title": "Python Lambda Functions",
+      "url": "https://www.w3schools.com/python/python_lambda.asp",
+      "difficulty": "hard",
+      "order": 17,
+      "keywords": ["lambda", "anonymous function", "higher order", "map", "filter", "sorted", "hàm lambda", "hàm vô danh"],
+      "summary": "Lambda functions are anonymous, single-expression functions defined with the lambda keyword. They are commonly used as inline callbacks for higher-order functions like map(), filter(), and sorted(). They accept any number of arguments but have a single expression as their body.",
+      "key_points": [
+        "Syntax: lambda arguments: expression",
+        "Returns the result of the expression implicitly.",
+        "Can have multiple arguments: lambda x, y: x + y",
+        "Common use with sorted(): sorted(list, key=lambda x: x[1])",
+        "map(lambda x: x**2, [1,2,3]): apply function to each element.",
+        "filter(lambda x: x > 0, items): filter elements.",
+        "Lambda cannot contain statements (no if blocks, no assignment).",
+        "Prefer named functions for complex logic — lambdas are for brevity."
+      ],
+      "code_examples": [
+        {"description": "Lambda with sorted", "code": "students = [('Alice', 90), ('Bob', 75), ('Charlie', 85)]\nranked = sorted(students, key=lambda s: s[1], reverse=True)\nprint(ranked)"},
+        {"description": "map and filter", "code": "nums = [1, -2, 3, -4, 5]\npositive = list(filter(lambda x: x > 0, nums))\nsquared = list(map(lambda x: x**2, positive))\nprint(squared)  # [1, 9, 25]"}
+      ]
+    },
+    {
+      "slug": "python-classes",
+      "title": "Python Classes and Objects",
+      "url": "https://www.w3schools.com/python/python_classes.asp",
+      "difficulty": "hard",
+      "order": 18,
+      "keywords": ["class", "object", "oop", "inheritance", "__init__", "self", "method", "attribute", "lớp", "đối tượng", "hướng đối tượng", "OOP"],
+      "summary": "Python supports object-oriented programming (OOP) with classes. A class is a blueprint for objects. __init__ is the constructor method. self refers to the current instance. Objects have attributes (data) and methods (functions). Python supports single and multiple inheritance, polymorphism, and encapsulation.",
+      "key_points": [
+        "class ClassName: — defines a class; use PascalCase by convention.",
+        "__init__(self, ...): constructor, called on object creation.",
+        "self: first parameter of all instance methods, refers to the object.",
+        "Instance attributes: self.name = name (set in __init__).",
+        "Class attributes: shared across all instances, defined in class body.",
+        "Inheritance: class Dog(Animal): — Dog inherits Animal's methods.",
+        "super(): calls parent class method from child.",
+        "isinstance(obj, Class) checks object type.",
+        "Dunder methods: __str__, __repr__, __len__, __eq__ etc.",
+        "Encapsulation: _ prefix for protected, __ for name-mangled private attributes."
+      ],
+      "code_examples": [
+        {"description": "Class definition and instantiation", "code": "class Dog:\n    def __init__(self, name, breed):\n        self.name = name\n        self.breed = breed\n    def bark(self):\n        return f'{self.name} says Woof!'\n\ndog = Dog('Buddy', 'Labrador')\nprint(dog.bark())  # Buddy says Woof!"},
+        {"description": "Inheritance", "code": "class Animal:\n    def __init__(self, name):\n        self.name = name\n    def speak(self):\n        return 'Some sound'\n\nclass Cat(Animal):\n    def speak(self):\n        return f'{self.name} says Meow!'\n\ncat = Cat('Whiskers')\nprint(cat.speak())"}
+      ]
+    },
+    {
+      "slug": "python-modules",
+      "title": "Python Modules",
+      "url": "https://www.w3schools.com/python/python_modules.asp",
+      "difficulty": "hard",
+      "order": 19,
+      "keywords": ["module", "import", "from", "package", "library", "os", "sys", "datetime", "module system", "mô-đun", "thư viện"],
+      "summary": "A module is a file containing Python code (functions, classes, variables) that can be imported into other scripts. Python's standard library has modules for file I/O (os, pathlib), date/time (datetime), math, JSON, regular expressions (re), networking, etc. Third-party packages are installed via pip.",
+      "key_points": [
+        "import module_name — imports the whole module.",
+        "from module import name — imports specific items.",
+        "import module as alias — use an alias: import numpy as np.",
+        "Modules are cached after first import (sys.modules).",
+        "Create your own module: any .py file is importable as a module.",
+        "Packages: directories with __init__.py file, organise related modules.",
+        "os: file paths, environment variables, directory operations.",
+        "sys: Python runtime info, command-line args.",
+        "datetime: date and time operations.",
+        "json: encode/decode JSON.",
+        "re: regular expressions.",
+        "pip install package_name: install third-party packages."
+      ],
+      "code_examples": [
+        {"description": "Common module imports", "code": "import os\nimport datetime\nprint(os.getcwd())              # current directory\nprint(datetime.date.today())    # today's date"},
+        {"description": "from import and alias", "code": "from math import sqrt, pi\nimport json as j\n\nprint(sqrt(25))         # 5.0\ndata = j.dumps({'key': 'value'})\nprint(data)"}
+      ]
+    },
+    {
+      "slug": "python-exceptions",
+      "title": "Python Exceptions (Try / Except)",
+      "url": "https://www.w3schools.com/python/python_try_except.asp",
+      "difficulty": "hard",
+      "order": 20,
+      "keywords": ["try", "except", "finally", "raise", "exception", "error handling", "ValueError", "TypeError", "ngoại lệ", "xử lý lỗi"],
+      "summary": "Python uses try/except to handle runtime errors gracefully. Multiple except clauses can catch different exception types. else clause runs if no exception occurred. finally clause always runs, used for cleanup. Exceptions are class hierarchies rooted at BaseException; RuntimeError, ValueError, TypeError, FileNotFoundError are common built-in exceptions.",
+      "key_points": [
+        "try: block — code that might raise an exception.",
+        "except ExceptionType as e: — catches specific exception type.",
+        "except (TypeError, ValueError): — catch multiple types.",
+        "except Exception: — catch any non-system exception.",
+        "else: — runs only if no exception was raised in try block.",
+        "finally: — always runs (cleanup: close files, release locks).",
+        "raise ExceptionType('message') — manually raise an exception.",
+        "raise — re-raise the current exception (inside except block).",
+        "Custom exceptions: class MyError(Exception): pass",
+        "Common built-ins: ValueError, TypeError, KeyError, IndexError, FileNotFoundError, ZeroDivisionError."
+      ],
+      "code_examples": [
+        {"description": "try/except/finally", "code": "try:\n    result = 10 / 0\nexcept ZeroDivisionError as e:\n    print(f'Error: {e}')\nfinally:\n    print('Cleanup done')"},
+        {"description": "Custom exception", "code": "class AgeError(ValueError):\n    pass\n\ndef set_age(age):\n    if age < 0:\n        raise AgeError(f'Age cannot be negative: {age}')\n    return age\n\ntry:\n    set_age(-1)\nexcept AgeError as e:\n    print(e)"}
+      ]
+    },
+    {
+      "slug": "python-file-handling",
+      "title": "Python File Handling",
+      "url": "https://www.w3schools.com/python/python_file_handling.asp",
+      "difficulty": "hard",
+      "order": 21,
+      "keywords": ["file", "open", "read", "write", "with", "io", "path", "json file", "csv", "tập tin", "đọc ghi file"],
+      "summary": "Python's built-in open() function provides file I/O. The with statement ensures the file is automatically closed. Modes: 'r' (read), 'w' (write, truncates), 'a' (append), 'b' (binary), 'x' (exclusive create). readline(), readlines(), and iteration over file objects support line-by-line reading.",
+      "key_points": [
+        "open(path, mode, encoding='utf-8') — opens a file.",
+        "Always use with open(...) as f: to auto-close the file.",
+        "f.read(): read entire file as string.",
+        "f.readline(): read one line; f.readlines(): read all lines into list.",
+        "Iterate: for line in f: — memory-efficient for large files.",
+        "f.write(text): write string; f.writelines(lines): write list of strings.",
+        "Modes: 'r' read, 'w' write (truncate), 'a' append, 'rb'/'wb' binary.",
+        "'x' mode: create new file, fails if exists.",
+        "pathlib.Path: modern OO approach to file path operations.",
+        "json.dump/load for JSON files; csv module for CSV files."
+      ],
+      "code_examples": [
+        {"description": "Read file with context manager", "code": "with open('data.txt', 'r', encoding='utf-8') as f:\n    content = f.read()\n    print(content)"},
+        {"description": "Write and append", "code": "with open('log.txt', 'w', encoding='utf-8') as f:\n    f.write('First line\\n')\n\nwith open('log.txt', 'a', encoding='utf-8') as f:\n    f.write('Second line\\n')"}
+      ]
+    },
+    {
+      "slug": "python-list-comprehensions",
+      "title": "Python List Comprehensions",
+      "url": "https://www.w3schools.com/python/python_lists_comprehension.asp",
+      "difficulty": "hard",
+      "order": 22,
+      "keywords": ["list comprehension", "comprehension", "generator", "dict comprehension", "set comprehension", "biểu thức danh sách"],
+      "summary": "List comprehensions offer a concise way to create lists from iterables with an optional filter condition. They are often faster than equivalent for-loop constructions. Similarly, dict comprehensions, set comprehensions, and generator expressions follow the same pattern.",
+      "key_points": [
+        "Syntax: [expression for item in iterable if condition]",
+        "Replaces: result = []; for x in iterable: if condition: result.append(expr)",
+        "Nested comprehensions: [x for row in matrix for x in row]",
+        "Dict comprehension: {k: v for k, v in items}",
+        "Set comprehension: {x**2 for x in range(10)}",
+        "Generator expression (lazy): (x**2 for x in range(10)) — use () not []",
+        "Performance: list comprehensions are generally faster than equivalent loops.",
+        "Readability: keep them simple; complex logic should use regular loops."
+      ],
+      "code_examples": [
+        {"description": "Filtering with comprehension", "code": "words = ['hello', 'world', 'python', 'is', 'great']\nlong_words = [w.upper() for w in words if len(w) > 4]\nprint(long_words)  # ['HELLO', 'WORLD', 'PYTHON', 'GREAT']"},
+        {"description": "Nested and dict comprehension", "code": "matrix = [[1,2],[3,4],[5,6]]\nflat = [x for row in matrix for x in row]\nprint(flat)  # [1, 2, 3, 4, 5, 6]\n\ncounts = {w: len(w) for w in ['cat', 'dog', 'elephant']}\nprint(counts)"}
+      ]
+    },
+    {
+      "slug": "python-scope",
+      "title": "Python Scope (LEGB Rule)",
+      "url": "https://www.w3schools.com/python/python_scope.asp",
+      "difficulty": "hard",
+      "order": 23,
+      "keywords": ["scope", "LEGB", "global", "local", "enclosing", "nonlocal", "phạm vi biến", "closure"],
+      "summary": "Python resolves variable names using the LEGB rule: Local → Enclosing → Global → Built-in. The global keyword declares a global variable inside a function. The nonlocal keyword accesses a variable in the nearest enclosing (non-global) scope, enabling closures.",
+      "key_points": [
+        "Local scope: variables defined inside a function.",
+        "Enclosing scope: in nested functions, the outer function's local scope.",
+        "Global scope: module-level variables.",
+        "Built-in scope: Python's built-in names (len, print, range…).",
+        "global x: declares that x in the function refers to the module-level x.",
+        "nonlocal x: refers to x in the nearest enclosing function's scope.",
+        "Closures: inner functions capturing enclosing scope variables.",
+        "A name is looked up in LEGB order; first match wins."
+      ],
+      "code_examples": [
+        {"description": "LEGB example", "code": "x = 'global'\ndef outer():\n    x = 'enclosing'\n    def inner():\n        x = 'local'\n        print(x)  # local\n    inner()\n    print(x)  # enclosing\nouter()\nprint(x)    # global"},
+        {"description": "nonlocal keyword", "code": "def counter():\n    count = 0\n    def increment():\n        nonlocal count\n        count += 1\n        return count\n    return increment\n\nc = counter()\nprint(c(), c(), c())  # 1 2 3"}
+      ]
+    },
+    {
+      "slug": "python-iterators",
+      "title": "Python Iterators",
+      "url": "https://www.w3schools.com/python/python_iterators.asp",
+      "difficulty": "hard",
+      "order": 24,
+      "keywords": ["iterator", "iterable", "__iter__", "__next__", "StopIteration", "generator", "yield", "vòng lặp tùy chỉnh"],
+      "summary": "An iterator is an object implementing __iter__() and __next__(). Calling iter(obj) returns the iterator; next() retrieves the next value; StopIteration signals the end. Generators (using yield) automatically create iterators and are memory-efficient for large sequences.",
+      "key_points": [
+        "__iter__(): returns the iterator object (usually self).",
+        "__next__(): returns the next value or raises StopIteration.",
+        "All for loops implicitly call iter() then repeatedly call next().",
+        "Built-in iter() and next() functions.",
+        "Generators: def gen(): yield value — auto-implement iterator protocol.",
+        "Generator expressions: (x**2 for x in range(10)) — lazy evaluation.",
+        "Generators are memory-efficient — compute one item at a time.",
+        "itertools module: powerful iterator utilities (chain, product, permutations, etc.)."
+      ],
+      "code_examples": [
+        {"description": "Custom iterator class", "code": "class Countdown:\n    def __init__(self, start):\n        self.n = start\n    def __iter__(self):\n        return self\n    def __next__(self):\n        if self.n <= 0:\n            raise StopIteration\n        self.n -= 1\n        return self.n + 1\n\nfor x in Countdown(3):\n    print(x)  # 3 2 1"},
+        {"description": "Generator function", "code": "def fibonacci(n):\n    a, b = 0, 1\n    for _ in range(n):\n        yield a\n        a, b = b, a + b\n\nprint(list(fibonacci(8)))  # [0, 1, 1, 2, 3, 5, 8, 13]"}
+      ]
+    }
+  ]
+}

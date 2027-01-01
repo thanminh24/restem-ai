@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReSTEM AI — Demo cá nhân hóa (rule-based, giải thích được)</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet">
+    <style>
+        :root { color-scheme: light dark; --g: #10b981; --g2: #059669; --bd: #e2e8f0; }
+        * { box-sizing: border-box; }
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+            max-width: 1100px; margin: 0 auto; padding: 28px 18px 80px;
+            background: #f8fafc; color: #0f172a; line-height: 1.55;
+        }
+        h1 { font-size: 1.5rem; display: flex; gap: 10px; align-items: center; }
+        .lede { color: #475569; margin-top: -6px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; margin-top: 22px; }
+        .card { background: #fff; border: 1px solid var(--bd); border-radius: 16px; padding: 20px; }
+        .card h2 { font-size: 1.15rem; margin: 0 0 2px; }
+        .who { color: #64748b; font-size: .9rem; margin-bottom: 14px; }
+        .skill { margin: 6px 0; }
+        .skill-row { display: flex; justify-content: space-between; font-size: .8rem; margin-bottom: 3px; }
+        .bar { height: 8px; background: #eef2f7; border-radius: 999px; overflow: hidden; }
+        .bar > i { display: block; height: 100%; background: linear-gradient(90deg, var(--g), var(--g2)); }
+        .rec { margin-top: 16px; padding: 14px; border-radius: 12px; background: #ecfdf5; border: 1px solid #a7f3d0; }
+        .rec.remedial { background: #fffbeb; border-color: #fde68a; }
+        .rec.completed { background: #eff6ff; border-color: #bfdbfe; }
+        .rec .tag { display: inline-block; font-size: .7rem; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; padding: 2px 8px; border-radius: 999px; background: var(--g); color: #fff; }
+        .rec.remedial .tag { background: #f59e0b; }
+        .rec.completed .tag { background: #3b82f6; }
+        .rec h3 { margin: 8px 0 6px; font-size: 1.05rem; }
+        .reasons { margin: 8px 0 0; padding-left: 18px; }
+        .reasons li { margin: 3px 0; font-size: .9rem; }
+        .adj { margin-top: 8px; font-size: .82rem; color: #92400e; }
+        details { margin-top: 12px; }
+        summary { cursor: pointer; font-size: .85rem; font-weight: 700; color: #475569; }
+        pre { background: #0f172a; color: #e2e8f0; padding: 12px; border-radius: 10px; overflow: auto; font-size: 12px; margin-top: 8px; }
+        .note { background: #fff7ed; border: 1px solid #fed7aa; border-radius: 12px; padding: 14px; margin-top: 18px; font-size: .9rem; }
+        code { background: #e2e8f0; padding: 1px 6px; border-radius: 6px; }
+    </style>
+</head>
+
+<body>
+    <h1><i class="ri-route-line"></i> Demo cá nhân hóa lộ trình — Scratch Tiểu học</h1>
+    <p class="lede">
+        Bộ máy đề xuất <b>rule-based, giải thích được, không gọi API trả phí</b>. Mỗi học sinh có mô hình năng lực
+        riêng → đề xuất bài tiếp theo kèm <b>lý do</b> và <b>log</b>. Trang này
+        chạy trên dữ liệu mẫu.
+    </p>
+
+    <div id="selftest"></div>
+    <div id="app" class="grid"></div>
+
+    <div class="note">
+        <b>Cách chạy:</b> file này dùng ES module nên phải mở qua một server tĩnh (không mở trực tiếp bằng
+        <code>file://</code>). Ví dụ trong thư mục <code>frontend/</code> chạy
+        <code>npx serve</code> hoặc dùng "Live Server" của VS Code, rồi vào
+        <code>/tools/recommendation-playground.html</code>. Không cần Firebase, không cần API key.
+    </div>
+
+    <script type="module">
+        import { SCRATCH_PRIMARY_COURSE as course } from '../shared/curriculum/scratch-primary.js';
+        import { recommendNext, buildRecommendationLog } from '../shared/recommendation.js';
+        import { assembleStudentModel, normalizePlacementResult, normalizeProgress } from '../shared/learner-schema.js';
+
+        // Helper dựng bản ghi tiến độ mẫu (đã chuẩn hóa) cho gọn.
+        const prog = (nodeId, status, extra = {}) => normalizeProgress('sample', {
+            nodeId, courseId: course.id, studentId: 'sample', status,
+            attempts: 1, hintsUsed: 0, lastScore: 0.9, ...extra
+        });
+        const placement = (studentId, perSkill) =>
+            normalizePlacementResult('sample', { studentId, courseId: course.id, perSkill });
+
+        /* ---- 3 học sinh mẫu, phản ánh 3 tình huống thật ----
+           `expect` = hành vi mong đợi của engine, dùng cho self-test bên dưới. */
+        const students = [
+            {
+                name: 'Minh — mới bắt đầu',
+                who: 'Chưa từng học Scratch. Placement điểm thấp đều.',
+                placement: placement('minh', { foundations: 0.3, basics: 0.2, loops: 0, logic: 0, data: 0, interaction: 0, looks: 0, project: 0 }),
+                progress: [],
+                expect: { nodeId: 'intro-thinking', type: 'advance' }
+            },
+            {
+                name: 'Lan — vướng ở vòng lặp',
+                who: 'Đã qua phần cơ bản nhưng đang vật lộn với "Vòng lặp".',
+                placement: placement('lan', { foundations: 1, basics: 1, loops: 0, logic: 0.5, data: 0.5, interaction: 0.3, looks: 0.5, project: 0 }),
+                progress: [
+                    prog('intro-thinking', 'completed'),
+                    prog('scratch-interface', 'completed'),
+                    prog('sprites-stage', 'completed'),
+                    prog('events', 'completed'),
+                    prog('motion', 'completed'),
+                    // Đang học vòng lặp và gặp khó: làm 4 lần, điểm 0.4, xin 2 gợi ý.
+                    prog('loops-repeat', 'in_progress', { attempts: 4, lastScore: 0.4, hintsUsed: 2 })
+                ],
+                expect: { nodeId: 'loops-repeat-practice', type: 'remedial' }
+            },
+            {
+                name: 'An — học rất nhanh',
+                who: 'Nắm vững nhiều kỹ năng, vừa hoàn thành "Điều kiện" gần như tuyệt đối.',
+                placement: placement('an', { foundations: 1, basics: 1, loops: 1, logic: 1, data: 0.5, interaction: 0.7, looks: 1, project: 0 }),
+                progress: [
+                    prog('intro-thinking', 'completed'), prog('scratch-interface', 'completed'),
+                    prog('sprites-stage', 'completed'), prog('events', 'completed'),
+                    prog('motion', 'completed'), prog('looks-sound', 'completed'),
+                    prog('loops-repeat', 'completed'), prog('loops-forever', 'completed'),
+                    prog('conditionals', 'completed', { lastScore: 0.95, attempts: 1, completedAt: Date.now() })
+                ],
+                expect: { nodeId: 'variables', type: 'advance' }
+            }
+        ];
+
+        const skillName = (id) => course.skills.find((s) => s.id === id)?.name || id;
+
+        function renderSkills(model) {
+            return course.skills.map((s) => {
+                const v = Math.round((model.perSkill[s.id] || 0) * 100);
+                return `<div class="skill">
+                    <div class="skill-row"><span>${skillName(s.id)}</span><span>${v}%</span></div>
+                    <div class="bar"><i style="width:${v}%"></i></div>
+                </div>`;
+            }).join('');
+        }
+
+        function renderStudent(st) {
+            const model = assembleStudentModel(course, st.placement, st.progress);
+            const rec = recommendNext(course, model);
+            const log = buildRecommendationLog(model.studentId, model, rec, Date.now());
+
+            const reasons = rec.reasons.map((r) => `<li>${r}</li>`).join('');
+            const recTitle = rec.node ? rec.node.title : 'Đã hoàn thành lộ trình';
+            const typeLabel = { remedial: 'Bài bổ trợ', advance: 'Bài tiếp theo', project: 'Dự án', continue: 'Tiếp tục', completed: 'Hoàn thành' }[rec.type] || rec.type;
+
+            return `<div class="card">
+                <h2>${st.name}</h2>
+                <div class="who">${st.who}</div>
+                ${renderSkills(model)}
+                <div class="rec ${rec.type}">
+                    <span class="tag">${typeLabel}</span>
+                    <h3><i class="ri-arrow-right-circle-line"></i> ${recTitle}</h3>
+                    <ul class="reasons">${reasons}</ul>
+                    ${rec.adjustment ? `<div class="adj"><i class="ri-equalizer-line"></i> Điều chỉnh lộ trình: ${rec.adjustment}</div>` : ''}
+                    <div class="adj" style="color:#475569">Độ tin cậy: ${Math.round(rec.confidence * 100)}%</div>
+                </div>
+                <details>
+                    <summary>Xem bản ghi log đề xuất (lưu vào collection <code>recommendations</code>)</summary>
+                    <pre>${JSON.stringify(log, null, 2)}</pre>
+                </details>
+            </div>`;
+        }
+
+        document.getElementById('app').innerHTML = students.map(renderStudent).join('');
+
+        /* ---- Self-test: so kết quả engine với hành vi mong đợi ---- */
+        const results = students.map((st) => {
+            const model = assembleStudentModel(course, st.placement, st.progress);
+            const rec = recommendNext(course, model);
+            const gotId = rec.node ? rec.node.id : null;
+            const pass = gotId === st.expect.nodeId && rec.type === st.expect.type;
+            return { name: st.name, pass, gotId, gotType: rec.type, exp: st.expect };
+        });
+        const allPass = results.every((r) => r.pass);
+        document.getElementById('selftest').innerHTML = `
+            <div style="padding:12px 16px;border-radius:12px;margin-bottom:6px;font-weight:700;
+                 background:${allPass ? '#dcfce7' : '#fee2e2'};border:1px solid ${allPass ? '#86efac' : '#fca5a5'};
+                 color:${allPass ? '#166534' : '#991b1b'}">
+                ${allPass ? '✓ Tất cả kiểm thử engine PASS' : '✗ Có kiểm thử FAIL — xem chi tiết bên dưới'}
+                <div style="font-weight:400;font-size:.85rem;margin-top:6px">
+                    ${results.map((r) => `${r.pass ? '✓' : '✗'} ${r.name}: nhận <code>${r.gotId}/${r.gotType}</code>` +
+                        (r.pass ? '' : `, mong đợi <code>${r.exp.nodeId}/${r.exp.type}</code>`)).join('<br>')}
+                </div>
+            </div>`;
+    </script>
+</body>
+
+</html>

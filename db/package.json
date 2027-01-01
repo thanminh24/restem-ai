@@ -1,0 +1,15 @@
+{
+  "name": "restem-db",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Firestore rules v2 + rules-unit-testing trên emulator (ReSTEM AI P0)",
+  "scripts": {
+    "test:rules": "../node_modules/.bin/firebase emulators:exec --only firestore --project restem-local 'npx vitest run'"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^5.0.0",
+    "firebase": "^12.0.0",
+    "vitest": "^3.2.0"
+  }
+}

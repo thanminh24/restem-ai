@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Restem – Học STEM &amp; Lập trình cho THCS</title>
+  <meta name="description"
+    content="Restem – Nền tảng học STEM và Lập trình cá nhân hoá cho học sinh THCS: kiểm tra đầu vào, lộ trình thích ứng theo 4 mức năng lực, làm sản phẩm thật; hỗ trợ giáo viên soạn giáo án chuẩn Công văn 5512." />
+
+  <!-- Tối ưu tải font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <!-- Icon set -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet" />
+
+  <!-- Loading System -->
+  <link rel="stylesheet" href="shared/loading.css" />
+
+  <!-- Open Graph cho chia sẻ mạng xã hội -->
+  <meta property="og:title" content="Restem – Học STEM &amp; Lập trình cho THCS" />
+  <meta property="og:description"
+    content="Lộ trình học Lập trình và STEM cá nhân hoá cho học sinh THCS, làm sản phẩm thật; công cụ soạn giáo án chuẩn 5512 và quản lý lớp cho giáo viên." />
+  <meta property="og:image" content="/shared/images/mascot-welcome.webp" />
+  <meta property="og:type" content="website" />
+
+  <link rel="stylesheet" href="home/styles.css" />
+  <link rel="stylesheet" href="home/feedback-section.css" />
+
+  <style>
+    /* Ô tài khoản trên thanh điều hướng (nền nav sáng) */
+    .nav-account { display: flex; align-items: center; gap: 10px; }
+    .nav-acc-profile { display: flex; align-items: center; gap: 8px; text-decoration: none; color: #0f2e28;
+      padding: 4px 6px; border-radius: 999px; transition: background .18s; }
+    .nav-acc-profile:hover { background: rgba(16, 185, 129, .1); }
+    .nav-acc-avatar { width: 36px; height: 36px; border-radius: 50%; object-fit: cover;
+      border: 2px solid rgba(16, 185, 129, .55); flex-shrink: 0; }
+    .nav-acc-name { font-weight: 700; font-size: .92rem; max-width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.1; }
+    .nav-acc-role { font-size: .7rem; color: #059669; font-weight: 700; }
+    .nav-acc-btn { background: #ecfdf5; color: #047857; border: 1.5px solid rgba(16, 185, 129, .4);
+      border-radius: 999px; padding: 8px 15px; font-weight: 700; cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 6px; font-family: inherit; font-size: .88rem;
+      transition: background .18s, box-shadow .18s, transform .18s; }
+    .nav-acc-btn:hover { background: #d1fae5; box-shadow: 0 6px 16px rgba(16, 185, 129, .2); transform: translateY(-1px); }
+    .nav-acc-btn.login { background: linear-gradient(135deg, #10b981, #059669); color: #fff; border: none; }
+    #mobileAccount { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; padding-top: 12px; border-top: 1px solid rgba(15, 23, 42, .1); }
+    #mobileAccount .nav-acc-profile { padding: 6px 2px; color: #0f2e28; }
+    #mobileAccount .nav-acc-avatar { border-color: rgba(16, 185, 129, .5); }
+    #mobileAccount .nav-acc-name { max-width: none; color: #0f2e28; }
+    #mobileAccount .nav-acc-btn { justify-content: center; width: 100%; }
+    /* Dưới 900px thanh nav thu gọn thành hamburger -> ẩn ô tài khoản desktop, dùng ô trong menu */
+    @media (max-width: 900px) { #navAccount { display: none; } }
+  </style>
+</head>
+
+<body>
+  <div class="bg-grad"></div>
+  <div class="bg-orbit"></div>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-brand" aria-label="Restem, trở về đầu trang">
+        <img src="/shared/images/mascot-logo.webp" alt="Mascot Greenie của Restem" class="mini-logo"
+          loading="lazy" />
+        <div>
+          <div class="nav-title-main">
+            <span class="metal-text-green">Restem</span>
+          </div>
+          <div class="nav-title-sub">Học STEM &amp; Lập trình cho THCS</div>
+        </div>
+      </a>
+
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Điều hướng chính">
+          <a class="nav-link active" href="#hero" data-scroll="#hero">Trang chủ</a>
+          <a class="nav-link" href="courses/index.html">Khóa học</a>
+          <a class="nav-link" href="community/index.html">Cộng đồng</a>
+          <a class="nav-link" href="classroom/index.html">Lớp học</a>
+          <a class="nav-link" href="lesson/index.html">Giáo án</a>
+        </nav>
+
+        <!-- Ô tài khoản: script bên dưới điền avatar/tên/đăng xuất khi đã đăng nhập -->
+        <div id="navAccount" class="nav-account"></div>
+
+        <button class="nav-hamburger" id="hamburger" type="button" aria-label="Mở menu điều hướng" aria-expanded="false"
+          aria-controls="mobileMenu">
+          <i class="ri-menu-3-line" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="nav-mobile-menu" id="mobileMenu">
+      <a class="nav-link active" href="#hero" data-scroll="#hero">Trang chủ</a>
+      <a class="nav-link" href="courses/index.html">Khóa học</a>
+      <a class="nav-link" href="community/index.html">Cộng đồng</a>
+          <a class="nav-link" href="classroom/index.html">Lớp học</a>
+      <a class="nav-link" href="lesson/index.html">Giáo án</a>
+      <div id="mobileAccount"></div>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero" class="hero">
+      <div class="container">
+        <div class="hero-layout reveal">
+          <div class="hero-copy">
+            <div class="hero-tag-row"></div>
+
+            <h1 class="hero-title">
+              Học Lập trình &amp; STEM<br />
+              <span class="metal-text-green">cá nhân hoá</span> cho học sinh THCS
+            </h1>
+
+            <p class="hero-subtitle">
+              Restem kiểm tra đầu vào để phân mức năng lực theo 4 bậc (nhận biết → vận dụng cao), rồi tạo
+              lộ trình học tự điều chỉnh cho từng học sinh: khóa Python chi tiết từng bài và khóa STEM theo
+              mô hình 5E để các em tự tay làm ra sản phẩm thật. Giáo viên có công cụ soạn giáo án chuẩn Công
+              văn 5512 và gợi ý kịch bản video – slide.
+            </p>
+          </div>
+
+          <div class="hero-visual">
+            <div class="hero-greenie-card shine-card">
+              <img src="/shared/images/mascot-welcome.webp" alt="Mascot Greenie giới thiệu Restem"
+                class="hero-greenie-img" width="400" height="400" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="intro" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-title metal-text">
+            RESTEM LÀ GÌ?
+          </h2>
+        </div>
+
+        <div class="grid-2 reveal-stagger">
+          <div>
+            <p class="text-body">
+              Restem là nền tảng học Lập trình và STEM dành riêng cho học sinh Trung học cơ sở. Thay vì dạy
+              đại trà, Restem đo năng lực đầu vào của mỗi em rồi xây một lộ trình cá nhân hoá luôn tự điều
+              chỉnh: chỗ nào yếu thì bổ trợ, chỗ nào vững thì mở bài nâng cao. Ở khóa STEM, các em học theo
+              mô hình 5E và dùng AI nhận diện vật liệu tái chế để làm ra sản phẩm thật — kết hợp tư duy công
+              nghệ, sáng tạo và ý thức bảo vệ môi trường.
+            </p>
+          </div>
+          <div>
+            <img src="/shared/images/intro.webp" alt="Mascot Greenie làm đồ tái chế và dạy học"
+              loading="lazy" class="intro-image shine-card" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section features-flow-container">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-title">
+            4 BƯỚC HỌC CÙNG <span class="metal-text-green">RESTEM</span>
+          </h2>
+        </div>
+
+        <div class="audience-toggle reveal" role="tablist" aria-label="Chọn đối tượng sử dụng">
+          <button class="audience-tab active" data-target="student" type="button" role="tab" aria-selected="true">
+            Học sinh
+          </button>
+          <button class="audience-tab" data-target="teacher" type="button" role="tab" aria-selected="false">
+            Giáo viên
+          </button>
+        </div>
+
+        <!-- Flow cho học sinh -->
+        <div class="flow-wrapper audience-panel audience-panel--student is-active reveal" data-audience="student"
+          role="tabpanel">
+          <div class="flow-line"></div>
+
+          <div class="flow-grid">
+            <div class="flow-card shine-card">
+              <div class="flow-icon icon-blue">
+                <img src="/shared/images/mascot-photo.webp" alt="Học sinh tải ảnh vật liệu cần tái chế"
+                  style="width: 80%; object-fit: contain;" loading="lazy" />
+              </div>
+              <div class="flow-number">01</div>
+              <h3 class="flow-title">Đăng nhập &amp; chọn khóa</h3>
+              <p class="flow-desc">
+                Học sinh đăng nhập rồi chọn khóa phù hợp: Python (lập trình) hoặc STEM để bắt đầu học.
+              </p>
+            </div>
+
+            <div class="flow-card shine-card">
+              <div class="flow-icon icon-purple">
+                <img src="/shared/images/mascot-search.webp" alt="AI phân tích và nhận diện vật liệu tái chế"
+                  style="width: 80%; object-fit: contain;" loading="lazy" />
+              </div>
+              <div class="flow-number">02</div>
+              <h3 class="flow-title">Kiểm tra đầu vào</h3>
+              <p class="flow-desc">
+                Trả lời một vài câu hỏi để hệ thống xác định mức năng lực của em theo 4 bậc.
+              </p>
+            </div>
+
+            <div class="flow-card shine-card">
+              <div class="flow-icon icon-orange">
+                <img src="/shared/images/mascot-idea.webp" alt="AI đề xuất sản phẩm tái chế phù hợp"
+                  style="width: 80%; object-fit: contain;" loading="lazy" />
+              </div>
+              <div class="flow-number">03</div>
+              <h3 class="flow-title">Nhận lộ trình riêng</h3>
+              <p class="flow-desc">
+                Restem tạo lộ trình cá nhân hoá và tự điều chỉnh theo tiến bộ: yếu thì bổ trợ, giỏi thì nâng cao.
+              </p>
+            </div>
+
+            <div class="flow-card shine-card">
+              <div class="flow-icon icon-green">
+                <img src="/shared/images/mascot-build.webp" alt="Học sinh làm theo hướng dẫn để tạo sản phẩm tái chế"
+                  style="width: 80%; object-fit: contain;" loading="lazy" />
+              </div>
+              <div class="flow-number">04</div>
+              <h3 class="flow-title">Học &amp; làm sản phẩm thật</h3>
+              <p class="flow-desc">
+                Học từng bài theo lộ trình; ở khóa STEM, em nhận diện vật liệu và tự tay làm ra sản phẩm thật.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Flow cho giáo viên -->
+        <div class="flow-wrapper audience-panel audience-panel--teacher reveal" data-audience="teacher" role="tabpanel"
+          hidden>
+          <div class="flow-line"></div>
+
+          <div class="flow-grid">
+            <div class="flow-card shine-card">
+              <div class="flow-icon icon-blue">
+                <img src="/shared/images/mascot-tablet.webp" alt="Giáo viên chọn khối lớp và mức độ của học sinh"
+                  style="width: 80%; object-fit: contain;" loading="lazy" />
+              </div>
+              <div class="flow-number">01</div>
+              <h3 class="flow-title">Chọn môn &amp; lớp THCS</h3>
+              <p class="flow-desc">
+                Giáo viên chọn môn Lập trình hoặc STEM cho khối THCS và nội dung cần dạy.
+              </p>
+            </div>
+
+            <div class="flow-card shine-card">
+              <div class="flow-icon icon-purple">
+                <img src="/shared/images/mascot-photo.webp" alt="Giáo viên tải ảnh vật liệu cần tái chế"
+                  style="width: 80%; object-fit: contain;" loading="lazy" />
+              </div>
+              <div class="flow-number">02</div>
+              <h3 class="flow-title">AI soạn giáo án 5512</h3>
+              <p class="flow-desc">
+                Hệ thống tạo giáo án chuẩn Công văn 5512; giáo viên có thể chỉnh sửa nội dung tuỳ ý.
+              </p>
+            </div>
+
+            <div class="flow-card shine-card">
+              <div class="flow-icon icon-orange">
+                <img src="/shared/images/mascot-teach.webp" alt="AI gợi ý và tạo giáo án tái chế"
+                  style="width: 80%; object-fit: contain;" loading="lazy" />
+              </div>
+              <div class="flow-number">03</div>
+              <h3 class="flow-title">Kịch bản video &amp; slide</h3>
+              <p class="flow-desc">
+                Restem gợi ý kịch bản bài giảng video và dàn ý slide bám sát giáo án vừa tạo.
+              </p>
+            </div>
+
+            <div class="flow-card shine-card">
+              <div class="flow-icon icon-green">
+                <img src="/shared/images/mascot-checklist.webp" alt="Giáo viên tải xuống giáo án và triển khai trên lớp"
+                  style="width: 80%; object-fit: contain;" loading="lazy" />
+              </div>
+              <div class="flow-number">04</div>
+              <h3 class="flow-title">Tải xuống và triển khai</h3>
+              <p class="flow-desc">
+                Giáo viên xuất giáo án, sau đó in ấn và sử dụng trực tiếp trong giảng dạy.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="comparison" class="section comparison-section">
+      <div class="container comparison-inner">
+        <div class="section-header reveal">
+          <h2 class="section-title metal-text">
+            RESTEM SO VỚI CHATGPT
+          </h2>
+          <p class="section-subtitle">
+            Vì sao Restem phù hợp hơn cho việc học Lập trình – STEM ở bậc THCS Việt Nam?
+          </p>
+        </div>
+
+        <div class="comparison-layout reveal">
+          <article class="compare-card shine-card">
+            <div class="compare-title-row">
+              <div class="compare-icon">
+                <i class="ri-chat-3-line" aria-hidden="true"></i>
+              </div>
+              <div>
+                <div class="compare-heading">ChatGPT và các AI tổng quát</div>
+                <div class="compare-sub">
+                  Mạnh về kiến thức rộng nhưng chưa gắn chặt với lớp học Việt Nam.
+                </div>
+              </div>
+            </div>
+            <ul class="compare-list">
+              <li class="compare-item bad">
+                <span class="compare-item-icon"><i class="ri-close-line" aria-hidden="true"></i></span>
+                <span>Không đo năng lực đầu vào nên không biết học sinh đang ở mức nào để dạy cho đúng.</span>
+              </li>
+              <li class="compare-item bad">
+                <span class="compare-item-icon"><i class="ri-close-line" aria-hidden="true"></i></span>
+                <span>Không có lộ trình bám chương trình THCS; học sinh dễ học lan man, thiếu hệ thống.</span>
+              </li>
+              <li class="compare-item bad">
+                <span class="compare-item-icon"><i class="ri-close-line" aria-hidden="true"></i></span>
+                <span>Không tự điều chỉnh: học sinh yếu hay giỏi đều nhận cùng một kiểu trả lời.</span>
+              </li>
+              <li class="compare-item bad">
+                <span class="compare-item-icon"><i class="ri-close-line" aria-hidden="true"></i></span>
+                <span>Ít gắn với sản phẩm thật; chủ yếu là văn bản, thiếu trải nghiệm tự tay làm ra sản phẩm.</span>
+              </li>
+              <li class="compare-item bad">
+                <span class="compare-item-icon"><i class="ri-close-line" aria-hidden="true"></i></span>
+                <span>Không hỗ trợ giáo viên soạn giáo án đúng chuẩn Công văn 5512.</span>
+              </li>
+              <li class="compare-item bad" style="margin-top:.4rem;">
+                <span class="compare-item-icon"><i class="ri-close-line" aria-hidden="true"></i></span>
+                <span>Kiến thức rộng và có phần hàn lâm, giáo viên cần điều chỉnh lại cho phù hợp với học sinh
+                  Trung học cơ sở.</span>
+              </li>
+            </ul>
+            <div class="compare-note">
+              ChatGPT hữu ích khi cần ý tưởng chung hoặc giải thích khái niệm, nhưng giáo viên vẫn phải tự xử lý
+              nhiều bước để đưa vào kế hoạch dạy học và theo dõi từng học sinh.
+            </div>
+          </article>
+
+          <article class="compare-card compare-card--a4g shine-card">
+            <div class="compare-title-row">
+              <img src="/shared/images/mascot-sunglasses.webp" alt="Biểu tượng Restem"
+                style="width: 10%; object-fit: contain;" loading="lazy" />
+              <div>
+                <div class="compare-heading">Restem</div>
+                <div class="compare-sub">
+                  Thiết kế riêng cho việc học Lập trình – STEM ở bậc THCS Việt Nam.
+                </div>
+              </div>
+            </div>
+            <ul class="compare-list">
+              <li class="compare-item good">
+                <span class="compare-item-icon"><i class="ri-check-line" aria-hidden="true"></i></span>
+                <span>Kiểm tra đầu vào, phân mức theo 4 bậc (nhận biết → vận dụng cao) để dạy đúng trình độ.</span>
+              </li>
+              <li class="compare-item good">
+                <span class="compare-item-icon"><i class="ri-check-line" aria-hidden="true"></i></span>
+                <span>Lộ trình cá nhân hoá bám chương trình: Python chi tiết từng bài, STEM theo mô hình 5E.</span>
+              </li>
+              <li class="compare-item good">
+                <span class="compare-item-icon"><i class="ri-check-line" aria-hidden="true"></i></span>
+                <span>Tự điều chỉnh liên tục: yếu thì thêm bài bổ trợ, vững thì mở bài nâng cao.</span>
+              </li>
+              <li class="compare-item good">
+                <span class="compare-item-icon"><i class="ri-check-line" aria-hidden="true"></i></span>
+                <span>Học đi đôi với làm: khóa STEM cho học sinh nhận diện vật liệu và làm ra sản phẩm thật.</span>
+              </li>
+              <li class="compare-item good">
+                <span class="compare-item-icon"><i class="ri-check-line" aria-hidden="true"></i></span>
+                <span>Giáo viên có giáo án chuẩn 5512, gợi ý kịch bản video – slide để dạy nhanh hơn.</span>
+              </li>
+              <li class="compare-item good">
+                <span class="compare-item-icon"><i class="ri-check-line" aria-hidden="true"></i></span>
+                <span>Giao diện tối ưu cho học sinh THCS Việt Nam, ngôn ngữ gần gũi và dễ tiếp thu.</span>
+              </li>
+            </ul>
+            <div class="compare-note">
+              Restem giúp giáo viên tiết kiệm thời gian chuẩn bị và giúp mỗi học sinh học đúng lộ trình của mình,
+              gắn chặt với thực hành và sản phẩm thật.
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Partner/social-proof content intentionally omitted: this competition-stage
+         product has no verified partner or usage data to publish yet. -->
+
+    <section id="feedback" class="section feedback-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-title metal-text">
+            GỬI PHẢN HỒI CHO CHÚNG TÔI
+          </h2>
+          <p class="section-subtitle">
+            Ý kiến của bạn giúp chúng tôi hoàn thiện Restem tốt hơn mỗi ngày.
+          </p>
+        </div>
+
+        <div class="feedback-wrapper reveal">
+          <!-- Left: Main CTA Card -->
+          <div class="feedback-cta-card shine-card">
+            <div class="feedback-icon-large">
+              <i class="ri-feedback-fill"></i>
+            </div>
+            <h3 class="feedback-cta-title">Chia sẻ ý kiến của bạn</h3>
+            <p class="feedback-cta-desc">
+              Mọi phản hồi đều quý giá với chúng tôi. Hãy cho chúng tôi biết trải nghiệm của bạn!
+            </p>
+            <a href="https://forms.gle/6wzRSzStcUL1gcfK7" target="_blank" class="feedback-btn-primary">
+              <i class="ri-send-plane-fill"></i>
+              <span>Gửi phản hồi ngay</span>
+            </a>
+            <p class="feedback-note">
+              <i class="ri-time-line"></i>
+              Chúng tôi sẽ trả lời trong vòng 24 giờ
+            </p>
+          </div>
+
+          <!-- Right: Features Grid -->
+          <div class="feedback-features-grid">
+            <div class="feedback-feature-card shine-card">
+              <div class="feature-icon icon-blue">
+                <i class="ri-time-line"></i>
+              </div>
+              <h4>Phản hồi nhanh</h4>
+              <p>Trả lời trong 24h</p>
+            </div>
+
+            <div class="feedback-feature-card shine-card">
+              <div class="feature-icon icon-green">
+                <i class="ri-shield-check-line"></i>
+              </div>
+              <h4>Bảo mật</h4>
+              <p>Thông tin được bảo vệ</p>
+            </div>
+
+            <div class="feedback-feature-card shine-card">
+              <div class="feature-icon icon-purple">
+                <i class="ri-customer-service-line"></i>
+              </div>
+              <h4>Hỗ trợ tận tâm</h4>
+              <p>Luôn lắng nghe bạn</p>
+            </div>
+
+            <div class="feedback-feature-card shine-card">
+              <div class="feature-icon icon-orange">
+                <i class="ri-star-smile-line"></i>
+              </div>
+              <h4>Cải thiện liên tục</h4>
+              <p>Dựa trên góp ý của bạn</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-title metal-text">
+            Bắt đầu lộ trình học Lập trình &amp; STEM của em ngay hôm nay!
+          </h2>
+        </div>
+        <p class="cta-message">
+          Cùng Restem, mỗi học sinh có một lộ trình riêng và tự tay tạo ra sản phẩm thật.
+        </p>
+        <div class="contact-center">
+          <a class="nav-cta cta-lg start" href="courses/index.html">
+            BẮT ĐẦU
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-logo-row">
+            <div>
+              <div class="footer-title">
+                <span class="metal-text-green">Restem</span>
+              </div>
+              <div class="footer-tagline">
+                Học STEM &amp; Lập trình cho THCS.
+              </div>
+            </div>
+          </div>
+          <div class="footer-badge">
+            <i class="ri-trophy-line" aria-hidden="true"></i>
+            Dự án ứng dụng AI cá nhân hoá việc học STEM &amp; Lập trình
+          </div>
+        </div>
+
+        <div>
+          <div class="footer-column-title">Thông tin liên hệ</div>
+          <div class="footer-contact">
+            <div class="footer-contact-row">
+              <i class="ri-mail-line" aria-hidden="true"></i>
+              <span>Email: contact@example.com</span>
+            </div>
+            <div class="footer-contact-row">
+              <i class="ri-message-3-line" aria-hidden="true"></i>
+              <span>Liên hệ để nhận demo, tài liệu giới thiệu và giáo án mẫu.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>
+          © <span id="yearSpan"></span> Restem. All rights reserved.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="shared/loading.js" data-auto-page-load></script>
+  <script src="home/main.js" defer></script>
+
+  <!-- Trang chủ công khai; đăng nhập chỉ thay đổi ô tài khoản và điều hướng theo vai. -->
+  <script type="module">
+    import { auth, onAuthStateChanged, signOut } from './shared/firebase.js';
+    import { fetchRole, ROLES, ROLE_LABELS } from './shared/session.js';
+    import { dialog } from './shared/dialog.js';
+    import { avatarUrl, escapeHtml } from './shared/dom.js';
+
+    // Nếu học sinh vừa bị chặn khỏi trang soạn giáo án -> hiện thông báo.
+    const blockMsg = sessionStorage.getItem('roleBlockMsg');
+    if (blockMsg) {
+      sessionStorage.removeItem('roleBlockMsg');
+      dialog.alert(blockMsg, 'Không có quyền', 'warning');
+    }
+
+    function renderAccount(user, role) {
+      const name = escapeHtml(user.displayName || 'Người dùng');
+      const label = escapeHtml(ROLE_LABELS[role] || 'Học sinh');
+      const avatar = avatarUrl(user.displayName, user.photoURL);
+
+      const nav = document.getElementById('navAccount');
+      if (nav) nav.innerHTML = `
+        <a class="nav-acc-profile" href="community/index.html?tab=profile" title="Trang cá nhân">
+          <img class="nav-acc-avatar" src="${avatar}" alt="">
+          <span><span class="nav-acc-name">${name}</span><br><span class="nav-acc-role">${label}</span></span>
+        </a>
+        <button class="nav-acc-btn" id="navLogout"><i class="ri-logout-box-r-line"></i> Đăng xuất</button>`;
+
+      const mob = document.getElementById('mobileAccount');
+      if (mob) mob.innerHTML = `
+        <a class="nav-acc-profile" href="community/index.html?tab=profile">
+          <img class="nav-acc-avatar" src="${avatar}" alt="">
+          <span class="nav-acc-name">${name} · ${label}</span>
+        </a>
+        <button class="nav-acc-btn" id="navLogoutMobile"><i class="ri-logout-box-r-line"></i> Đăng xuất</button>`;
+
+      const logout = async () => {
+        try { await signOut(auth); } catch (e) { console.error(e); }
+        window.location.href = 'login.html';
+      };
+      document.getElementById('navLogout')?.addEventListener('click', logout);
+      document.getElementById('navLogoutMobile')?.addEventListener('click', logout);
+    }
+
+    function renderGuestAccount() {
+      const accountMarkup = `
+        <a class="nav-acc-btn" href="login.html"><i class="ri-login-box-line"></i> Đăng nhập</a>
+        <a class="nav-acc-btn login" href="login.html">Đăng ký</a>`;
+      const nav = document.getElementById('navAccount');
+      if (nav) nav.innerHTML = accountMarkup;
+      const mob = document.getElementById('mobileAccount');
+      if (mob) mob.innerHTML = accountMarkup;
+
+      document.querySelectorAll('a.nav-link[href="courses/index.html"], a.nav-link[href="lesson/index.html"]')
+        .forEach((el) => { el.style.display = ''; });
+      const cta = document.querySelector('.nav-cta.cta-lg');
+      if (cta) { cta.href = 'courses/index.html'; cta.textContent = 'BẮT ĐẦU'; }
+    }
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        renderGuestAccount();
+        return;
+      }
+
+      const role = await fetchRole(user.uid);
+      renderAccount(user, role);
+
+      const isTeacher = role === ROLES.TEACHER;
+
+      // Phân quyền hiển thị menu:
+      //  - Học sinh KHÔNG thấy "Giáo án" (chức năng của giáo viên).
+      //  - Giáo viên KHÔNG thấy "Khóa học" (lộ trình học của học sinh).
+      const hideSelector = isTeacher
+        ? 'a.nav-link[href="courses/index.html"]'
+        : 'a.nav-link[href="lesson/index.html"]';
+      document.querySelectorAll(hideSelector).forEach((el) => { el.style.display = 'none'; });
+
+      // Nút CTA lớn ở cuối trang trỏ đúng theo vai trò (không để dẫn tới phần bị ẩn).
+      const cta = document.querySelector('.nav-cta.cta-lg');
+      if (cta) {
+        if (isTeacher) { cta.href = 'lesson/index.html'; cta.textContent = 'SOẠN GIÁO ÁN'; }
+        else { cta.href = 'courses/index.html'; cta.textContent = 'BẮT ĐẦU'; }
+      }
+    });
+  </script>
+</body>
+
+</html>

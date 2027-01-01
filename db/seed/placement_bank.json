@@ -1,0 +1,139 @@
+{
+  "meta": {
+    "source": "the first frontend (programming-thcs.js) — PROGRAMMING_THCS_PLACEMENT (port 18/07/2026, P2 workstream B)",
+    "note_vi": "9 câu gốc giữ nguyên id + nội dung từ greenie; 6 câu mới (p-loop-3, p-logic-3, p-data-2, p-data-3, p-debug-0, p-debug-3) bổ sung để mỗi skill đủ thang độ khó 1/2/3 cho adaptive thô. Loader (backend/reco/placement.py:seed_placement_bank) ghi phần questions vào collection placement_bank (KHÔNG kèm đáp án), phần answer_keys vào collection answer_keys — client không bao giờ cầm đáp án (bất biến P1).",
+    "skill_map": {
+      "sequence": "thuat_toan",
+      "loops": "vong_lap",
+      "logic": "dieu_kien",
+      "data": "bien_so",
+      "debug": "go_loi"
+    },
+    "intro_vi": "Bài test tư duy lập trình — đo cách em suy nghĩ theo bước, không cần biết trước cú pháp.",
+    "khong_biet_vi": "Em chưa học phần này"
+  },
+  "questions": [
+    {
+      "id": "p-seq-2",
+      "skill": "thuat_toan",
+      "difficulty": 1,
+      "prompt_vi": "Cách tốt nhất để giải một bài toán khó là?",
+      "options_vi": ["Chia thành các bước nhỏ, giải từng bước", "Làm tất cả cùng lúc thật nhanh", "Bỏ qua và đoán kết quả"]
+    },
+    {
+      "id": "p-seq-1",
+      "skill": "thuat_toan",
+      "difficulty": 2,
+      "prompt_vi": "Để pha một cốc trà, thứ tự đúng là gì?",
+      "options_vi": ["Đun nước → cho trà → rót nước → chờ ngấm", "Rót nước → đun nước → cho trà", "Cho trà → uống → đun nước"]
+    },
+    {
+      "id": "p-debug-2",
+      "skill": "thuat_toan",
+      "difficulty": 3,
+      "prompt_vi": "Robot đi: tiến, tiến, rẽ trái, tiến. Muốn nó về đúng chỗ cũ theo đường ngược lại, bước ĐẦU tiên là?",
+      "options_vi": ["Lùi (ngược của \"tiến\" cuối)", "Rẽ trái", "Tiến"]
+    },
+    {
+      "id": "p-loop-1",
+      "skill": "vong_lap",
+      "difficulty": 1,
+      "prompt_vi": "Cần in dòng \"Xin chào\" đúng 100 lần, cách gọn nhất là?",
+      "options_vi": ["Dùng vòng lặp lặp 100 lần", "Gõ tay 100 dòng", "In 1 lần rồi photo"]
+    },
+    {
+      "id": "p-loop-2",
+      "skill": "vong_lap",
+      "difficulty": 2,
+      "prompt_vi": "Dãy 2, 4, 6, 8, 10… được tạo bằng quy luật nào?",
+      "options_vi": ["Lặp: mỗi lần cộng thêm 2", "Nhân đôi mỗi lần", "Không có quy luật"]
+    },
+    {
+      "id": "p-loop-3",
+      "skill": "vong_lap",
+      "difficulty": 3,
+      "prompt_vi": "Muốn vẽ 5 hàng, mỗi hàng có 4 ngôi sao, cách gọn nhất là?",
+      "options_vi": ["Một vòng lặp chạy 5 lần", "Hai vòng lặp lồng nhau: vòng ngoài đếm hàng, vòng trong vẽ sao", "Viết tay đủ 20 ngôi sao"]
+    },
+    {
+      "id": "p-logic-1",
+      "skill": "dieu_kien",
+      "difficulty": 1,
+      "prompt_vi": "\"Nếu trời mưa thì mang ô, nếu không thì đội mũ\" là kiểu tư duy nào?",
+      "options_vi": ["Điều kiện (nếu — thì — nếu không)", "Vòng lặp", "Biến"]
+    },
+    {
+      "id": "p-logic-2",
+      "skill": "dieu_kien",
+      "difficulty": 2,
+      "prompt_vi": "Điều kiện \"số vừa lớn hơn 0 vừa nhỏ hơn 10\" đúng với số nào?",
+      "options_vi": ["7", "10", "-3"]
+    },
+    {
+      "id": "p-logic-3",
+      "skill": "dieu_kien",
+      "difficulty": 3,
+      "prompt_vi": "Quy tắc xếp loại: điểm từ 8 trở lên xếp \"Giỏi\"; chưa tới 8 nhưng từ 6,5 trở lên xếp \"Khá\"; còn lại xếp \"Cố lên\". Bạn được 7 điểm thì xếp loại gì?",
+      "options_vi": ["Giỏi", "Khá", "Cố lên"]
+    },
+    {
+      "id": "p-data-1",
+      "skill": "bien_so",
+      "difficulty": 1,
+      "prompt_vi": "Muốn nhớ điểm số hiện tại của người chơi để cộng dần, em cần?",
+      "options_vi": ["Một biến để lưu điểm", "Một bức ảnh", "Một bài hát"]
+    },
+    {
+      "id": "p-data-2",
+      "skill": "bien_so",
+      "difficulty": 2,
+      "prompt_vi": "Biến diem đang bằng 3. Chạy lần lượt hai lệnh \"diem = diem + 2\" rồi lại \"diem = diem + 2\" thì diem bằng mấy?",
+      "options_vi": ["5", "7", "3"]
+    },
+    {
+      "id": "p-data-3",
+      "skill": "bien_so",
+      "difficulty": 3,
+      "prompt_vi": "Có a = 1 và b = 2. Muốn ĐỔI CHỖ giá trị hai biến cho nhau, em cần?",
+      "options_vi": ["Chỉ cần viết a = b rồi b = a", "Không thể đổi chỗ được", "Dùng một biến tạm giữ giá trị của a rồi mới đổi"]
+    },
+    {
+      "id": "p-debug-0",
+      "skill": "go_loi",
+      "difficulty": 1,
+      "prompt_vi": "Chương trình báo lỗi ngay khi chạy. Việc nên làm ĐẦU tiên là?",
+      "options_vi": ["Tắt máy bật lại", "Đọc dòng thông báo lỗi xem máy nói gì", "Xóa cả chương trình viết lại"]
+    },
+    {
+      "id": "p-debug-1",
+      "skill": "go_loi",
+      "difficulty": 2,
+      "prompt_vi": "Chương trình cho kết quả sai. Việc nên làm đầu tiên là?",
+      "options_vi": ["Kiểm tra lại từng bước xem bước nào sai", "Xóa hết viết lại từ đầu", "Đổ lỗi cho máy tính"]
+    },
+    {
+      "id": "p-debug-3",
+      "skill": "go_loi",
+      "difficulty": 3,
+      "prompt_vi": "Chương trình tính tổng 1 + 2 + 3 nhưng in ra 5 (thiếu mất 1). Nghi ngờ hợp lý nhất là?",
+      "options_vi": ["Máy tính cộng sai", "Lệnh in bị hỏng", "Vòng lặp bắt đầu đếm từ 2 nên bỏ sót số 1"]
+    }
+  ],
+  "answer_keys": {
+    "p-seq-1": {"questions": [{"idx": 0, "correct": 0, "explain_vi": "Phải đun nước trước rồi mới cho trà, rót nước, chờ ngấm — thứ tự các bước quyết định kết quả em nhé."}]},
+    "p-seq-2": {"questions": [{"idx": 0, "correct": 0, "explain_vi": "Chia bài toán lớn thành các bước nhỏ rồi giải từng bước là cách tư duy lập trình cơ bản nhất."}]},
+    "p-debug-2": {"questions": [{"idx": 0, "correct": 0, "explain_vi": "Đi ngược đường thì làm ngược lại bước CUỐI trước: bước cuối là tiến nên bước đầu khi quay về là lùi."}]},
+    "p-loop-1": {"questions": [{"idx": 0, "correct": 0, "explain_vi": "Vòng lặp giúp lặp lại công việc mà không phải viết lại 100 lần."}]},
+    "p-loop-2": {"questions": [{"idx": 0, "correct": 0, "explain_vi": "Dãy tăng đều: mỗi lần lặp lại cộng thêm 2 vào số trước đó."}]},
+    "p-loop-3": {"questions": [{"idx": 0, "correct": 1, "explain_vi": "Hàng lặp 5 lần, trong mỗi hàng lại lặp 4 lần để vẽ sao — đó chính là hai vòng lặp lồng nhau."}]},
+    "p-logic-1": {"questions": [{"idx": 0, "correct": 0, "explain_vi": "Câu này rẽ nhánh theo điều kiện: nếu — thì — nếu không."}]},
+    "p-logic-2": {"questions": [{"idx": 0, "correct": 0, "explain_vi": "7 vừa lớn hơn 0 vừa nhỏ hơn 10; 10 không nhỏ hơn 10, còn -3 không lớn hơn 0."}]},
+    "p-logic-3": {"questions": [{"idx": 0, "correct": 1, "explain_vi": "7 chưa tới 8 nhưng lớn hơn 6,5 nên rơi vào nhánh \"Khá\" — điều kiện xét lần lượt từng nhánh một."}]},
+    "p-data-1": {"questions": [{"idx": 0, "correct": 0, "explain_vi": "Biến là chỗ lưu một giá trị thay đổi được — như điểm số của em."}]},
+    "p-data-2": {"questions": [{"idx": 0, "correct": 1, "explain_vi": "Mỗi lệnh cộng thêm 2: diem từ 3 lên 5 rồi lên 7."}]},
+    "p-data-3": {"questions": [{"idx": 0, "correct": 2, "explain_vi": "Nếu gán a = b trước thì giá trị cũ của a bị mất — cần một biến tạm giữ nó lại rồi mới đổi."}]},
+    "p-debug-0": {"questions": [{"idx": 0, "correct": 1, "explain_vi": "Thông báo lỗi cho biết lỗi ở dòng nào và vì sao — đọc nó trước sẽ tiết kiệm rất nhiều thời gian."}]},
+    "p-debug-1": {"questions": [{"idx": 0, "correct": 0, "explain_vi": "Gỡ lỗi là kiểm tra lại từng bước để tìm đúng bước sai, không phải viết lại từ đầu."}]},
+    "p-debug-3": {"questions": [{"idx": 0, "correct": 2, "explain_vi": "Tổng in ra thiếu đúng số 1 — nhiều khả năng vòng lặp bắt đầu đếm từ 2 nên bỏ sót số 1."}]}
+  }
+}

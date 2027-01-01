@@ -1,0 +1,56 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    expose:
+      - "8000"
+    env_file: ./.env
+    environment:
+      CORS_ORIGINS: "http://localhost:5175,http://127.0.0.1:5175"
+      # Compose runs against REAL Firebase: credentials come from ./.env
+      # (FIREBASE_SERVICE_ACCOUNT_JSON + FIREBASE_PROJECT_ID). DEMO_MODE is
+      # pinned off — with it on the backend swaps in DemoFirestore and only
+      # accepts fake `demo:` Bearer tokens, so real Firebase Auth logins from
+      # the browser come back 403.
+      #
+      # Do NOT set FIRESTORE_EMULATOR_HOST / FIREBASE_*_EMULATOR_HOST to empty
+      # strings here. The Google client treats a *present* env key (even "") as
+      # "use emulator" and opens `dns:///` — every real Firestore call then
+      # fails with UNKNOWN. Leave them unset; emulator overlay sets them in
+      # docker-compose.emulator.yml. backend/shared/firestore_client.py also
+      # strips blank emulator hosts as a belt-and-suspenders guard.
+      DEMO_MODE: "false"
+      FIREBASE_USE_EMULATOR: "false"
+      # The host-side seed script reads FIREBASE_SERVICE_ACCOUNT_JSON directly;
+      # the container receives the same key through a read-only secret mount.
+      FIREBASE_SERVICE_ACCOUNT_JSON: "/run/secrets/firebase-admin.json"
+    volumes:
+      - "${FIREBASE_SERVICE_ACCOUNT_HOST_PATH}:/run/secrets/firebase-admin.json:ro"
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8000/health')\""]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - app-net
+    restart: unless-stopped
+
+  frontend:
+    # Static HTML, CSS and JavaScript. Fill in frontend/shared/config.js first.
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "5175:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - app-net
+    restart: unless-stopped
+
+networks:
+  app-net:
+    driver: bridge

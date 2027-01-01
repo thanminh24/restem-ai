@@ -1,0 +1,49 @@
+# Build context trimming for the backend image (context: repo root).
+# The backend Dockerfile only needs backend/, db/, and runtime prompt templates;
+# everything below is
+# either host-specific, huge, or must never reach an image layer.
+
+# Secrets — never bake into image layers
+.env
+.env.*
+!.env.example
+secrets/
+*-service-account.json
+*-sa.json
+service-account*.json
+serviceAccountKey.json
+firebase-adminsdk*.json
+*.credentials.json
+backend/firebase-service-account.json
+backend/.env.production
+
+# Host-specific Python environments (the image builds its own from
+# backend/requirements.txt in the builder stage)
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.hypothesis/
+
+# Node — not used by the backend image
+node_modules/
+frontend/
+
+# Local-only working directories
+archive/
+plans/
+specs/
+references/
+docs/
+
+# Tooling / VCS
+.git/
+.github/
+.idea/
+.vscode/
+.agents/
+.claude/
+.codex/
+*.log
+.DS_Store

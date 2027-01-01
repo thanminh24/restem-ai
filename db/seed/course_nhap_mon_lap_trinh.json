@@ -1,0 +1,193 @@
+{
+  "course": {
+    "id": "nhap_mon_lap_trinh",
+    "title_vi": "Nhập môn lập trình",
+    "mo_ta_vi": "Từ tư duy lập trình trực quan với Blockly đến lập trình văn bản với Python. Mỗi giai đoạn kết thúc bằng một dự án code do em tự nộp lên.",
+    "grade_min": 6,
+    "grade_max": 9,
+    "order": 1,
+    "status": "published"
+  },
+  "lessons": [
+    {
+      "id": "ct-thinking",
+      "course_id": "nhap_mon_lap_trinh",
+      "title_vi": "Tư duy lập trình & chia nhỏ vấn đề",
+      "stage": "A",
+      "order": 10,
+      "kind": "lesson",
+      "concept_tags": ["thuat_toan"],
+      "prerequisites": [],
+      "est_minutes": 20,
+      "status": "published"
+    },
+    {
+      "id": "blockly-basics",
+      "course_id": "nhap_mon_lap_trinh",
+      "title_vi": "Làm quen Blockly: khối lệnh, sự kiện",
+      "stage": "A",
+      "order": 20,
+      "kind": "lesson",
+      "concept_tags": ["su_kien_block"],
+      "prerequisites": ["ct-thinking"],
+      "est_minutes": 25,
+      "status": "published"
+    },
+    {
+      "id": "blockly-loops",
+      "course_id": "nhap_mon_lap_trinh",
+      "title_vi": "Vòng lặp: lặp lại N lần",
+      "stage": "A",
+      "order": 30,
+      "kind": "lesson",
+      "concept_tags": ["vong_lap", "vong_lap_long"],
+      "prerequisites": ["blockly-basics"],
+      "est_minutes": 35,
+      "status": "published"
+    },
+    {
+      "id": "blockly-loops-practice",
+      "course_id": "nhap_mon_lap_trinh",
+      "title_vi": "Luyện thêm: hiểu vòng lặp qua ví dụ nhỏ",
+      "stage": "A",
+      "order": 31,
+      "kind": "lesson",
+      "concept_tags": ["vong_lap"],
+      "prerequisites": ["blockly-basics"],
+      "est_minutes": 20,
+      "status": "published"
+    },
+    {
+      "id": "blockly-logic",
+      "course_id": "nhap_mon_lap_trinh",
+      "title_vi": "Điều kiện: nếu — thì",
+      "stage": "A",
+      "order": 40,
+      "kind": "lesson",
+      "concept_tags": ["dieu_kien"],
+      "prerequisites": ["blockly-loops"],
+      "est_minutes": 35,
+      "status": "published"
+    },
+    {
+      "id": "blockly-data",
+      "course_id": "nhap_mon_lap_trinh",
+      "title_vi": "Biến: lưu điểm số",
+      "stage": "A",
+      "order": 50,
+      "kind": "lesson",
+      "concept_tags": ["bien_so"],
+      "prerequisites": ["blockly-logic"],
+      "est_minutes": 35,
+      "status": "published"
+    },
+    {
+      "id": "blockly-project",
+      "course_id": "nhap_mon_lap_trinh",
+      "title_vi": "Dự án Blockly: Trò chơi bắt vật phẩm",
+      "stage": "A",
+      "order": 60,
+      "kind": "project",
+      "concept_tags": ["vong_lap", "dieu_kien", "bien_so", "thuat_toan"],
+      "prerequisites": ["blockly-data", "blockly-logic"],
+      "est_minutes": 60,
+      "status": "published"
+    },
+    {
+      "id": "py-intro",
+      "course_id": "nhap_mon_lap_trinh",
+      "title_vi": "Bắt đầu với Python: print & input",
+      "stage": "B",
+      "order": 70,
+      "kind": "lesson",
+      "concept_tags": ["nhap_xuat"],
+      "prerequisites": ["blockly-project"],
+      "est_minutes": 35,
+      "status": "published"
+    },
+    {
+      "id": "py-vars",
+      "course_id": "nhap_mon_lap_trinh",
+      "title_vi": "Biến & kiểu dữ liệu trong Python",
+      "stage": "B",
+      "order": 80,
+      "kind": "lesson",
+      "concept_tags": ["bien_so", "kieu_du_lieu", "chuoi_ky_tu"],
+      "prerequisites": ["py-intro"],
+      "est_minutes": 35,
+      "status": "published"
+    },
+    {
+      "id": "py-if",
+      "course_id": "nhap_mon_lap_trinh",
+      "title_vi": "Câu lệnh if / elif / else",
+      "stage": "B",
+      "order": 90,
+      "kind": "lesson",
+      "concept_tags": ["dieu_kien", "dieu_kien_long", "toan_tu"],
+      "prerequisites": ["py-vars"],
+      "est_minutes": 40,
+      "status": "published"
+    },
+    {
+      "id": "py-loops",
+      "course_id": "nhap_mon_lap_trinh",
+      "title_vi": "Vòng lặp for & while",
+      "stage": "B",
+      "order": 100,
+      "kind": "lesson",
+      "concept_tags": ["vong_lap"],
+      "prerequisites": ["py-if"],
+      "est_minutes": 45,
+      "status": "published"
+    },
+    {
+      "id": "py-func",
+      "course_id": "nhap_mon_lap_trinh",
+      "title_vi": "Hàm: def & tái sử dụng",
+      "stage": "B",
+      "order": 110,
+      "kind": "lesson",
+      "concept_tags": ["ham", "tham_so"],
+      "prerequisites": ["py-loops"],
+      "est_minutes": 45,
+      "status": "published"
+    },
+    {
+      "id": "py-list",
+      "course_id": "nhap_mon_lap_trinh",
+      "title_vi": "Danh sách (list) & duyệt dữ liệu",
+      "stage": "B",
+      "order": 120,
+      "kind": "lesson",
+      "concept_tags": ["danh_sach", "vong_lap"],
+      "prerequisites": ["py-loops"],
+      "est_minutes": 45,
+      "status": "published"
+    },
+    {
+      "id": "py-debug",
+      "course_id": "nhap_mon_lap_trinh",
+      "title_vi": "Gỡ lỗi & đọc thông báo lỗi",
+      "stage": "B",
+      "order": 130,
+      "kind": "lesson",
+      "concept_tags": ["go_loi"],
+      "prerequisites": ["py-func"],
+      "est_minutes": 30,
+      "status": "published"
+    },
+    {
+      "id": "py-project",
+      "course_id": "nhap_mon_lap_trinh",
+      "title_vi": "Dự án Python: Ứng dụng nhỏ tự chọn",
+      "stage": "B",
+      "order": 140,
+      "kind": "project",
+      "concept_tags": ["ham", "danh_sach", "go_loi", "thuat_toan"],
+      "prerequisites": ["py-func", "py-list"],
+      "est_minutes": 90,
+      "status": "published"
+    }
+  ]
+}

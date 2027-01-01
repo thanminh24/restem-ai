@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Đăng nhập / Đăng ký - Restem</title>
+
+    <!-- Loading System -->
+    <link rel="stylesheet" href="shared/loading.css" />
+    <link rel="stylesheet" href="shared/dialog.css" />
+
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #10b981;
+            --primary-light: #6ee7b7;
+            --primary-dark: #059669;
+            --accent: #38bdf8;
+            --text-dark: #134e4a;
+            --white-glass: rgba(255, 255, 255, 0.78);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Baloo 2', cursive;
+        }
+
+        html { -webkit-text-size-adjust: 100%; }
+
+        body {
+            min-height: 100vh;
+            min-height: 100dvh;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f0fdf4;
+            position: relative;
+            overflow-x: hidden;
+            padding: max(20px, env(safe-area-inset-top)) 0 max(20px, env(safe-area-inset-bottom));
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Lớp nền cố định phủ toàn màn hình -> không bao giờ lộ seam khi cuộn */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at 15% 20%, rgba(16, 185, 129, .10), transparent 45%),
+                radial-gradient(circle at 85% 80%, rgba(56, 189, 248, .10), transparent 45%),
+                #f0fdf4;
+        }
+
+        .blob {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(60px);
+            z-index: 0;
+            opacity: 0.8;
+            animation: float 8s infinite ease-in-out alternate;
+            will-change: transform;
+        }
+
+        .blob-1 { top: -12%; left: -10%; width: min(500px, 60vw); height: min(500px, 60vw); background: linear-gradient(to right, var(--primary-light), var(--primary)); }
+        .blob-2 { bottom: -12%; right: -10%; width: min(400px, 55vw); height: min(400px, 55vw); background: linear-gradient(to left, var(--accent), #a5f3fc); animation-delay: -2s; }
+        .blob-3 { bottom: 18%; left: 18%; width: min(150px, 30vw); height: min(150px, 30vw); background: #fde047; animation-delay: -4s; }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(20px, 40px) scale(1.1); }
+        }
+
+        .card-container { position: relative; z-index: 10; width: 100%; padding: 20px; display: flex; justify-content: center; }
+
+        .glass-card {
+            background: var(--white-glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1.5px solid rgba(255, 255, 255, 0.9);
+            border-radius: 28px;
+            width: 100%;
+            max-width: 440px;
+            padding: 34px 32px 30px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(16, 185, 129, 0.16), 0 4px 12px rgba(15, 42, 40, .06);
+            animation: cardIn .5s cubic-bezier(.2, .8, .2, 1);
+        }
+        @keyframes cardIn { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
+
+        .logo-wrapper {
+            width: 92px; height: 92px; margin: 0 auto 8px; position: relative;
+            border-radius: 50%; background: white; padding: 4px; border: 4px solid white;
+            box-shadow: 0 10px 24px rgba(16, 185, 129, 0.18);
+        }
+        .logo-wrapper::after {
+            content: ""; position: absolute; inset: -5px; border-radius: 50%;
+            border: 2px solid rgba(16, 185, 129, .35);
+        }
+        .logo-wrapper img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+
+        h1 { font-weight: 800; font-size: 2rem; color: var(--text-dark); line-height: 1.1; margin-top: 8px; }
+        p.subtitle { font-weight: 500; font-size: 1rem; color: #57a398; margin-bottom: 22px; }
+
+        /* Tabs */
+        .tabs { display: flex; background: #ecfdf5; border-radius: 16px; padding: 5px; margin-bottom: 20px; }
+        .tab-btn {
+            flex: 1; border: none; background: transparent; padding: 10px; border-radius: 12px;
+            font-weight: 700; font-size: 1rem; color: #57a398; cursor: pointer; transition: all .25s;
+        }
+        .tab-btn.active { background: white; color: var(--primary-dark); box-shadow: 0 3px 8px rgba(16,185,129,.15); }
+
+        .panel { display: none; text-align: left; }
+        .panel.active { display: block; animation: fadeIn .3s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+        .field { margin-bottom: 13px; }
+        .field label { display: block; font-size: .85rem; font-weight: 600; color: var(--text-dark); margin-bottom: 5px; padding-left: 4px; }
+        .field input {
+            width: 100%; padding: 13px 16px; border: 2px solid #d1fae5; border-radius: 14px;
+            font-size: 1rem; background: white; transition: border-color .2s, box-shadow .2s; outline: none;
+            color: var(--text-dark);
+        }
+        .field input::placeholder { color: #9fc4bb; }
+        .field input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(16, 185, 129, .14); }
+        .field input:-webkit-autofill { -webkit-text-fill-color: var(--text-dark); -webkit-box-shadow: 0 0 0 40px #fff inset; }
+
+        /* Role picker */
+        .role-picker { display: flex; gap: 10px; }
+        .role-option { flex: 1; }
+        .role-option input { position: absolute; opacity: 0; pointer-events: none; }
+        .role-option label {
+            display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 13px 8px;
+            border: 2px solid #d1fae5; border-radius: 14px; cursor: pointer; transition: all .2s;
+            font-size: .9rem; font-weight: 600; color: var(--text-dark); text-align: center;
+        }
+        .role-option label:hover { border-color: var(--primary-light); background: #f6fefb; }
+        .role-option label i { font-size: 1.6rem; color: #94a3b8; transition: color .2s, transform .2s; }
+        .role-option input:checked + label { border-color: var(--primary); background: #ecfdf5; box-shadow: 0 6px 16px rgba(16, 185, 129, .16); }
+        .role-option input:checked + label i { color: var(--primary); transform: scale(1.08); }
+        .role-option input:focus-visible + label { box-shadow: 0 0 0 4px rgba(16, 185, 129, .18); }
+        .role-hint { font-size: .78rem; color: #57a398; margin-top: 6px; padding-left: 4px; }
+
+        .btn-primary {
+            width: 100%; background: linear-gradient(to right, var(--primary), var(--primary-dark)); color: white;
+            border: none; padding: 14px; border-radius: 16px; font-size: 1.05rem; font-weight: 700; cursor: pointer;
+            margin-top: 6px; transition: transform .2s, box-shadow .2s; box-shadow: 0 6px 16px rgba(16,185,129,.25);
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(16,185,129,.32); }
+        .btn-primary:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+
+        .divider { display: flex; align-items: center; gap: 12px; margin: 18px 0; color: #94a3b8; font-size: .85rem; font-weight: 600; }
+        .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: #d1fae5; }
+
+        .google-btn-fresh {
+            width: 100%; background: white; border: 2px solid #e2e8f0; padding: 12px; border-radius: 16px;
+            display: flex; align-items: center; justify-content: center; gap: 12px; cursor: pointer;
+            transition: all 0.25s; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.04);
+        }
+        .google-btn-fresh span { font-weight: 700; font-size: 1rem; color: #374151; }
+        .google-btn-fresh:hover { transform: scale(1.02); box-shadow: 0 8px 18px rgba(16, 185, 129, 0.18); }
+
+        .footer-text { margin-top: 22px; font-size: 0.85rem; color: #88b6b0; font-weight: 500; text-align: center; }
+
+        /* Loader quay trong nút (đảm bảo ri-spin luôn xoay dù bản icon không có sẵn) */
+        .ri-spin { display: inline-block; animation: riSpin 0.8s linear infinite; }
+        @keyframes riSpin { to { transform: rotate(360deg); } }
+
+        /* Role modal cho người đăng nhập Google lần đầu */
+        .role-modal-overlay {
+            position: fixed; inset: 0; background: rgba(6, 78, 59, .45); backdrop-filter: blur(4px);
+            display: none; align-items: center; justify-content: center; z-index: 50; padding: 20px;
+        }
+        .role-modal-overlay.show { display: flex; }
+        .role-modal {
+            background: white; border-radius: 26px; padding: 30px 26px; max-width: 380px; width: 100%;
+            text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,.25);
+        }
+        .role-modal h2 { font-size: 1.4rem; color: var(--text-dark); margin-bottom: 6px; }
+        .role-modal p { color: #57a398; font-size: .95rem; margin-bottom: 20px; }
+        .role-modal-choices { display: flex; gap: 14px; }
+        .role-choice {
+            flex: 1; border: 2px solid #d1fae5; border-radius: 18px; padding: 20px 10px; cursor: pointer;
+            background: #f0fdf4; transition: all .2s; display: flex; flex-direction: column; align-items: center; gap: 8px;
+        }
+        .role-choice:hover { border-color: var(--primary); transform: translateY(-3px); }
+        .role-choice i { font-size: 2.2rem; color: var(--primary); }
+        .role-choice span { font-weight: 700; color: var(--text-dark); }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 1.7rem; }
+            .glass-card { padding: 26px 18px; }
+            .blob { filter: blur(40px); opacity: 0.6; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <div id="toast-container"></div>
+
+    <div class="card-container">
+        <div class="glass-card">
+            <div class="logo-wrapper">
+                <img src="/shared/images/mascot-search.webp" alt="Mascot Restem">
+            </div>
+            <h1>Restem</h1>
+            <p class="subtitle">Học STEM &amp; Lập trình cho THCS</p>
+
+            <div class="tabs">
+                <button class="tab-btn active" id="tabLoginBtn" type="button">Đăng nhập</button>
+                <button class="tab-btn" id="tabRegisterBtn" type="button">Đăng ký</button>
+            </div>
+
+            <!-- ĐĂNG NHẬP -->
+            <form class="panel active" id="loginPanel" novalidate>
+                <div class="field">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" autocomplete="email" placeholder="email@vidu.com" required>
+                </div>
+                <div class="field">
+                    <label for="loginPassword">Mật khẩu</label>
+                    <input type="password" id="loginPassword" autocomplete="current-password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn-primary" id="loginSubmit">Đăng nhập</button>
+            </form>
+
+            <!-- ĐĂNG KÝ -->
+            <form class="panel" id="registerPanel" novalidate>
+                <div class="field">
+                    <label for="regName">Họ và tên</label>
+                    <input type="text" id="regName" autocomplete="name" placeholder="Nguyễn Văn A" required>
+                </div>
+                <div class="field">
+                    <label for="regEmail">Email</label>
+                    <input type="email" id="regEmail" autocomplete="email" placeholder="email@vidu.com" required>
+                </div>
+                <div class="field">
+                    <label for="regPhone">Số điện thoại</label>
+                    <input type="tel" id="regPhone" autocomplete="tel" placeholder="09xxxxxxxx" required>
+                </div>
+                <div class="field">
+                    <label for="regPassword">Mật khẩu (tối thiểu 6 ký tự)</label>
+                    <input type="password" id="regPassword" autocomplete="new-password" placeholder="••••••••" required>
+                </div>
+                <div class="field">
+                    <label for="regPassword2">Nhập lại mật khẩu</label>
+                    <input type="password" id="regPassword2" autocomplete="new-password" placeholder="••••••••" required>
+                </div>
+                <div class="field">
+                    <label>Bạn là</label>
+                    <div class="role-picker">
+                        <div class="role-option">
+                            <input type="radio" name="role" id="roleStudent" value="student" checked>
+                            <label for="roleStudent"><i class="ri-user-smile-line"></i> Học sinh</label>
+                        </div>
+                        <div class="role-option">
+                            <input type="radio" name="role" id="roleTeacher" value="teacher">
+                            <label for="roleTeacher"><i class="ri-presentation-line"></i> Giáo viên</label>
+                        </div>
+                    </div>
+                    <div class="role-hint">Giáo viên có thêm chức năng soạn giáo án. Bạn có thể đổi sau trong hồ sơ.</div>
+                </div>
+                <button type="submit" class="btn-primary" id="registerSubmit">Tạo tài khoản</button>
+            </form>
+
+            <div class="divider">hoặc</div>
+
+            <button class="google-btn-fresh" id="googleLoginBtn" type="button">
+                <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="24" height="24" alt="Google">
+                <span>Tiếp tục với Google</span>
+            </button>
+
+            <div class="footer-text">Dự án học STEM &amp; Lập trình cho Trung học cơ sở</div>
+        </div>
+    </div>
+
+    <!-- Modal chọn role cho người đăng nhập Google lần đầu -->
+    <div class="role-modal-overlay" id="roleModal">
+        <div class="role-modal">
+            <h2>Chào mừng bạn! 👋</h2>
+            <p>Cho chúng mình biết bạn là ai để hiển thị đúng chức năng nhé.</p>
+            <div class="role-modal-choices">
+                <div class="role-choice" data-role="student">
+                    <i class="ri-user-smile-line"></i>
+                    <span>Học sinh</span>
+                </div>
+                <div class="role-choice" data-role="teacher">
+                    <i class="ri-presentation-line"></i>
+                    <span>Giáo viên</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="shared/loading.js" data-auto-page-load></script>
+
+    <script type="module">
+        import {
+            auth,
+            GoogleAuthProvider, signInWithPopup,
+            createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile
+        } from "./shared/firebase.js";
+        import { registerProfile, fetchMyProfile, ApiError } from "./shared/api.js";
+        import { dialog } from "./shared/dialog.js";
+        import { normalizeRole } from "./shared/session.js";
+
+        const provider = new GoogleAuthProvider();
+        const DEFAULT_LANDING = "index.html";   // trang chủ (home/ không có index.html)
+
+        /* ---------- Điều hướng an toàn (chỉ cho phép cùng nguồn) ---------- */
+        function safeRedirect(stored) {
+            if (!stored) return DEFAULT_LANDING;
+            try {
+                const url = new URL(stored, window.location.href);
+                return url.origin === window.location.origin ? url.href : DEFAULT_LANDING;
+            } catch { return DEFAULT_LANDING; }
+        }
+        function goAfterAuth() {
+            const stored = sessionStorage.getItem('redirectAfterLogin');
+            sessionStorage.removeItem('redirectAfterLogin');
+            setTimeout(() => { window.location.href = safeRedirect(stored); }, 350);
+        }
+
+        /* ---------- Tạo/đảm bảo hồ sơ người dùng ----------
+           Hồ sơ do BACKEND dựng (POST /users/me), không còn setDoc từ trình duyệt:
+           rules đã DENY client ghi `users`, và XP/vai client tự ghi thì sửa được
+           bằng DevTools. Backend đọc uid + email từ chính ID token nên không ai
+           khai hộ người khác được.
+
+           Dùng chung cho cả đăng ký email/mật khẩu lẫn đăng nhập Google —
+           Firebase phát cùng một ID token cho hai đường.
+
+           Gọi lại nhiều lần vô hại: server trả 201 khi tạo mới, 200 khi đã có,
+           và KHÔNG ghi đè hồ sơ cũ (không đạp mất XP của người đã học lâu). */
+        async function createUserProfile(user, role, phone) {
+            const profile = await registerProfile({
+                displayName: user.displayName || 'Người dùng',
+                photoURL: user.photoURL || '',
+                phone: phone || '',
+                role: normalizeRole(role)
+            });
+
+            // Backend cấp custom claim khi tạo hồ sơ mới. Buộc Firebase phát
+            // token mới trước khi sang trang chủ để teacher thấy đúng UI ngay.
+            if (profile.created) await user.getIdToken(true);
+            return profile;
+        }
+
+        /* ---------- Dịch lỗi Firebase sang tiếng Việt ---------- */
+        /* Lỗi ở luồng đăng nhập đến từ HAI nguồn khác nhau:
+           - Firebase Auth ném đối tượng có `.code` ('auth/...')
+           - api.js ném ApiError có `.status` (đăng nhập Google gọi tiếp
+             /users/me để xem đã có hồ sơ chưa)
+           Trước đây chỗ bắt lỗi chỉ đọc `.code`, nên mọi lỗi từ backend đều rơi
+           xuống câu chung "Có lỗi xảy ra" — che mất nguyên nhân thật (401/403/
+           mất mạng), khiến "đăng nhập Google lỗi" không thể chẩn đoán. */
+        function viError(err) {
+            if (err instanceof ApiError) return err.message;
+            const code = err?.code ?? err;
+            const map = {
+                'auth/invalid-email': 'Email không hợp lệ.',
+                'auth/email-already-in-use': 'Email này đã được đăng ký. Hãy đăng nhập.',
+                'auth/weak-password': 'Mật khẩu quá yếu (cần tối thiểu 6 ký tự).',
+                'auth/user-not-found': 'Không tìm thấy tài khoản với email này.',
+                'auth/wrong-password': 'Sai mật khẩu.',
+                'auth/invalid-credential': 'Email hoặc mật khẩu không đúng.',
+                'auth/too-many-requests': 'Thử quá nhiều lần. Vui lòng đợi một lát.',
+                'auth/operation-not-allowed': 'Chưa bật đăng nhập Email/Mật khẩu trong Firebase Console.',
+                'auth/popup-closed-by-user': 'Bạn đã đóng cửa sổ đăng nhập.',
+                'auth/network-request-failed': 'Lỗi mạng. Kiểm tra kết nối rồi thử lại.'
+            };
+            return map[code] || 'Có lỗi xảy ra. Vui lòng thử lại.';
+        }
+
+        function withLoading(btn, text) {
+            const original = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = `<i class="ri-loader-4-line ri-spin"></i> ${text}`;
+            return () => { btn.disabled = false; btn.innerHTML = original; };
+        }
+
+        /* ---------- Chuyển tab ---------- */
+        const tabLogin = document.getElementById('tabLoginBtn');
+        const tabRegister = document.getElementById('tabRegisterBtn');
+        const loginPanel = document.getElementById('loginPanel');
+        const registerPanel = document.getElementById('registerPanel');
+
+        function showTab(which) {
+            const isLogin = which === 'login';
+            tabLogin.classList.toggle('active', isLogin);
+            tabRegister.classList.toggle('active', !isLogin);
+            loginPanel.classList.toggle('active', isLogin);
+            registerPanel.classList.toggle('active', !isLogin);
+        }
+        tabLogin.addEventListener('click', () => showTab('login'));
+        tabRegister.addEventListener('click', () => showTab('register'));
+
+        /* ---------- ĐĂNG NHẬP email/mật khẩu ---------- */
+        loginPanel.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            if (!email || !password) { dialog.error('Vui lòng nhập email và mật khẩu.'); return; }
+
+            const restore = withLoading(document.getElementById('loginSubmit'), 'Đang đăng nhập...');
+            try {
+                await signInWithEmailAndPassword(auth, email, password);
+                goAfterAuth();
+            } catch (err) {
+                console.error(err);
+                dialog.error(viError(err));
+                restore();
+            }
+        });
+
+        /* ---------- ĐĂNG KÝ email/mật khẩu ---------- */
+        function validPhone(p) {
+            const digits = p.replace(/[^0-9]/g, '');
+            return digits.length >= 9 && digits.length <= 11;
+        }
+
+        registerPanel.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('regName').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const phone = document.getElementById('regPhone').value.trim();
+            const password = document.getElementById('regPassword').value;
+            const password2 = document.getElementById('regPassword2').value;
+            const role = document.querySelector('input[name="role"]:checked')?.value || 'student';
+
+            if (!name) { dialog.error('Vui lòng nhập họ tên.'); return; }
+            if (!email) { dialog.error('Vui lòng nhập email.'); return; }
+            if (!validPhone(phone)) { dialog.error('Số điện thoại không hợp lệ.'); return; }
+            if (password.length < 6) { dialog.error('Mật khẩu cần tối thiểu 6 ký tự.'); return; }
+            if (password !== password2) { dialog.error('Hai mật khẩu không khớp.'); return; }
+
+            const restore = withLoading(document.getElementById('registerSubmit'), 'Đang tạo tài khoản...');
+            try {
+                const cred = await createUserWithEmailAndPassword(auth, email, password);
+                await updateProfile(cred.user, { displayName: name });
+                await createUserProfile(cred.user, role, phone);
+                goAfterAuth();
+            } catch (err) {
+                console.error(err);
+                dialog.error(viError(err));
+                restore();
+            }
+        });
+
+        /* ---------- ĐĂNG NHẬP Google ----------
+           Người mới (chưa có users/{uid}) phải chọn role trước khi vào. */
+        const roleModal = document.getElementById('roleModal');
+        let pendingGoogleUser = null;
+
+        document.getElementById('googleLoginBtn').addEventListener('click', async () => {
+            const restore = withLoading(document.getElementById('googleLoginBtn'), 'Đang kết nối...');
+            try {
+                const cred = await signInWithPopup(auth, provider);
+                // Hỏi server xem đã có hồ sơ chưa (404 = người mới). Chỉ TẠO hồ
+                // sơ sau khi người mới chọn xong vai — tạo trước rồi sửa sau thì
+                // cần một endpoint đổi vai, mà endpoint đó lại là đường nâng
+                // quyền không đáng mở.
+                const profile = await fetchMyProfile();
+                if (profile) {
+                    goAfterAuth();           // đã có hồ sơ -> vào luôn
+                } else {
+                    pendingGoogleUser = cred.user;
+                    roleModal.classList.add('show');   // người mới -> hỏi role
+                    restore();
+                }
+            } catch (err) {
+                console.error(err);
+                dialog.error(viError(err));
+                restore();
+            }
+        });
+
+        roleModal.querySelectorAll('.role-choice').forEach((choice) => {
+            choice.addEventListener('click', async () => {
+                if (!pendingGoogleUser) return;
+                const role = choice.getAttribute('data-role');
+
+                // Khoá 2 nút trong lúc lưu để tránh bấm hai lần (mỗi lần bấm là
+                // một POST /users/me).
+                const choices = roleModal.querySelectorAll('.role-choice');
+                choices.forEach((c) => { c.style.pointerEvents = 'none'; c.style.opacity = '.55'; });
+                choice.style.opacity = '1';
+
+                try {
+                    await createUserProfile(pendingGoogleUser, role, '');
+                    goAfterAuth();
+                } catch (err) {
+                    console.error(err);
+                    // Lưu hỏng thì GIỮ modal lại và mở khoá nút: đóng modal sẽ đẩy
+                    // người dùng vào trạng thái đã đăng nhập Firebase nhưng chưa có
+                    // hồ sơ, không còn đường chọn lại vai.
+                    dialog.error(`Không lưu được hồ sơ. ${viError(err)}`);
+                    choices.forEach((c) => { c.style.pointerEvents = ''; c.style.opacity = ''; });
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

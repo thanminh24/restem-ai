@@ -1,0 +1,169 @@
+{
+  "_meta": {
+    "nguon": "specs/refs/rules-r0-r12.md §2 (bảng rule đầy đủ — thứ tự bảng = thứ tự xét) + specs/p2-personalization/spec.md (tên chuẩn rule_fired)",
+    "ghi_chu": [
+      "Thứ tự mảng = thứ tự XÉT (priority tăng dần, nhỏ hơn = xét trước). Sửa tích hợp P2: R0 đứng đầu tuyệt đối; R7b/R7/R6 (máy dừng/kéo lại nhịp) xét TRƯỚC nhóm học thuật, R2 trước R1 — giải đúng 4 persona refs §6 (Tuấn T6' R7b phải thắng R1 dù mastery<0.4; Minh M6 sai 2 lần phải ĐỔI HÌNH THỨC thay vì giao thêm bài); R7b và R12 xét TRƯỚC R11; R11 luôn cuối cùng (fallback).",
+      "ruleId dùng đúng tên chuẩn rule_fired do specs/p2-personalization/spec.md chốt — description_vi mô tả điều kiện/hành động nguyên văn theo bảng refs (nguồn hành vi).",
+      "MỌI ngưỡng/cửa sổ thời gian/bật-tắt/thứ tự nằm trong config này — engine chỉ có evaluator cố định cho từng ruleId (rule-as-config, admin chỉnh không cần deploy).",
+      "Biến cho reason_vi_template: {ten_bai} {skill} (nhãn tiếng Việt) {mastery} (phần trăm, ví dụ 35) {quiz_score} (ví dụ 1/4) {so_ngay_vang} {so_lan_sai} {toc_do} (ví dụ 1.6)."
+    ]
+  },
+  "rules": [
+    {
+      "ruleId": "R0_giao_vien_override",
+      "priority": 0,
+      "enabled": true,
+      "params": {
+        "override_window_days": 7
+      },
+      "reason_vi_template": "Cô/thầy của em đã chọn riêng bài {ten_bai} cho em trong 7 ngày này, nên hệ thống giữ nguyên lựa chọn đó và không đề xuất ngược lại.",
+      "description_vi": "Giáo viên đã override cho em này trong 7 ngày → tôn trọng override, không đề xuất ngược lại. Override cũng ghi recommendation_logs."
+    },
+    {
+      "ruleId": "R7b_nguy_co_bo_hoc",
+      "priority": 10,
+      "enabled": true,
+      "params": {
+        "catchup_weeks": 2,
+        "mastery_max": 0.6,
+        "teacher_flag": "red",
+        "machine_stops": true
+      },
+      "reason_vi_template": "Em đã học rất đều trong mô-đun đuổi kịp hơn 2 tuần qua. Kỹ năng nền {skill} của em đang ở {mastery}%, nên hệ thống tạm dừng để cô/thầy trao đổi trực tiếp cùng em kèm bảng kỹ năng còn hổng.",
+      "description_vi": "Mô-đun 'đuổi kịp' quá 2 tuần mà mastery nền < 0.6 (dù em vẫn học đều) → cờ 🔴 — máy dừng, GV trao đổi trực tiếp kèm bảng kỹ năng còn hổng. Trục: GV."
+    },
+    {
+      "ruleId": "R7_vang_7_ngay",
+      "priority": 20,
+      "enabled": true,
+      "params": {
+        "absent_days": 7,
+        "abandons_per_week": 4,
+        "teacher_flag": "red",
+        "machine_stops": true
+      },
+      "reason_vi_template": "Em đã vắng {so_ngay_vang} ngày. Hệ thống tạm dừng gợi ý tự động và mời cô/thầy liên hệ trực tiếp với em — cô/thầy luôn ở đây vì em.",
+      "description_vi": "7 ngày không đăng nhập / bỏ ngang 4 bài trong tuần → cờ 🔴 dropout — máy NGỪNG tự xử lý, đề nghị GV liên hệ trực tiếp. Trục: GV."
+    },
+    {
+      "ruleId": "R6_vang_3_ngay",
+      "priority": 30,
+      "enabled": true,
+      "params": {
+        "absent_days": 3,
+        "teacher_flag": "orange"
+      },
+      "reason_vi_template": "Đã {so_ngay_vang} ngày em chưa ghé lớp — hệ thống chuẩn bị một nhiệm vụ 10 phút dễ thắng ({ten_bai}); chuỗi ngày học của em vẫn được bảo lưu 🔥.",
+      "description_vi": "3 ngày không đăng nhập → nhiệm vụ 10 phút dễ thắng + thông điệp streak; đồng thời gắn cờ 🟠 lên dashboard giáo viên. Trục: Nhịp độ + GV."
+    },
+    {
+      "ruleId": "R2_sai_lien_tiep",
+      "priority": 40,
+      "enabled": true,
+      "params": {
+        "wrong_same_skill_per_session": 2
+      },
+      "reason_vi_template": "Em đã thử phần {skill} {so_lan_sai} lần trong buổi học này, nên hệ thống đổi cách giảng: video 2 phút ({ten_bai}) giải thích theo một cách khác cho dễ hình dung hơn — không giao thêm bài tập cùng dạng.",
+      "description_vi": "Sai 2 lần cùng skill trong một buổi → đổi hình thức: video 2 phút giảng lại kiểu khác (KHÔNG giao thêm bài tập cùng dạng). Trục: Hình thức."
+    },
+    {
+      "ruleId": "R1_mastery_thap",
+      "priority": 50,
+      "enabled": true,
+      "params": {
+        "mastery_max": 0.4,
+        "min_n_obs": 6,
+        "target_variant": "cung_co"
+      },
+      "reason_vi_template": "Em làm đúng {quiz_score} câu về {skill} và mất nhiều thời gian hơn dự kiến, nên hệ thống đề xuất bài luyện tập {skill} mức cơ bản ({ten_bai}) trước khi sang bài mới.",
+      "description_vi": "mastery(skill) < 0.4 sau quiz/bài tập (chỉ khi n ≥ 6 quan sát cho skill đó) → chèn bài 🟢 củng cố đúng skill đó trước khi học tiếp. Trục: Lộ trình + Độ khó."
+    },
+    {
+      "ruleId": "R3_hoc_vuot",
+      "priority": 60,
+      "enabled": true,
+      "params": {
+        "mastery_min": 0.85,
+        "speed_ratio_min": 1.3,
+        "min_n_obs": 6,
+        "target_variant": "thu_thach"
+      },
+      "reason_vi_template": "Em trả lời đúng {quiz_score} câu nhanh hơn mức chuẩn ({toc_do}× tốc độ chuẩn) và kỹ năng {skill} đã đạt {mastery}%, nên hệ thống mở bài thử thách {ten_bai} và cho phép em học vượt sang phần kế tiếp.",
+      "description_vi": "mastery(skill) ≥ 0.85 VÀ tốc độ > 1.3× chuẩn (chỉ khi n ≥ 6) → mở biến thể 🔴 thử thách; cho phép học vượt cụm kế. Trục: Lộ trình + Độ khó."
+    },
+    {
+      "ruleId": "R4_toc_do_cham",
+      "priority": 70,
+      "enabled": true,
+      "params": {
+        "require_all_correct": true,
+        "slow_ratio_min": 2.0,
+        "keep_variant": "chuan"
+      },
+      "reason_vi_template": "Em làm đúng hết quiz — rất chắc tay! Em chỉ cần thêm chút tốc độ, nên hệ thống giữ mức bài hiện tại và thêm một bài luyện tốc độ dạng trò chơi ({ten_bai}).",
+      "description_vi": "Đúng hết quiz nhưng chậm hơn 2× thời gian chuẩn → giữ 🟡 + thêm 1 bài luyện tốc độ dạng trò chơi; KHÔNG đẩy lên 🔴. Trục: Nhịp độ."
+    },
+    {
+      "ruleId": "R5_toc_do_nhanh",
+      "priority": 80,
+      "enabled": true,
+      "params": {
+        "abandon_streak": 2
+      },
+      "reason_vi_template": "Em vừa tạm dừng 2 bài liên tiếp — không sao cả! Hệ thống chọn phiên bản ngắn nhất ({ten_bai}: video 2 phút + quiz chỉ 2 câu) để em quay lại thật nhẹ nhàng.",
+      "description_vi": "Bỏ ngang bài 2 lần liên tiếp → bài kế = phiên bản ngắn nhất hiện có (video 2 phút) + quiz chỉ 2 câu — 'mồi' quay lại. Trục: Nhịp độ."
+    },
+    {
+      "ruleId": "R8_le_ch_giai_dap",
+      "priority": 90,
+      "enabled": true,
+      "params": {
+        "completion_max": 0.5
+      },
+      "reason_vi_template": "Hệ thống nhận thấy em học tốt hơn với hình thức khác, nên đổi hình thức mặc định (video ↔ slide) cho bài {ten_bai} — nội dung không đổi.",
+      "description_vi": "Tỉ lệ hoàn thành video < 50% nhưng đọc slide đủ (hoặc ngược lại) → đảo hình thức mặc định (video↔slide); nội dung không đổi. Trục: Hình thức."
+    },
+    {
+      "ruleId": "R9_doi_dinh_dang",
+      "priority": 100,
+      "enabled": true,
+      "params": {
+        "trigger_event_type": "stem_project_done"
+      },
+      "reason_vi_template": "Em vừa hoàn thành thực hành STEM — tuyệt vời! Hệ thống tăng kỹ năng thực hành của em và chọn bài lý thuyết kế tiếp ({ten_bai}) gắn với chính sản phẩm em vừa làm.",
+      "description_vi": "Hoàn thành thực hành STEM/dự án tái chế → tăng mastery kỹ năng thực hành; bài lý thuyết kế thay bằng bản 'gắn với sản phẩm em vừa làm' nếu Bank có. Trục: Lộ trình."
+    },
+    {
+      "ruleId": "R10_cau_noi_block_python",
+      "priority": 110,
+      "enabled": true,
+      "params": {
+        "first_try_correct_streak": 3
+      },
+      "reason_vi_template": "Em làm đúng ngay lần đầu 3 bài block liên tiếp — em đã sẵn sàng cho bước mới! Hệ thống mở bài cầu nối {ten_bai}: cùng một bài toán giải bằng cả block và Python.",
+      "description_vi": "Block code: 3 bài liền đúng ngay lần đầu → đề xuất bài 'cầu nối': cùng bài toán giải bằng block VÀ Python. Trục: Lộ trình."
+    },
+    {
+      "ruleId": "R12_quen_kien_thuc",
+      "priority": 120,
+      "enabled": true,
+      "params": {
+        "mastery_min": 0.6,
+        "idle_days": 14,
+        "review_quiz_questions": 2
+      },
+      "reason_vi_template": "Kỹ năng {skill} của em đang ở {mastery}% nhưng đã 14 ngày em chưa luyện lại, nên hệ thống chèn một quiz ôn 2 câu ({ten_bai}) để kiến thức luôn sẵn sàng.",
+      "description_vi": "Skill có mastery ≥ 0.6 nhưng không luyện ≥ 14 ngày (đường cong quên) → chèn quiz ôn 2 câu từ Bank; sai → giảm nhẹ mastery, skill trở lại vòng luyện. Trục: Lộ trình."
+    },
+    {
+      "ruleId": "R11_du_lieu_thieu_fallback",
+      "priority": 999,
+      "enabled": true,
+      "params": {
+        "default_variant": "chuan"
+      },
+      "reason_vi_template": "Hệ thống chưa có đủ dữ liệu học tập của em nên chọn bài kế tiếp của lộ trình chuẩn: {ten_bai}. Em cứ học tiếp nhé, hệ thống sẽ hiểu em hơn sau vài buổi.",
+      "description_vi": "Không rule nào khớp / thiếu dữ liệu → bài kế tiếp của lộ trình chuẩn 🟡. Thiếu dữ liệu → mặc định 🟡, không đoán mò. Luôn xét CUỐI CÙNG (fallback)."
+    }
+  ]
+}

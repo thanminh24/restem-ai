@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lớp học - Restem</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet" />
+
+    <link rel="stylesheet" href="../shared/loading.css" />
+    <link rel="stylesheet" href="../shared/dialog.css" />
+    <link rel="stylesheet" href="classroom.css" />
+</head>
+
+<body>
+    <header class="cr-header">
+        <div class="cr-header-inner">
+            <a href="../index.html" class="cr-brand" aria-label="Về trang chủ Restem">
+                <img src="/shared/images/mascot-search.webp" alt="Restem" />
+                <div>
+                    <h1>Lớp học</h1>
+                    <span>Restem</span>
+                </div>
+            </a>
+            <div class="cr-user" id="crUser" style="display:none">
+                <img id="userAvatar" src="" alt="" />
+                <div class="cr-user-meta">
+                    <span class="nm" id="userName">Người dùng</span>
+                    <span class="rl" id="userRole">Học sinh</span>
+                </div>
+                <button class="cr-logout" id="logoutBtn" title="Đăng xuất"><i class="ri-logout-box-r-line"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main class="cr-wrap">
+        <div class="cr-title">
+            <h2>Lớp học của tôi</h2>
+            <p id="classesRoleHint">Đang tải...</p>
+        </div>
+        <div id="classesContent"></div>
+    </main>
+
+    <a href="../index.html" class="cr-home" aria-label="Về trang chủ">
+        <i class="ri-home-5-fill"></i><span>Về Trang Chủ</span>
+    </a>
+
+    <script src="../shared/loading.js" data-auto-page-load></script>
+    <script type="module" src="app.js"></script>
+</body>
+
+</html>

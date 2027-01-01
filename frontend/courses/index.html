@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Khóa học - ReSTEM AI</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet" />
+
+    <link rel="stylesheet" href="../shared/loading.css" />
+    <link rel="stylesheet" href="../shared/dialog.css" />
+    <link rel="stylesheet" href="home-button.css" />
+    <link rel="stylesheet" href="course-styles.css" />
+</head>
+
+<body>
+    <div class="wrap">
+        <!-- CHỌN KHÓA HỌC -->
+        <section id="pickerView">
+            <div class="c-header">
+                <h1>Em muốn học gì hôm nay? 🎓</h1>
+                <p>Chạm vào một khóa để xem các bài học bên trong nhé!</p>
+            </div>
+            <div class="course-grid" id="courseGrid"></div>
+        </section>
+
+        <!-- BÀI KIỂM TRA ĐẦU VÀO -->
+        <section id="placementView" class="hidden">
+            <button class="c-back" id="placementBack"><i class="ri-arrow-left-line"></i> Quay lại</button>
+            <div class="c-header">
+                <h1 id="placementTitle">Bài kiểm tra đầu vào</h1>
+                <p>Trả lời hết các câu để hệ thống đánh giá mức của em. Không sao nếu chưa biết — cứ chọn đáp án em nghĩ là đúng.</p>
+            </div>
+            <div class="progress-line"><span id="placementProgress" style="width:0%"></span></div>
+            <div id="placementQuestions"></div>
+            <button class="btn btn-primary btn-block" id="placementSubmit">Nộp bài &amp; xem lộ trình</button>
+        </section>
+
+        <!-- TỔNG QUAN KHÓA HỌC -->
+        <section id="dashboardView" class="hidden">
+            <button class="c-back" id="dashboardBack"><i class="ri-arrow-left-line"></i> Chọn khóa khác</button>
+            <div class="c-header">
+                <h1 id="dashboardTitle">Lộ trình của em</h1>
+                <p id="dashboardSubtitle"></p>
+            </div>
+            <div id="learnerStatus"></div>
+            <div id="journeyHero"></div>
+            <!-- Bài kiểm tra đầu vào là tùy chọn: banner mời làm / nút làm lại -->
+            <div id="placementBanner"></div>
+            <div id="nextCard"></div>
+            <div id="syllabus"></div>
+        </section>
+
+        <!-- CHI TIẾT BÀI HỌC -->
+        <section id="lessonView" class="hidden">
+            <button class="c-back" id="lessonBack"><i class="ri-arrow-left-line"></i> Về lộ trình</button>
+            <div id="lessonBody"></div>
+        </section>
+    </div>
+
+    <a href="../index.html" class="home-btn-courses" aria-label="Về trang chủ">
+        <i class="ri-home-5-fill"></i><span>Về Trang Chủ</span>
+    </a>
+
+    <script src="../shared/loading.js" data-auto-page-load></script>
+    <script type="module" src="app.js"></script>
+</body>
+
+</html>

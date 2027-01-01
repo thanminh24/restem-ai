@@ -1,0 +1,4138 @@
+{
+  "_meta": {
+    "nguon": "db/seed/extract-frontend-curriculum.mjs — sinh tự động từ frontend/shared/curriculum/*.js",
+    "vi_sao": "Đưa giáo trình và ĐÁP ÁN ra khỏi trình duyệt: đáp án về answer_keys (server-only) để backend chấm, client hết tự chấm được.",
+    "bac_thang": "Field `bloom` trên lessons và content_items chính là bậc NB/TH/VD/VDC — nhãn soạn tay ở frontend, không suy ra từ thống kê.",
+    "khong_sua_tay": "File sinh ra tự động — sửa giáo trình ở frontend rồi chạy lại script, đừng sửa trực tiếp file JSON."
+  },
+  "courses": [
+    {
+      "id": "python-thcs",
+      "title_vi": "Lập trình Python cho THCS",
+      "mo_ta_vi": "18 bài + 4 bài kiểm tra mốc · theo mức: Nhận biết → Thông hiểu → Vận dụng → Vận dụng cao",
+      "grade_min": 6,
+      "grade_max": 9,
+      "order": 1,
+      "status": "published"
+    },
+    {
+      "id": "stem-thcs",
+      "title_vi": "STEM 5E cho THCS",
+      "mo_ta_vi": "Học qua dự án theo chu trình 5E: Gắn kết → Khám phá → Giải thích → Vận dụng → Đánh giá",
+      "grade_min": 6,
+      "grade_max": 9,
+      "order": 2,
+      "status": "published"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "py-setup",
+      "course_id": "python-thcs",
+      "title_vi": "Làm quen Python & lệnh print()",
+      "stage": "A",
+      "order": 10,
+      "kind": "lesson",
+      "concept_tags": [
+        "nhap_xuat"
+      ],
+      "prerequisites": [],
+      "est_minutes": 20,
+      "status": "published",
+      "bloom": "nhan_biet"
+    },
+    {
+      "id": "py-comments",
+      "course_id": "python-thcs",
+      "title_vi": "Chú thích & in nhiều thông tin",
+      "stage": "A",
+      "order": 20,
+      "kind": "lesson",
+      "concept_tags": [],
+      "prerequisites": [
+        "py-setup"
+      ],
+      "est_minutes": 20,
+      "status": "published",
+      "bloom": "nhan_biet"
+    },
+    {
+      "id": "py-vars",
+      "course_id": "python-thcs",
+      "title_vi": "Biến, input() và output",
+      "stage": "A",
+      "order": 30,
+      "kind": "lesson",
+      "concept_tags": [
+        "nhap_xuat"
+      ],
+      "prerequisites": [
+        "py-comments"
+      ],
+      "est_minutes": 25,
+      "status": "published",
+      "bloom": "nhan_biet"
+    },
+    {
+      "id": "py-types",
+      "course_id": "python-thcs",
+      "title_vi": "Kiểu dữ liệu & ép kiểu",
+      "stage": "A",
+      "order": 40,
+      "kind": "lesson",
+      "concept_tags": [
+        "kieu_du_lieu"
+      ],
+      "prerequisites": [
+        "py-vars"
+      ],
+      "est_minutes": 30,
+      "status": "published",
+      "bloom": "thong_hieu"
+    },
+    {
+      "id": "py-operators",
+      "course_id": "python-thcs",
+      "title_vi": "Toán tử số học & so sánh",
+      "stage": "A",
+      "order": 50,
+      "kind": "lesson",
+      "concept_tags": [
+        "toan_tu"
+      ],
+      "prerequisites": [
+        "py-types"
+      ],
+      "est_minutes": 30,
+      "status": "published",
+      "bloom": "thong_hieu"
+    },
+    {
+      "id": "py-test-1",
+      "course_id": "python-thcs",
+      "title_vi": "📝 Bài kiểm tra 1 — Nền tảng Python",
+      "stage": "A",
+      "order": 60,
+      "kind": "lesson",
+      "concept_tags": [],
+      "prerequisites": [
+        "py-operators"
+      ],
+      "est_minutes": 20,
+      "status": "published",
+      "bloom": "thong_hieu"
+    },
+    {
+      "id": "py-cond",
+      "course_id": "python-thcs",
+      "title_vi": "Rẽ nhánh: if / elif / else",
+      "stage": "A",
+      "order": 70,
+      "kind": "lesson",
+      "concept_tags": [
+        "dieu_kien"
+      ],
+      "prerequisites": [
+        "py-test-1"
+      ],
+      "est_minutes": 35,
+      "status": "published",
+      "bloom": "thong_hieu"
+    },
+    {
+      "id": "py-cond-practice",
+      "course_id": "python-thcs",
+      "title_vi": "Luyện thêm: nếu — thì trong đời sống",
+      "stage": "A",
+      "order": 80,
+      "kind": "lesson",
+      "concept_tags": [
+        "dieu_kien"
+      ],
+      "prerequisites": [
+        "py-test-1"
+      ],
+      "est_minutes": 20,
+      "status": "published",
+      "bloom": "nhan_biet"
+    },
+    {
+      "id": "py-logic",
+      "course_id": "python-thcs",
+      "title_vi": "Toán tử logic: and, or, not",
+      "stage": "A",
+      "order": 90,
+      "kind": "lesson",
+      "concept_tags": [],
+      "prerequisites": [
+        "py-cond"
+      ],
+      "est_minutes": 30,
+      "status": "published",
+      "bloom": "van_dung"
+    },
+    {
+      "id": "py-loop-for",
+      "course_id": "python-thcs",
+      "title_vi": "Vòng lặp for & range()",
+      "stage": "A",
+      "order": 100,
+      "kind": "lesson",
+      "concept_tags": [
+        "vong_lap"
+      ],
+      "prerequisites": [
+        "py-logic"
+      ],
+      "est_minutes": 35,
+      "status": "published",
+      "bloom": "van_dung"
+    },
+    {
+      "id": "py-loop-practice",
+      "course_id": "python-thcs",
+      "title_vi": "Luyện thêm: hiểu vòng lặp qua ví dụ nhỏ",
+      "stage": "A",
+      "order": 110,
+      "kind": "lesson",
+      "concept_tags": [
+        "vong_lap"
+      ],
+      "prerequisites": [
+        "py-logic"
+      ],
+      "est_minutes": 20,
+      "status": "published",
+      "bloom": "thong_hieu"
+    },
+    {
+      "id": "py-loop-while",
+      "course_id": "python-thcs",
+      "title_vi": "Vòng lặp while",
+      "stage": "A",
+      "order": 120,
+      "kind": "lesson",
+      "concept_tags": [
+        "vong_lap"
+      ],
+      "prerequisites": [
+        "py-loop-for"
+      ],
+      "est_minutes": 35,
+      "status": "published",
+      "bloom": "van_dung"
+    },
+    {
+      "id": "py-loop-control",
+      "course_id": "python-thcs",
+      "title_vi": "Điều khiển vòng lặp: break & continue",
+      "stage": "A",
+      "order": 130,
+      "kind": "lesson",
+      "concept_tags": [],
+      "prerequisites": [
+        "py-loop-while"
+      ],
+      "est_minutes": 30,
+      "status": "published",
+      "bloom": "van_dung"
+    },
+    {
+      "id": "py-test-2",
+      "course_id": "python-thcs",
+      "title_vi": "📝 Bài kiểm tra 2 — Rẽ nhánh & Vòng lặp",
+      "stage": "A",
+      "order": 140,
+      "kind": "lesson",
+      "concept_tags": [],
+      "prerequisites": [
+        "py-loop-control"
+      ],
+      "est_minutes": 20,
+      "status": "published",
+      "bloom": "van_dung"
+    },
+    {
+      "id": "py-func",
+      "course_id": "python-thcs",
+      "title_vi": "Hàm: def, tham số & return",
+      "stage": "A",
+      "order": 150,
+      "kind": "lesson",
+      "concept_tags": [
+        "ham"
+      ],
+      "prerequisites": [
+        "py-test-2"
+      ],
+      "est_minutes": 40,
+      "status": "published",
+      "bloom": "van_dung"
+    },
+    {
+      "id": "py-func-adv",
+      "course_id": "python-thcs",
+      "title_vi": "Hàm nâng cao: giá trị mặc định & biến cục bộ",
+      "stage": "A",
+      "order": 160,
+      "kind": "lesson",
+      "concept_tags": [],
+      "prerequisites": [
+        "py-func"
+      ],
+      "est_minutes": 35,
+      "status": "published",
+      "bloom": "van_dung"
+    },
+    {
+      "id": "py-list",
+      "course_id": "python-thcs",
+      "title_vi": "Danh sách (list)",
+      "stage": "A",
+      "order": 170,
+      "kind": "lesson",
+      "concept_tags": [
+        "danh_sach"
+      ],
+      "prerequisites": [
+        "py-func-adv"
+      ],
+      "est_minutes": 40,
+      "status": "published",
+      "bloom": "van_dung"
+    },
+    {
+      "id": "py-list-adv",
+      "course_id": "python-thcs",
+      "title_vi": "Danh sách nâng cao: cắt, sắp xếp, tổng hợp",
+      "stage": "A",
+      "order": 180,
+      "kind": "lesson",
+      "concept_tags": [],
+      "prerequisites": [
+        "py-list"
+      ],
+      "est_minutes": 35,
+      "status": "published",
+      "bloom": "van_dung_cao"
+    },
+    {
+      "id": "py-string",
+      "course_id": "python-thcs",
+      "title_vi": "Chuỗi ký tự (string)",
+      "stage": "A",
+      "order": 190,
+      "kind": "lesson",
+      "concept_tags": [
+        "chuoi_ky_tu"
+      ],
+      "prerequisites": [
+        "py-list-adv"
+      ],
+      "est_minutes": 35,
+      "status": "published",
+      "bloom": "van_dung"
+    },
+    {
+      "id": "py-test-3",
+      "course_id": "python-thcs",
+      "title_vi": "📝 Bài kiểm tra 3 — Hàm & Dữ liệu",
+      "stage": "A",
+      "order": 200,
+      "kind": "lesson",
+      "concept_tags": [],
+      "prerequisites": [
+        "py-string"
+      ],
+      "est_minutes": 20,
+      "status": "published",
+      "bloom": "van_dung"
+    },
+    {
+      "id": "py-dict",
+      "course_id": "python-thcs",
+      "title_vi": "Từ điển (dict): cặp khóa – giá trị",
+      "stage": "A",
+      "order": 210,
+      "kind": "lesson",
+      "concept_tags": [],
+      "prerequisites": [
+        "py-test-3"
+      ],
+      "est_minutes": 35,
+      "status": "published",
+      "bloom": "van_dung_cao"
+    },
+    {
+      "id": "py-module",
+      "course_id": "python-thcs",
+      "title_vi": "Thư viện & mô-đun: random, math",
+      "stage": "A",
+      "order": 220,
+      "kind": "lesson",
+      "concept_tags": [],
+      "prerequisites": [
+        "py-dict"
+      ],
+      "est_minutes": 30,
+      "status": "published",
+      "bloom": "van_dung"
+    },
+    {
+      "id": "py-error",
+      "course_id": "python-thcs",
+      "title_vi": "Gỡ lỗi & xử lý ngoại lệ (try/except)",
+      "stage": "A",
+      "order": 230,
+      "kind": "lesson",
+      "concept_tags": [],
+      "prerequisites": [
+        "py-module"
+      ],
+      "est_minutes": 30,
+      "status": "published",
+      "bloom": "van_dung_cao"
+    },
+    {
+      "id": "py-test-4",
+      "course_id": "python-thcs",
+      "title_vi": "📝 Bài kiểm tra 4 — Tổng hợp cuối khóa",
+      "stage": "A",
+      "order": 240,
+      "kind": "lesson",
+      "concept_tags": [],
+      "prerequisites": [
+        "py-error"
+      ],
+      "est_minutes": 25,
+      "status": "published",
+      "bloom": "van_dung_cao"
+    },
+    {
+      "id": "py-algo",
+      "course_id": "python-thcs",
+      "title_vi": "Nâng cao: Thuật toán tìm kiếm & sắp xếp",
+      "stage": "A",
+      "order": 250,
+      "kind": "lesson",
+      "concept_tags": [
+        "thuat_toan"
+      ],
+      "prerequisites": [
+        "py-list-adv"
+      ],
+      "est_minutes": 45,
+      "status": "published",
+      "bloom": "van_dung_cao"
+    },
+    {
+      "id": "py-oop",
+      "course_id": "python-thcs",
+      "title_vi": "Nâng cao: Lớp và đối tượng (class)",
+      "stage": "A",
+      "order": 260,
+      "kind": "lesson",
+      "concept_tags": [
+        "thuat_toan"
+      ],
+      "prerequisites": [
+        "py-func-adv"
+      ],
+      "est_minutes": 45,
+      "status": "published",
+      "bloom": "van_dung_cao"
+    },
+    {
+      "id": "py-project",
+      "course_id": "python-thcs",
+      "title_vi": "Dự án: Trò chơi đoán số & quản lý điểm",
+      "stage": "A",
+      "order": 270,
+      "kind": "project",
+      "concept_tags": [
+        "thuat_toan",
+        "danh_sach"
+      ],
+      "prerequisites": [
+        "py-test-4"
+      ],
+      "est_minutes": 60,
+      "status": "published",
+      "bloom": "van_dung"
+    },
+    {
+      "id": "u1-engage",
+      "course_id": "stem-thcs",
+      "title_vi": "5E · Gắn kết · Vì sao nước sạch lại quan trọng?",
+      "stage": "A",
+      "order": 10,
+      "kind": "lesson",
+      "concept_tags": [],
+      "prerequisites": [],
+      "est_minutes": 20,
+      "status": "published",
+      "bloom": "nhan_biet",
+      "phase_5e": "engage"
+    },
+    {
+      "id": "u1-explore",
+      "course_id": "stem-thcs",
+      "title_vi": "5E · Khám phá · Chế tạo bộ lọc nước từ rác tái chế",
+      "stage": "A",
+      "order": 20,
+      "kind": "lesson",
+      "concept_tags": [],
+      "prerequisites": [
+        "u1-engage"
+      ],
+      "est_minutes": 45,
+      "status": "published",
+      "bloom": "thong_hieu",
+      "phase_5e": "explore",
+      "widget": "detect"
+    },
+    {
+      "id": "u1-explain",
+      "course_id": "stem-thcs",
+      "title_vi": "5E · Giải thích · Nguyên lý lọc & vai trò từng vật liệu",
+      "stage": "A",
+      "order": 30,
+      "kind": "lesson",
+      "concept_tags": [],
+      "prerequisites": [
+        "u1-explore"
+      ],
+      "est_minutes": 30,
+      "status": "published",
+      "bloom": "thong_hieu",
+      "phase_5e": "explain"
+    },
+    {
+      "id": "u1-elaborate",
+      "course_id": "stem-thcs",
+      "title_vi": "5E · Vận dụng & Mở rộng · Cải tiến bộ lọc cho nước trong hơn",
+      "stage": "A",
+      "order": 40,
+      "kind": "lesson",
+      "concept_tags": [],
+      "prerequisites": [
+        "u1-explain"
+      ],
+      "est_minutes": 35,
+      "status": "published",
+      "bloom": "van_dung",
+      "phase_5e": "elaborate"
+    },
+    {
+      "id": "u1-evaluate",
+      "course_id": "stem-thcs",
+      "title_vi": "5E · Đánh giá · Kiểm tra & báo cáo sản phẩm",
+      "stage": "A",
+      "order": 50,
+      "kind": "project",
+      "concept_tags": [],
+      "prerequisites": [
+        "u1-elaborate"
+      ],
+      "est_minutes": 25,
+      "status": "published",
+      "bloom": "van_dung",
+      "phase_5e": "evaluate"
+    },
+    {
+      "id": "u1-explain-remedial",
+      "course_id": "stem-thcs",
+      "title_vi": "Bổ trợ · Lọc nước bằng ví dụ đơn giản",
+      "stage": "A",
+      "order": 60,
+      "kind": "lesson",
+      "concept_tags": [],
+      "prerequisites": [
+        "u1-explore"
+      ],
+      "est_minutes": 20,
+      "status": "published",
+      "bloom": "nhan_biet",
+      "phase_5e": "explain"
+    },
+    {
+      "id": "u2-engage",
+      "course_id": "stem-thcs",
+      "title_vi": "5E · Gắn kết · Gió có thể tạo ra điện không?",
+      "stage": "A",
+      "order": 70,
+      "kind": "lesson",
+      "concept_tags": [],
+      "prerequisites": [
+        "u1-evaluate"
+      ],
+      "est_minutes": 20,
+      "status": "published",
+      "bloom": "nhan_biet",
+      "phase_5e": "engage"
+    },
+    {
+      "id": "u2-explore",
+      "course_id": "stem-thcs",
+      "title_vi": "5E · Khám phá · Chế tạo cánh quạt tua-bin từ rác tái chế",
+      "stage": "A",
+      "order": 80,
+      "kind": "lesson",
+      "concept_tags": [],
+      "prerequisites": [
+        "u2-engage"
+      ],
+      "est_minutes": 45,
+      "status": "published",
+      "bloom": "thong_hieu",
+      "phase_5e": "explore",
+      "widget": "detect"
+    },
+    {
+      "id": "u2-explain",
+      "course_id": "stem-thcs",
+      "title_vi": "5E · Giải thích · Vì sao cánh quạt quay? Hình dạng & góc nghiêng",
+      "stage": "A",
+      "order": 90,
+      "kind": "lesson",
+      "concept_tags": [],
+      "prerequisites": [
+        "u2-explore"
+      ],
+      "est_minutes": 30,
+      "status": "published",
+      "bloom": "thong_hieu",
+      "phase_5e": "explain"
+    },
+    {
+      "id": "u2-elaborate",
+      "course_id": "stem-thcs",
+      "title_vi": "5E · Vận dụng & Mở rộng · Cải tiến để tua-bin quay nhanh hơn",
+      "stage": "A",
+      "order": 100,
+      "kind": "lesson",
+      "concept_tags": [],
+      "prerequisites": [
+        "u2-explain"
+      ],
+      "est_minutes": 35,
+      "status": "published",
+      "bloom": "van_dung",
+      "phase_5e": "elaborate"
+    },
+    {
+      "id": "u2-evaluate",
+      "course_id": "stem-thcs",
+      "title_vi": "5E · Đánh giá · Đo tốc độ quay & báo cáo sản phẩm",
+      "stage": "A",
+      "order": 110,
+      "kind": "project",
+      "concept_tags": [],
+      "prerequisites": [
+        "u2-elaborate"
+      ],
+      "est_minutes": 25,
+      "status": "published",
+      "bloom": "van_dung",
+      "phase_5e": "evaluate"
+    },
+    {
+      "id": "u2-explain-remedial",
+      "course_id": "stem-thcs",
+      "title_vi": "Bổ trợ · Hiểu lực gió qua chong chóng giấy",
+      "stage": "A",
+      "order": 120,
+      "kind": "lesson",
+      "concept_tags": [],
+      "prerequisites": [
+        "u2-explore"
+      ],
+      "est_minutes": 20,
+      "status": "published",
+      "bloom": "nhan_biet",
+      "phase_5e": "explain"
+    },
+    {
+      "id": "u3-engage",
+      "course_id": "stem-thcs",
+      "title_vi": "5E · Gắn kết · Làm sao để cây không bị khô khi ta đi vắng?",
+      "stage": "A",
+      "order": 130,
+      "kind": "lesson",
+      "concept_tags": [],
+      "prerequisites": [
+        "u2-evaluate"
+      ],
+      "est_minutes": 20,
+      "status": "published",
+      "bloom": "thong_hieu",
+      "phase_5e": "engage"
+    },
+    {
+      "id": "u3-explore",
+      "course_id": "stem-thcs",
+      "title_vi": "5E · Khám phá · Làm chậu tự tưới từ chai nhựa",
+      "stage": "A",
+      "order": 140,
+      "kind": "lesson",
+      "concept_tags": [],
+      "prerequisites": [
+        "u3-engage"
+      ],
+      "est_minutes": 45,
+      "status": "published",
+      "bloom": "van_dung",
+      "phase_5e": "explore",
+      "widget": "detect"
+    },
+    {
+      "id": "u3-explain",
+      "course_id": "stem-thcs",
+      "title_vi": "5E · Giải thích · Nguyên lý mao dẫn & giữ ẩm",
+      "stage": "A",
+      "order": 150,
+      "kind": "lesson",
+      "concept_tags": [],
+      "prerequisites": [
+        "u3-explore"
+      ],
+      "est_minutes": 30,
+      "status": "published",
+      "bloom": "van_dung",
+      "phase_5e": "explain"
+    },
+    {
+      "id": "u3-elaborate",
+      "course_id": "stem-thcs",
+      "title_vi": "5E · Vận dụng & Mở rộng · Cải tiến để giữ ẩm lâu hơn",
+      "stage": "A",
+      "order": 160,
+      "kind": "lesson",
+      "concept_tags": [],
+      "prerequisites": [
+        "u3-explain"
+      ],
+      "est_minutes": 35,
+      "status": "published",
+      "bloom": "van_dung_cao",
+      "phase_5e": "elaborate"
+    },
+    {
+      "id": "u3-evaluate",
+      "course_id": "stem-thcs",
+      "title_vi": "5E · Đánh giá · Theo dõi cây & báo cáo sản phẩm",
+      "stage": "A",
+      "order": 170,
+      "kind": "project",
+      "concept_tags": [],
+      "prerequisites": [
+        "u3-elaborate"
+      ],
+      "est_minutes": 25,
+      "status": "published",
+      "bloom": "van_dung_cao",
+      "phase_5e": "evaluate"
+    },
+    {
+      "id": "u3-explain-remedial",
+      "course_id": "stem-thcs",
+      "title_vi": "Bổ trợ · Mao dẫn qua ví dụ giấy ăn",
+      "stage": "A",
+      "order": 180,
+      "kind": "lesson",
+      "concept_tags": [],
+      "prerequisites": [
+        "u3-explore"
+      ],
+      "est_minutes": 20,
+      "status": "published",
+      "bloom": "nhan_biet",
+      "phase_5e": "explain"
+    }
+  ],
+  "content_items": [
+    {
+      "id": "slide_py_setup_chuan_01",
+      "lesson_id": "py-setup",
+      "course_id": "python-thcs",
+      "type": "slide",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "py_env"
+      ],
+      "title_vi": "Làm quen Python & lệnh print()",
+      "est_minutes": 20,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "nhan_biet",
+      "payload": {
+        "muc_tieu_vi": "Chạy được chương trình Python đầu tiên và in ra màn hình.",
+        "khai_niem": [
+          "Trình thông dịch Python",
+          "Hàm print()",
+          "Chuỗi trong nháy"
+        ],
+        "ly_thuyet_vi": "Python là ngôn ngữ lập trình dễ đọc. Lệnh print() dùng để in thông tin ra màn hình. Nội dung chữ (chuỗi) đặt trong dấu nháy đơn hoặc kép.",
+        "vi_du": {
+          "code": "print(\"Xin chào Python\")",
+          "giai_thich_vi": ""
+        },
+        "hoat_dong_vi": "",
+        "luyen_tap_vi": "Viết chương trình in ra tên của em và lớp của em trên hai dòng."
+      }
+    },
+    {
+      "id": "quiz_py_setup_chuan_01",
+      "lesson_id": "py-setup",
+      "course_id": "python-thcs",
+      "type": "quiz",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "py_env"
+      ],
+      "title_vi": "Kiểm tra nhanh: Làm quen Python & lệnh print()",
+      "est_minutes": 3,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "nhan_biet",
+      "payload": {
+        "questions": [
+          {
+            "idx": 0,
+            "cau_hoi": "Lệnh nào dùng để in ra màn hình trong Python?",
+            "lua_chon": [
+              "echo",
+              "print()",
+              "say()",
+              "write"
+            ],
+            "concept_tag": "nhap_xuat",
+            "distractor_tags": {}
+          },
+          {
+            "idx": 1,
+            "cau_hoi": "Chuỗi ký tự trong Python được đặt trong?",
+            "lua_chon": [
+              "dấu ngoặc ()",
+              "dấu nháy \" \" hoặc ' '",
+              "dấu ngoặc []",
+              "không cần dấu gì"
+            ],
+            "concept_tag": "nhap_xuat",
+            "distractor_tags": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "slide_py_comments_chuan_01",
+      "lesson_id": "py-comments",
+      "course_id": "python-thcs",
+      "type": "slide",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "py_format"
+      ],
+      "title_vi": "Chú thích & in nhiều thông tin",
+      "est_minutes": 20,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "nhan_biet",
+      "payload": {
+        "muc_tieu_vi": "Viết chú thích cho code và in nhiều giá trị trên một dòng.",
+        "khai_niem": [
+          "Chú thích #",
+          "print nhiều tham số",
+          "Ký tự xuống dòng \\n"
+        ],
+        "ly_thuyet_vi": "Dấu # bắt đầu một chú thích — Python bỏ qua khi chạy, dùng để ghi chú cho người đọc. print() có thể in nhiều giá trị, ngăn cách bởi dấu phẩy; \\n để xuống dòng.",
+        "vi_du": {
+          "code": "# Đây là chú thích\nprint(\"Điểm:\", 8, \"và\", 9)",
+          "giai_thich_vi": ""
+        },
+        "hoat_dong_vi": "",
+        "luyen_tap_vi": "In ra một câu giới thiệu bản thân và thêm chú thích giải thích dòng code đó."
+      }
+    },
+    {
+      "id": "quiz_py_comments_chuan_01",
+      "lesson_id": "py-comments",
+      "course_id": "python-thcs",
+      "type": "quiz",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "py_format"
+      ],
+      "title_vi": "Kiểm tra nhanh: Chú thích & in nhiều thông tin",
+      "est_minutes": 3,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "nhan_biet",
+      "payload": {
+        "questions": [
+          {
+            "idx": 0,
+            "cau_hoi": "Ký hiệu nào bắt đầu một dòng chú thích trong Python?",
+            "lua_chon": [
+              "//",
+              "#",
+              "--",
+              "/*"
+            ],
+            "distractor_tags": {}
+          },
+          {
+            "idx": 1,
+            "cau_hoi": "print(\"A\", \"B\") sẽ in ra?",
+            "lua_chon": [
+              "AB",
+              "A B",
+              "A,B",
+              "A\\nB"
+            ],
+            "distractor_tags": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "slide_py_vars_chuan_01",
+      "lesson_id": "py-vars",
+      "course_id": "python-thcs",
+      "type": "slide",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "py_io"
+      ],
+      "title_vi": "Biến, input() và output",
+      "est_minutes": 25,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "nhan_biet",
+      "payload": {
+        "muc_tieu_vi": "Tạo biến để lưu dữ liệu và nhận dữ liệu từ người dùng bằng input().",
+        "khai_niem": [
+          "Biến",
+          "Gán giá trị (=)",
+          "Hàm input()"
+        ],
+        "ly_thuyet_vi": "Biến là một cái tên để lưu giá trị. Dùng dấu = để gán. Hàm input() đọc chuỗi người dùng nhập từ bàn phím.",
+        "vi_du": {
+          "code": "ten = input(\"Nhập tên: \")\nprint(\"Chào\", ten)",
+          "giai_thich_vi": ""
+        },
+        "hoat_dong_vi": "",
+        "luyen_tap_vi": "Hỏi tuổi người dùng rồi in ra câu chào kèm tuổi."
+      }
+    },
+    {
+      "id": "quiz_py_vars_chuan_01",
+      "lesson_id": "py-vars",
+      "course_id": "python-thcs",
+      "type": "quiz",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "py_io"
+      ],
+      "title_vi": "Kiểm tra nhanh: Biến, input() và output",
+      "est_minutes": 3,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "nhan_biet",
+      "payload": {
+        "questions": [
+          {
+            "idx": 0,
+            "cau_hoi": "Ký hiệu nào dùng để gán giá trị cho biến?",
+            "lua_chon": [
+              "==",
+              "=>",
+              "=",
+              ":="
+            ],
+            "concept_tag": "nhap_xuat",
+            "distractor_tags": {}
+          },
+          {
+            "idx": 1,
+            "cau_hoi": "Hàm input() trả về kiểu gì?",
+            "lua_chon": [
+              "số nguyên",
+              "chuỗi",
+              "số thực",
+              "boolean"
+            ],
+            "concept_tag": "nhap_xuat",
+            "distractor_tags": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "slide_py_types_chuan_01",
+      "lesson_id": "py-types",
+      "course_id": "python-thcs",
+      "type": "slide",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "py_types"
+      ],
+      "title_vi": "Kiểu dữ liệu & ép kiểu",
+      "est_minutes": 30,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "thong_hieu",
+      "payload": {
+        "muc_tieu_vi": "Phân biệt số nguyên, số thực, chuỗi, boolean và chuyển đổi giữa chúng.",
+        "khai_niem": [
+          "int, float, str, bool",
+          "Hàm int(), float(), str()"
+        ],
+        "ly_thuyet_vi": "Mỗi giá trị có một kiểu: int (số nguyên), float (số thực), str (chuỗi), bool (đúng/sai). Vì input() trả về chuỗi, muốn tính toán phải ép kiểu bằng int() hoặc float().",
+        "vi_du": {
+          "code": "tuoi = int(input(\"Tuổi: \"))\nprint(\"Sang năm em\", tuoi + 1, \"tuổi\")",
+          "giai_thich_vi": ""
+        },
+        "hoat_dong_vi": "",
+        "luyen_tap_vi": "Nhập hai số rồi in ra tổng của chúng (nhớ ép kiểu)."
+      }
+    },
+    {
+      "id": "quiz_py_types_chuan_01",
+      "lesson_id": "py-types",
+      "course_id": "python-thcs",
+      "type": "quiz",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "py_types"
+      ],
+      "title_vi": "Kiểm tra nhanh: Kiểu dữ liệu & ép kiểu",
+      "est_minutes": 3,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "thong_hieu",
+      "payload": {
+        "questions": [
+          {
+            "idx": 0,
+            "cau_hoi": "Kiểu dữ liệu của 3.14 là?",
+            "lua_chon": [
+              "int",
+              "float",
+              "str",
+              "bool"
+            ],
+            "concept_tag": "kieu_du_lieu",
+            "distractor_tags": {}
+          },
+          {
+            "idx": 1,
+            "cau_hoi": "Muốn cộng số từ input() phải làm gì trước?",
+            "lua_chon": [
+              "không cần gì",
+              "ép kiểu bằng int()",
+              "dùng print()",
+              "thêm dấu +"
+            ],
+            "concept_tag": "kieu_du_lieu",
+            "distractor_tags": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "slide_py_operators_chuan_01",
+      "lesson_id": "py-operators",
+      "course_id": "python-thcs",
+      "type": "slide",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "py_operators"
+      ],
+      "title_vi": "Toán tử số học & so sánh",
+      "est_minutes": 30,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "thong_hieu",
+      "payload": {
+        "muc_tieu_vi": "Dùng các toán tử +, -, *, /, //, %, ** và các phép so sánh.",
+        "khai_niem": [
+          "Toán tử số học",
+          "Chia lấy nguyên //",
+          "Chia lấy dư %",
+          "So sánh ==, <, >"
+        ],
+        "ly_thuyet_vi": "Python có các toán tử: + - * / (chia thực), // (chia lấy phần nguyên), % (lấy dư), ** (lũy thừa). Các phép so sánh trả về True/False.",
+        "vi_du": {
+          "code": "print(17 // 5, 17 % 5)",
+          "giai_thich_vi": ""
+        },
+        "hoat_dong_vi": "",
+        "luyen_tap_vi": "Nhập một số và kiểm tra nó chẵn hay lẻ bằng phép %."
+      }
+    },
+    {
+      "id": "quiz_py_operators_chuan_01",
+      "lesson_id": "py-operators",
+      "course_id": "python-thcs",
+      "type": "quiz",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "py_operators"
+      ],
+      "title_vi": "Kiểm tra nhanh: Toán tử số học & so sánh",
+      "est_minutes": 3,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "thong_hieu",
+      "payload": {
+        "questions": [
+          {
+            "idx": 0,
+            "cau_hoi": "Phép nào lấy phần dư của phép chia?",
+            "lua_chon": [
+              "/",
+              "//",
+              "%",
+              "**"
+            ],
+            "concept_tag": "toan_tu",
+            "distractor_tags": {}
+          },
+          {
+            "idx": 1,
+            "cau_hoi": "10 % 3 bằng bao nhiêu?",
+            "lua_chon": [
+              "3",
+              "1",
+              "0",
+              "3.33"
+            ],
+            "concept_tag": "toan_tu",
+            "distractor_tags": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "slide_py_test_1_chuan_01",
+      "lesson_id": "py-test-1",
+      "course_id": "python-thcs",
+      "type": "slide",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "py_test1"
+      ],
+      "title_vi": "📝 Bài kiểm tra 1 — Nền tảng Python",
+      "est_minutes": 20,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "thong_hieu",
+      "payload": {
+        "muc_tieu_vi": "Kiểm tra kiến thức: print, biến, input, kiểu dữ liệu, toán tử. Đạt từ 50% để mở cụm tiếp theo.",
+        "khai_niem": [
+          "Tổng hợp cụm 1"
+        ],
+        "ly_thuyet_vi": "Đây là mốc kiểm tra sau 5 bài đầu. Trả lời các câu hỏi dưới đây. Đạt tối thiểu 50% để tiếp tục; chưa đạt em hãy ôn lại rồi làm lại.",
+        "hoat_dong_vi": "",
+        "luyen_tap_vi": ""
+      }
+    },
+    {
+      "id": "quiz_py_test_1_chuan_01",
+      "lesson_id": "py-test-1",
+      "course_id": "python-thcs",
+      "type": "quiz",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "py_test1"
+      ],
+      "title_vi": "Kiểm tra nhanh: 📝 Bài kiểm tra 1 — Nền tảng Python",
+      "est_minutes": 9,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "thong_hieu",
+      "payload": {
+        "questions": [
+          {
+            "idx": 0,
+            "cau_hoi": "Lệnh nào in ra màn hình?",
+            "lua_chon": [
+              "print()",
+              "echo()",
+              "log()",
+              "show()"
+            ],
+            "distractor_tags": {}
+          },
+          {
+            "idx": 1,
+            "cau_hoi": "input() trả về kiểu dữ liệu nào?",
+            "lua_chon": [
+              "int",
+              "float",
+              "chuỗi (str)",
+              "bool"
+            ],
+            "distractor_tags": {}
+          },
+          {
+            "idx": 2,
+            "cau_hoi": "Để cộng hai số nhập từ input, cần?",
+            "lua_chon": [
+              "ép kiểu int()",
+              "không cần gì",
+              "dùng //",
+              "dùng str()"
+            ],
+            "distractor_tags": {}
+          },
+          {
+            "idx": 3,
+            "cau_hoi": "20 % 6 bằng?",
+            "lua_chon": [
+              "3",
+              "2",
+              "1",
+              "0"
+            ],
+            "distractor_tags": {}
+          },
+          {
+            "idx": 4,
+            "cau_hoi": "2 ** 3 bằng?",
+            "lua_chon": [
+              "6",
+              "8",
+              "9",
+              "5"
+            ],
+            "distractor_tags": {}
+          },
+          {
+            "idx": 5,
+            "cau_hoi": "Ký hiệu # dùng để?",
+            "lua_chon": [
+              "in ra",
+              "chú thích",
+              "chia lấy dư",
+              "gán biến"
+            ],
+            "distractor_tags": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "slide_py_cond_chuan_01",
+      "lesson_id": "py-cond",
+      "course_id": "python-thcs",
+      "type": "slide",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "py_cond"
+      ],
+      "title_vi": "Rẽ nhánh: if / elif / else",
+      "est_minutes": 35,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "thong_hieu",
+      "payload": {
+        "muc_tieu_vi": "Cho chương trình ra quyết định dựa trên điều kiện.",
+        "khai_niem": [
+          "if",
+          "elif",
+          "else",
+          "Thụt lề (indent)"
+        ],
+        "ly_thuyet_vi": "Câu lệnh if chạy khối lệnh khi điều kiện đúng. elif kiểm tra điều kiện khác, else chạy khi mọi điều kiện đều sai. Khối lệnh con phải thụt lề.",
+        "vi_du": {
+          "code": "diem = int(input(\"Điểm: \"))\nif diem >= 5:\n    print(\"Đạt\")\nelse:\n    print(\"Chưa đạt\")",
+          "giai_thich_vi": ""
+        },
+        "hoat_dong_vi": "",
+        "luyen_tap_vi": "Nhập một số, in ra \"Dương\", \"Âm\" hoặc \"Bằng 0\"."
+      }
+    },
+    {
+      "id": "quiz_py_cond_chuan_01",
+      "lesson_id": "py-cond",
+      "course_id": "python-thcs",
+      "type": "quiz",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "py_cond"
+      ],
+      "title_vi": "Kiểm tra nhanh: Rẽ nhánh: if / elif / else",
+      "est_minutes": 3,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "thong_hieu",
+      "payload": {
+        "questions": [
+          {
+            "idx": 0,
+            "cau_hoi": "Từ khóa nào kiểm tra thêm một điều kiện khác sau if?",
+            "lua_chon": [
+              "elseif",
+              "elif",
+              "else if",
+              "orif"
+            ],
+            "concept_tag": "dieu_kien",
+            "distractor_tags": {}
+          },
+          {
+            "idx": 1,
+            "cau_hoi": "Khối lệnh bên trong if phải được?",
+            "lua_chon": [
+              "viết hoa",
+              "thụt lề",
+              "đặt trong {}",
+              "kết thúc bằng ;"
+            ],
+            "concept_tag": "dieu_kien",
+            "distractor_tags": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "slide_py_cond_practice_chuan_01",
+      "lesson_id": "py-cond-practice",
+      "course_id": "python-thcs",
+      "type": "slide",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "py_cond"
+      ],
+      "title_vi": "Luyện thêm: nếu — thì trong đời sống",
+      "est_minutes": 20,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "nhan_biet",
+      "payload": {
+        "muc_tieu_vi": "Củng cố tư duy điều kiện bằng ví dụ quen thuộc trước khi lập trình.",
+        "khai_niem": [
+          "Điều kiện đúng/sai",
+          "Tách điều kiện và hành động"
+        ],
+        "ly_thuyet_vi": "Mỗi câu \"nếu ... thì ...\" có một điều kiện và một hành động. Nhận ra được hai phần này giúp viết if dễ hơn.",
+        "vi_du": {
+          "code": "if troi_mua:\n    mang_o = True",
+          "giai_thich_vi": ""
+        },
+        "hoat_dong_vi": "",
+        "luyen_tap_vi": "Viết 3 câu \"nếu-thì\" trong đời sống rồi chỉ ra điều kiện và hành động."
+      }
+    },
+    {
+      "id": "quiz_py_cond_practice_chuan_01",
+      "lesson_id": "py-cond-practice",
+      "course_id": "python-thcs",
+      "type": "quiz",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "py_cond"
+      ],
+      "title_vi": "Kiểm tra nhanh: Luyện thêm: nếu — thì trong đời sống",
+      "est_minutes": 3,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "nhan_biet",
+      "payload": {
+        "questions": [
+          {
+            "idx": 0,
+            "cau_hoi": "Trong \"nếu đói thì ăn\", đâu là điều kiện?",
+            "lua_chon": [
+              "ăn",
+              "đói",
+              "nếu",
+              "thì"
+            ],
+            "concept_tag": "dieu_kien",
+            "distractor_tags": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "slide_py_logic_chuan_01",
+      "lesson_id": "py-logic",
+      "course_id": "python-thcs",
+      "type": "slide",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "py_logic"
+      ],
+      "title_vi": "Toán tử logic: and, or, not",
+      "est_minutes": 30,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "van_dung",
+      "payload": {
+        "muc_tieu_vi": "Kết hợp nhiều điều kiện trong một câu if.",
+        "khai_niem": [
+          "and",
+          "or",
+          "not",
+          "Điều kiện ghép"
+        ],
+        "ly_thuyet_vi": "and đúng khi CẢ HAI điều kiện đúng; or đúng khi CÓ ÍT NHẤT một điều kiện đúng; not đảo ngược đúng/sai. Dùng để ghép nhiều điều kiện.",
+        "vi_du": {
+          "code": "diem = 8\nif diem >= 5 and diem <= 10:\n    print(\"Điểm hợp lệ & đạt\")",
+          "giai_thich_vi": ""
+        },
+        "hoat_dong_vi": "",
+        "luyen_tap_vi": "Nhập tuổi, in \"Được xem phim\" nếu tuổi >= 13 and tuổi <= 17."
+      }
+    },
+    {
+      "id": "quiz_py_logic_chuan_01",
+      "lesson_id": "py-logic",
+      "course_id": "python-thcs",
+      "type": "quiz",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "py_logic"
+      ],
+      "title_vi": "Kiểm tra nhanh: Toán tử logic: and, or, not",
+      "est_minutes": 3,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "van_dung",
+      "payload": {
+        "questions": [
+          {
+            "idx": 0,
+            "cau_hoi": "a and b đúng khi nào?",
+            "lua_chon": [
+              "một trong hai đúng",
+              "cả hai đúng",
+              "cả hai sai",
+              "luôn đúng"
+            ],
+            "distractor_tags": {}
+          },
+          {
+            "idx": 1,
+            "cau_hoi": "not True cho kết quả?",
+            "lua_chon": [
+              "True",
+              "False",
+              "None",
+              "lỗi"
+            ],
+            "distractor_tags": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "slide_py_loop_for_chuan_01",
+      "lesson_id": "py-loop-for",
+      "course_id": "python-thcs",
+      "type": "slide",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "py_loop_for"
+      ],
+      "title_vi": "Vòng lặp for & range()",
+      "est_minutes": 35,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "van_dung",
+      "payload": {
+        "muc_tieu_vi": "Lặp một hành động số lần xác định bằng for và range().",
+        "khai_niem": [
+          "for",
+          "range(n)",
+          "Biến đếm"
+        ],
+        "ly_thuyet_vi": "Vòng lặp for chạy qua từng phần tử. range(n) tạo dãy 0..n-1, thường dùng để lặp n lần.",
+        "vi_du": {
+          "code": "for i in range(5):\n    print(\"Xin chào\", i)",
+          "giai_thich_vi": ""
+        },
+        "hoat_dong_vi": "",
+        "luyen_tap_vi": "In bảng cửu chương 5 (từ 5x1 đến 5x10) bằng vòng for."
+      }
+    },
+    {
+      "id": "quiz_py_loop_for_chuan_01",
+      "lesson_id": "py-loop-for",
+      "course_id": "python-thcs",
+      "type": "quiz",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "py_loop_for"
+      ],
+      "title_vi": "Kiểm tra nhanh: Vòng lặp for & range()",
+      "est_minutes": 3,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "van_dung",
+      "payload": {
+        "questions": [
+          {
+            "idx": 0,
+            "cau_hoi": "range(3) tạo ra các số nào?",
+            "lua_chon": [
+              "1,2,3",
+              "0,1,2",
+              "0,1,2,3",
+              "1,2"
+            ],
+            "concept_tag": "vong_lap",
+            "distractor_tags": {}
+          },
+          {
+            "idx": 1,
+            "cau_hoi": "Vòng for thường dùng khi?",
+            "lua_chon": [
+              "số lần lặp đã biết",
+              "không biết số lần",
+              "chỉ khi có điều kiện",
+              "không bao giờ"
+            ],
+            "concept_tag": "vong_lap",
+            "distractor_tags": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "slide_py_loop_practice_chuan_01",
+      "lesson_id": "py-loop-practice",
+      "course_id": "python-thcs",
+      "type": "slide",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "py_loop_for"
+      ],
+      "title_vi": "Luyện thêm: hiểu vòng lặp qua ví dụ nhỏ",
+      "est_minutes": 20,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "thong_hieu",
+      "payload": {
+        "muc_tieu_vi": "Củng cố ý nghĩa của lặp: tránh chép đi chép lại một lệnh.",
+        "khai_niem": [
+          "Đếm số lần lặp",
+          "So sánh có lặp vs không lặp"
+        ],
+        "ly_thuyet_vi": "Thay vì viết print 5 lần, dùng một vòng lặp lặp 5 lần. Vòng lặp giúp chương trình ngắn và dễ sửa.",
+        "vi_du": {
+          "code": "for i in range(3):\n    print(\"*\")",
+          "giai_thich_vi": ""
+        },
+        "hoat_dong_vi": "",
+        "luyen_tap_vi": "Dùng for in ra dấu * đúng 4 lần, rồi thử đổi thành 6 lần."
+      }
+    },
+    {
+      "id": "quiz_py_loop_practice_chuan_01",
+      "lesson_id": "py-loop-practice",
+      "course_id": "python-thcs",
+      "type": "quiz",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "py_loop_for"
+      ],
+      "title_vi": "Kiểm tra nhanh: Luyện thêm: hiểu vòng lặp qua ví dụ nhỏ",
+      "est_minutes": 3,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "thong_hieu",
+      "payload": {
+        "questions": [
+          {
+            "idx": 0,
+            "cau_hoi": "Vòng lặp giúp ích chính điều gì?",
+            "lua_chon": [
+              "làm chậm máy",
+              "tránh viết lại nhiều lần",
+              "đổi màu",
+              "thêm âm thanh"
+            ],
+            "concept_tag": "vong_lap",
+            "distractor_tags": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "slide_py_loop_while_chuan_01",
+      "lesson_id": "py-loop-while",
+      "course_id": "python-thcs",
+      "type": "slide",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "py_loop_while"
+      ],
+      "title_vi": "Vòng lặp while",
+      "est_minutes": 35,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "van_dung",
+      "payload": {
+        "muc_tieu_vi": "Lặp khi chưa biết trước số lần, dựa vào điều kiện.",
+        "khai_niem": [
+          "while",
+          "Điều kiện dừng",
+          "Tránh lặp vô hạn"
+        ],
+        "ly_thuyet_vi": "Vòng while lặp chừng nào điều kiện còn đúng. Phải thay đổi biến điều kiện trong vòng lặp, nếu không sẽ lặp vô hạn.",
+        "vi_du": {
+          "code": "n = 1\nwhile n <= 3:\n    print(n)\n    n = n + 1",
+          "giai_thich_vi": ""
+        },
+        "hoat_dong_vi": "",
+        "luyen_tap_vi": "Yêu cầu người dùng đoán số bí mật cho tới khi đoán đúng."
+      }
+    },
+    {
+      "id": "quiz_py_loop_while_chuan_01",
+      "lesson_id": "py-loop-while",
+      "course_id": "python-thcs",
+      "type": "quiz",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "py_loop_while"
+      ],
+      "title_vi": "Kiểm tra nhanh: Vòng lặp while",
+      "est_minutes": 3,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "van_dung",
+      "payload": {
+        "questions": [
+          {
+            "idx": 0,
+            "cau_hoi": "while lặp khi nào?",
+            "lua_chon": [
+              "điều kiện còn đúng",
+              "điều kiện sai",
+              "đúng 1 lần",
+              "không bao giờ"
+            ],
+            "concept_tag": "vong_lap",
+            "distractor_tags": {}
+          },
+          {
+            "idx": 1,
+            "cau_hoi": "Nguy cơ hay gặp với while là?",
+            "lua_chon": [
+              "lặp vô hạn",
+              "in sai màu",
+              "thiếu bộ nhớ chuỗi",
+              "không chạy được"
+            ],
+            "concept_tag": "vong_lap",
+            "distractor_tags": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "slide_py_loop_control_chuan_01",
+      "lesson_id": "py-loop-control",
+      "course_id": "python-thcs",
+      "type": "slide",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "py_loop_control"
+      ],
+      "title_vi": "Điều khiển vòng lặp: break & continue",
+      "est_minutes": 30,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "van_dung",
+      "payload": {
+        "muc_tieu_vi": "Dừng sớm hoặc bỏ qua một vòng lặp khi cần.",
+        "khai_niem": [
+          "break (dừng hẳn)",
+          "continue (bỏ lượt)",
+          "Vòng lặp có điều kiện"
+        ],
+        "ly_thuyet_vi": "break thoát khỏi vòng lặp ngay lập tức. continue bỏ qua phần còn lại của lượt hiện tại và chuyển sang lượt kế tiếp.",
+        "vi_du": {
+          "code": "for i in range(10):\n    if i == 5:\n        break\n    print(i)",
+          "giai_thich_vi": ""
+        },
+        "hoat_dong_vi": "",
+        "luyen_tap_vi": "Duyệt các số 1..20, dùng continue để chỉ in các số chẵn."
+      }
+    },
+    {
+      "id": "quiz_py_loop_control_chuan_01",
+      "lesson_id": "py-loop-control",
+      "course_id": "python-thcs",
+      "type": "quiz",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "py_loop_control"
+      ],
+      "title_vi": "Kiểm tra nhanh: Điều khiển vòng lặp: break & continue",
+      "est_minutes": 3,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "van_dung",
+      "payload": {
+        "questions": [
+          {
+            "idx": 0,
+            "cau_hoi": "Lệnh nào thoát khỏi vòng lặp ngay?",
+            "lua_chon": [
+              "stop",
+              "break",
+              "exit",
+              "return"
+            ],
+            "distractor_tags": {}
+          },
+          {
+            "idx": 1,
+            "cau_hoi": "continue có tác dụng gì?",
+            "lua_chon": [
+              "dừng hẳn vòng lặp",
+              "bỏ qua lượt hiện tại",
+              "lặp lại từ đầu chương trình",
+              "thoát chương trình"
+            ],
+            "distractor_tags": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "slide_py_test_2_chuan_01",
+      "lesson_id": "py-test-2",
+      "course_id": "python-thcs",
+      "type": "slide",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "py_test2"
+      ],
+      "title_vi": "📝 Bài kiểm tra 2 — Rẽ nhánh & Vòng lặp",
+      "est_minutes": 20,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "van_dung",
+      "payload": {
+        "muc_tieu_vi": "Kiểm tra: if/elif/else, and/or/not, for, while, break/continue. Đạt 50% để tiếp tục.",
+        "khai_niem": [
+          "Tổng hợp cụm 2"
+        ],
+        "ly_thuyet_vi": "Mốc kiểm tra sau cụm rẽ nhánh và vòng lặp. Đạt tối thiểu 50% để mở cụm Hàm & Dữ liệu.",
+        "hoat_dong_vi": "",
+        "luyen_tap_vi": ""
+      }
+    },
+    {
+      "id": "quiz_py_test_2_chuan_01",
+      "lesson_id": "py-test-2",
+      "course_id": "python-thcs",
+      "type": "quiz",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "py_test2"
+      ],
+      "title_vi": "Kiểm tra nhanh: 📝 Bài kiểm tra 2 — Rẽ nhánh & Vòng lặp",
+      "est_minutes": 9,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "van_dung",
+      "payload": {
+        "questions": [
+          {
+            "idx": 0,
+            "cau_hoi": "Từ khóa kiểm tra điều kiện khác sau if?",
+            "lua_chon": [
+              "elif",
+              "elseif",
+              "when",
+              "orif"
+            ],
+            "distractor_tags": {}
+          },
+          {
+            "idx": 1,
+            "cau_hoi": "(5 > 3) and (2 > 4) cho kết quả?",
+            "lua_chon": [
+              "True",
+              "False",
+              "lỗi",
+              "None"
+            ],
+            "distractor_tags": {}
+          },
+          {
+            "idx": 2,
+            "cau_hoi": "range(2, 6) tạo dãy?",
+            "lua_chon": [
+              "2,3,4,5",
+              "2,3,4,5,6",
+              "0,1,..5",
+              "2..6"
+            ],
+            "distractor_tags": {}
+          },
+          {
+            "idx": 3,
+            "cau_hoi": "Vòng lặp nào hợp khi CHƯA biết số lần?",
+            "lua_chon": [
+              "for",
+              "while",
+              "range",
+              "break"
+            ],
+            "distractor_tags": {}
+          },
+          {
+            "idx": 4,
+            "cau_hoi": "break trong vòng lặp sẽ?",
+            "lua_chon": [
+              "bỏ lượt hiện tại",
+              "thoát vòng lặp",
+              "lặp lại",
+              "in ra"
+            ],
+            "distractor_tags": {}
+          },
+          {
+            "idx": 5,
+            "cau_hoi": "Lỗi hay gặp với while là?",
+            "lua_chon": [
+              "lặp vô hạn",
+              "sai màu",
+              "thiếu dấu ;",
+              "không có"
+            ],
+            "distractor_tags": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "slide_py_func_chuan_01",
+      "lesson_id": "py-func",
+      "course_id": "python-thcs",
+      "type": "slide",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "py_func"
+      ],
+      "title_vi": "Hàm: def, tham số & return",
+      "est_minutes": 40,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "van_dung",
+      "payload": {
+        "muc_tieu_vi": "Đóng gói một đoạn xử lý thành hàm dùng lại được.",
+        "khai_niem": [
+          "def",
+          "Tham số",
+          "return"
+        ],
+        "ly_thuyet_vi": "Hàm là một khối lệnh có tên, nhận tham số và có thể trả về kết quả bằng return. Hàm giúp chia nhỏ chương trình và tái sử dụng.",
+        "vi_du": {
+          "code": "def dien_tich(a, b):\n    return a * b\nprint(dien_tich(3, 4))",
+          "giai_thich_vi": ""
+        },
+        "hoat_dong_vi": "",
+        "luyen_tap_vi": "Viết hàm kiem_tra_chan(n) trả về True nếu n chẵn."
+      }
+    },
+    {
+      "id": "quiz_py_func_chuan_01",
+      "lesson_id": "py-func",
+      "course_id": "python-thcs",
+      "type": "quiz",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "py_func"
+      ],
+      "title_vi": "Kiểm tra nhanh: Hàm: def, tham số & return",
+      "est_minutes": 3,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "van_dung",
+      "payload": {
+        "questions": [
+          {
+            "idx": 0,
+            "cau_hoi": "Từ khóa nào định nghĩa hàm?",
+            "lua_chon": [
+              "func",
+              "def",
+              "function",
+              "define"
+            ],
+            "concept_tag": "ham",
+            "distractor_tags": {}
+          },
+          {
+            "idx": 1,
+            "cau_hoi": "return dùng để?",
+            "lua_chon": [
+              "in ra màn hình",
+              "trả về kết quả của hàm",
+              "lặp lại",
+              "dừng chương trình"
+            ],
+            "concept_tag": "ham",
+            "distractor_tags": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "slide_py_func_adv_chuan_01",
+      "lesson_id": "py-func-adv",
+      "course_id": "python-thcs",
+      "type": "slide",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "py_func_adv"
+      ],
+      "title_vi": "Hàm nâng cao: giá trị mặc định & biến cục bộ",
+      "est_minutes": 35,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "van_dung",
+      "payload": {
+        "muc_tieu_vi": "Dùng tham số mặc định và hiểu phạm vi biến trong hàm.",
+        "khai_niem": [
+          "Tham số mặc định",
+          "Biến cục bộ vs toàn cục",
+          "Nhiều tham số"
+        ],
+        "ly_thuyet_vi": "Tham số có thể có giá trị mặc định (dùng khi không truyền). Biến tạo trong hàm là biến cục bộ, chỉ tồn tại trong hàm đó.",
+        "vi_du": {
+          "code": "def chao(ten, loi=\"Xin chào\"):\n    return loi + \" \" + ten\nprint(chao(\"Lan\"))",
+          "giai_thich_vi": ""
+        },
+        "hoat_dong_vi": "",
+        "luyen_tap_vi": "Viết hàm tinh_tien(gia, giam=0) trả về giá sau khi giảm giá (%)."
+      }
+    },
+    {
+      "id": "quiz_py_func_adv_chuan_01",
+      "lesson_id": "py-func-adv",
+      "course_id": "python-thcs",
+      "type": "quiz",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "py_func_adv"
+      ],
+      "title_vi": "Kiểm tra nhanh: Hàm nâng cao: giá trị mặc định & biến cục bộ",
+      "est_minutes": 3,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "van_dung",
+      "payload": {
+        "questions": [
+          {
+            "idx": 0,
+            "cau_hoi": "Tham số mặc định được dùng khi?",
+            "lua_chon": [
+              "luôn luôn",
+              "khi không truyền giá trị",
+              "không bao giờ",
+              "khi có lỗi"
+            ],
+            "distractor_tags": {}
+          },
+          {
+            "idx": 1,
+            "cau_hoi": "Biến tạo bên trong hàm là?",
+            "lua_chon": [
+              "toàn cục",
+              "cục bộ",
+              "hằng số",
+              "công khai"
+            ],
+            "distractor_tags": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "slide_py_list_chuan_01",
+      "lesson_id": "py-list",
+      "course_id": "python-thcs",
+      "type": "slide",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "py_list"
+      ],
+      "title_vi": "Danh sách (list)",
+      "est_minutes": 40,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "van_dung",
+      "payload": {
+        "muc_tieu_vi": "Lưu nhiều giá trị trong một danh sách và duyệt qua chúng.",
+        "khai_niem": [
+          "[] tạo list",
+          "Chỉ số (index)",
+          "append()",
+          "Duyệt bằng for"
+        ],
+        "ly_thuyet_vi": "Danh sách lưu nhiều giá trị theo thứ tự, truy cập bằng chỉ số bắt đầu từ 0. append() thêm phần tử vào cuối.",
+        "vi_du": {
+          "code": "diem = [7, 8, 9]\ndiem.append(10)\nprint(diem[0], len(diem))",
+          "giai_thich_vi": ""
+        },
+        "hoat_dong_vi": "",
+        "luyen_tap_vi": "Nhập 5 số vào một danh sách rồi in ra số lớn nhất."
+      }
+    },
+    {
+      "id": "quiz_py_list_chuan_01",
+      "lesson_id": "py-list",
+      "course_id": "python-thcs",
+      "type": "quiz",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "py_list"
+      ],
+      "title_vi": "Kiểm tra nhanh: Danh sách (list)",
+      "est_minutes": 3,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "van_dung",
+      "payload": {
+        "questions": [
+          {
+            "idx": 0,
+            "cau_hoi": "Phần tử đầu tiên của list có chỉ số?",
+            "lua_chon": [
+              "1",
+              "0",
+              "-1",
+              "đầu"
+            ],
+            "concept_tag": "danh_sach",
+            "distractor_tags": {}
+          },
+          {
+            "idx": 1,
+            "cau_hoi": "Phương thức nào thêm phần tử vào cuối list?",
+            "lua_chon": [
+              "add()",
+              "push()",
+              "append()",
+              "insert()"
+            ],
+            "concept_tag": "danh_sach",
+            "distractor_tags": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "slide_py_list_adv_chuan_01",
+      "lesson_id": "py-list-adv",
+      "course_id": "python-thcs",
+      "type": "slide",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "py_list_adv"
+      ],
+      "title_vi": "Danh sách nâng cao: cắt, sắp xếp, tổng hợp",
+      "est_minutes": 35,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "van_dung_cao",
+      "payload": {
+        "muc_tieu_vi": "Cắt lát danh sách, sắp xếp và tính toán trên danh sách.",
+        "khai_niem": [
+          "Cắt lát [a:b]",
+          "sort()",
+          "sum(), max(), min()"
+        ],
+        "ly_thuyet_vi": "Có thể lấy một đoạn của danh sách bằng [a:b], sắp xếp bằng sort(), và tính nhanh bằng sum(), max(), min(), len().",
+        "vi_du": {
+          "code": "a = [5, 2, 9, 1]\na.sort()\nprint(a, sum(a), max(a))",
+          "giai_thich_vi": ""
+        },
+        "hoat_dong_vi": "",
+        "luyen_tap_vi": "Nhập điểm của 5 bạn, in ra điểm cao nhất, thấp nhất và trung bình."
+      }
+    },
+    {
+      "id": "quiz_py_list_adv_chuan_01",
+      "lesson_id": "py-list-adv",
+      "course_id": "python-thcs",
+      "type": "quiz",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "py_list_adv"
+      ],
+      "title_vi": "Kiểm tra nhanh: Danh sách nâng cao: cắt, sắp xếp, tổng hợp",
+      "est_minutes": 3,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "van_dung_cao",
+      "payload": {
+        "questions": [
+          {
+            "idx": 0,
+            "cau_hoi": "a[1:3] lấy các phần tử ở chỉ số?",
+            "lua_chon": [
+              "1 và 2",
+              "1,2,3",
+              "0,1,2",
+              "2,3"
+            ],
+            "distractor_tags": {}
+          },
+          {
+            "idx": 1,
+            "cau_hoi": "Hàm nào tính tổng danh sách số?",
+            "lua_chon": [
+              "total()",
+              "sum()",
+              "add()",
+              "plus()"
+            ],
+            "distractor_tags": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "slide_py_string_chuan_01",
+      "lesson_id": "py-string",
+      "course_id": "python-thcs",
+      "type": "slide",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "py_string"
+      ],
+      "title_vi": "Chuỗi ký tự (string)",
+      "est_minutes": 35,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "van_dung",
+      "payload": {
+        "muc_tieu_vi": "Xử lý chuỗi: nối, cắt, đổi hoa/thường, đếm ký tự.",
+        "khai_niem": [
+          "len()",
+          "upper()/lower()",
+          "Cắt chuỗi [a:b]",
+          "Nối chuỗi +"
+        ],
+        "ly_thuyet_vi": "Chuỗi là dãy ký tự. Có thể lấy độ dài bằng len(), đổi hoa/thường bằng upper()/lower(), cắt bằng [bắt_đầu:kết_thúc].",
+        "vi_du": {
+          "code": "s = \"Python\"\nprint(s.upper(), s[0:3])",
+          "giai_thich_vi": ""
+        },
+        "hoat_dong_vi": "",
+        "luyen_tap_vi": "Nhập một từ, in ra từ đó viết ngược (dùng s[::-1])."
+      }
+    },
+    {
+      "id": "quiz_py_string_chuan_01",
+      "lesson_id": "py-string",
+      "course_id": "python-thcs",
+      "type": "quiz",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "py_string"
+      ],
+      "title_vi": "Kiểm tra nhanh: Chuỗi ký tự (string)",
+      "est_minutes": 3,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "van_dung",
+      "payload": {
+        "questions": [
+          {
+            "idx": 0,
+            "cau_hoi": "len(\"STEM\") trả về?",
+            "lua_chon": [
+              "3",
+              "4",
+              "5",
+              "STEM"
+            ],
+            "concept_tag": "chuoi_ky_tu",
+            "distractor_tags": {}
+          },
+          {
+            "idx": 1,
+            "cau_hoi": "\"abc\".upper() cho kết quả?",
+            "lua_chon": [
+              "abc",
+              "ABC",
+              "Abc",
+              "lỗi"
+            ],
+            "concept_tag": "chuoi_ky_tu",
+            "distractor_tags": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "slide_py_test_3_chuan_01",
+      "lesson_id": "py-test-3",
+      "course_id": "python-thcs",
+      "type": "slide",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "py_test3"
+      ],
+      "title_vi": "📝 Bài kiểm tra 3 — Hàm & Dữ liệu",
+      "est_minutes": 20,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "van_dung",
+      "payload": {
+        "muc_tieu_vi": "Kiểm tra: hàm, tham số mặc định, danh sách, chuỗi. Đạt 50% để tiếp tục.",
+        "khai_niem": [
+          "Tổng hợp cụm 3"
+        ],
+        "ly_thuyet_vi": "Mốc kiểm tra sau cụm Hàm & Dữ liệu. Đạt tối thiểu 50% để mở cụm Tổng hợp.",
+        "hoat_dong_vi": "",
+        "luyen_tap_vi": ""
+      }
+    },
+    {
+      "id": "quiz_py_test_3_chuan_01",
+      "lesson_id": "py-test-3",
+      "course_id": "python-thcs",
+      "type": "quiz",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "py_test3"
+      ],
+      "title_vi": "Kiểm tra nhanh: 📝 Bài kiểm tra 3 — Hàm & Dữ liệu",
+      "est_minutes": 9,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "van_dung",
+      "payload": {
+        "questions": [
+          {
+            "idx": 0,
+            "cau_hoi": "Từ khóa định nghĩa hàm?",
+            "lua_chon": [
+              "def",
+              "func",
+              "fn",
+              "lambda"
+            ],
+            "distractor_tags": {}
+          },
+          {
+            "idx": 1,
+            "cau_hoi": "return trong hàm để?",
+            "lua_chon": [
+              "in ra",
+              "trả kết quả",
+              "lặp",
+              "dừng máy"
+            ],
+            "distractor_tags": {}
+          },
+          {
+            "idx": 2,
+            "cau_hoi": "Chỉ số phần tử đầu list là?",
+            "lua_chon": [
+              "1",
+              "0",
+              "-1",
+              "A"
+            ],
+            "distractor_tags": {}
+          },
+          {
+            "idx": 3,
+            "cau_hoi": "append() làm gì?",
+            "lua_chon": [
+              "xóa phần tử",
+              "thêm vào cuối",
+              "sắp xếp",
+              "đảo ngược"
+            ],
+            "distractor_tags": {}
+          },
+          {
+            "idx": 4,
+            "cau_hoi": "\"abc\"[::-1] cho?",
+            "lua_chon": [
+              "abc",
+              "cba",
+              "ABC",
+              "a"
+            ],
+            "distractor_tags": {}
+          },
+          {
+            "idx": 5,
+            "cau_hoi": "sum([1,2,3]) bằng?",
+            "lua_chon": [
+              "6",
+              "123",
+              "3",
+              "lỗi"
+            ],
+            "distractor_tags": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "slide_py_dict_chuan_01",
+      "lesson_id": "py-dict",
+      "course_id": "python-thcs",
+      "type": "slide",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "py_dict"
+      ],
+      "title_vi": "Từ điển (dict): cặp khóa – giá trị",
+      "est_minutes": 35,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "van_dung_cao",
+      "payload": {
+        "muc_tieu_vi": "Lưu dữ liệu theo cặp khóa–giá trị và tra cứu nhanh.",
+        "khai_niem": [
+          "{} tạo dict",
+          "Truy cập bằng khóa",
+          "Thêm/sửa giá trị",
+          "Duyệt dict"
+        ],
+        "ly_thuyet_vi": "Từ điển lưu dữ liệu dạng khóa: giá trị, ví dụ điểm của từng môn. Truy cập bằng khóa thay vì chỉ số. Rất hợp để lưu hồ sơ, cấu hình.",
+        "vi_du": {
+          "code": "diem = {\"Toan\": 9, \"Van\": 8}\nprint(diem[\"Toan\"])\ndiem[\"Ly\"] = 7",
+          "giai_thich_vi": ""
+        },
+        "hoat_dong_vi": "",
+        "luyen_tap_vi": "Tạo dict lưu tên và tuổi của 3 bạn, rồi in tuổi của một bạn."
+      }
+    },
+    {
+      "id": "quiz_py_dict_chuan_01",
+      "lesson_id": "py-dict",
+      "course_id": "python-thcs",
+      "type": "quiz",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "py_dict"
+      ],
+      "title_vi": "Kiểm tra nhanh: Từ điển (dict): cặp khóa – giá trị",
+      "est_minutes": 3,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "van_dung_cao",
+      "payload": {
+        "questions": [
+          {
+            "idx": 0,
+            "cau_hoi": "Từ điển truy cập giá trị bằng?",
+            "lua_chon": [
+              "chỉ số 0,1,2",
+              "khóa",
+              "màu",
+              "độ dài"
+            ],
+            "distractor_tags": {}
+          },
+          {
+            "idx": 1,
+            "cau_hoi": "Ký hiệu nào tạo một từ điển?",
+            "lua_chon": [
+              "[]",
+              "()",
+              "{}",
+              "<>"
+            ],
+            "distractor_tags": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "slide_py_module_chuan_01",
+      "lesson_id": "py-module",
+      "course_id": "python-thcs",
+      "type": "slide",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "py_module"
+      ],
+      "title_vi": "Thư viện & mô-đun: random, math",
+      "est_minutes": 30,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "van_dung",
+      "payload": {
+        "muc_tieu_vi": "Dùng thư viện có sẵn để mở rộng khả năng chương trình.",
+        "khai_niem": [
+          "import",
+          "random.randint()",
+          "math.sqrt()"
+        ],
+        "ly_thuyet_vi": "Python có nhiều thư viện dựng sẵn. Dùng import để nạp. random tạo số ngẫu nhiên, math cung cấp hàm toán học như căn bậc hai.",
+        "vi_du": {
+          "code": "import random\nprint(random.randint(1, 6))",
+          "giai_thich_vi": ""
+        },
+        "hoat_dong_vi": "",
+        "luyen_tap_vi": "Viết chương trình tung xúc xắc: in ra một số ngẫu nhiên 1–6."
+      }
+    },
+    {
+      "id": "quiz_py_module_chuan_01",
+      "lesson_id": "py-module",
+      "course_id": "python-thcs",
+      "type": "quiz",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "py_module"
+      ],
+      "title_vi": "Kiểm tra nhanh: Thư viện & mô-đun: random, math",
+      "est_minutes": 3,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "van_dung",
+      "payload": {
+        "questions": [
+          {
+            "idx": 0,
+            "cau_hoi": "Lệnh nào nạp một thư viện?",
+            "lua_chon": [
+              "include",
+              "import",
+              "use",
+              "require"
+            ],
+            "distractor_tags": {}
+          },
+          {
+            "idx": 1,
+            "cau_hoi": "random.randint(1, 6) trả về?",
+            "lua_chon": [
+              "luôn là 6",
+              "số ngẫu nhiên 1..6",
+              "chuỗi",
+              "lỗi"
+            ],
+            "distractor_tags": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "slide_py_error_chuan_01",
+      "lesson_id": "py-error",
+      "course_id": "python-thcs",
+      "type": "slide",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "py_error"
+      ],
+      "title_vi": "Gỡ lỗi & xử lý ngoại lệ (try/except)",
+      "est_minutes": 30,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "van_dung_cao",
+      "payload": {
+        "muc_tieu_vi": "Đọc thông báo lỗi và xử lý lỗi để chương trình không \"chết\".",
+        "khai_niem": [
+          "Lỗi cú pháp vs lỗi chạy",
+          "try / except",
+          "Kiểm tra dữ liệu nhập"
+        ],
+        "ly_thuyet_vi": "Lỗi cú pháp là viết sai; lỗi chạy xảy ra khi chương trình đang chạy (vd chia cho 0, nhập chữ khi cần số). Dùng try/except để bắt lỗi và xử lý êm.",
+        "vi_du": {
+          "code": "try:\n    n = int(input(\"Số: \"))\n    print(10 / n)\nexcept:\n    print(\"Dữ liệu không hợp lệ\")",
+          "giai_thich_vi": ""
+        },
+        "hoat_dong_vi": "",
+        "luyen_tap_vi": "Nhập hai số và chia, dùng try/except để báo lỗi khi chia cho 0."
+      }
+    },
+    {
+      "id": "quiz_py_error_chuan_01",
+      "lesson_id": "py-error",
+      "course_id": "python-thcs",
+      "type": "quiz",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "py_error"
+      ],
+      "title_vi": "Kiểm tra nhanh: Gỡ lỗi & xử lý ngoại lệ (try/except)",
+      "est_minutes": 3,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "van_dung_cao",
+      "payload": {
+        "questions": [
+          {
+            "idx": 0,
+            "cau_hoi": "try/except dùng để?",
+            "lua_chon": [
+              "tăng tốc",
+              "bắt và xử lý lỗi",
+              "in màu",
+              "tạo hàm"
+            ],
+            "distractor_tags": {}
+          },
+          {
+            "idx": 1,
+            "cau_hoi": "Chia 10 / 0 gây ra?",
+            "lua_chon": [
+              "bằng 0",
+              "lỗi chạy",
+              "bằng 10",
+              "True"
+            ],
+            "distractor_tags": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "slide_py_test_4_chuan_01",
+      "lesson_id": "py-test-4",
+      "course_id": "python-thcs",
+      "type": "slide",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "py_test4"
+      ],
+      "title_vi": "📝 Bài kiểm tra 4 — Tổng hợp cuối khóa",
+      "est_minutes": 25,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "van_dung_cao",
+      "payload": {
+        "muc_tieu_vi": "Kiểm tra tổng hợp: dict, thư viện, xử lý lỗi và toàn bộ kiến thức. Đạt 50% để mở dự án.",
+        "khai_niem": [
+          "Tổng hợp toàn khóa"
+        ],
+        "ly_thuyet_vi": "Bài kiểm tra tổng hợp cuối khóa. Đạt tối thiểu 50% để mở khóa Dự án tổng hợp.",
+        "hoat_dong_vi": "",
+        "luyen_tap_vi": ""
+      }
+    },
+    {
+      "id": "quiz_py_test_4_chuan_01",
+      "lesson_id": "py-test-4",
+      "course_id": "python-thcs",
+      "type": "quiz",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "py_test4"
+      ],
+      "title_vi": "Kiểm tra nhanh: 📝 Bài kiểm tra 4 — Tổng hợp cuối khóa",
+      "est_minutes": 9,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "van_dung_cao",
+      "payload": {
+        "questions": [
+          {
+            "idx": 0,
+            "cau_hoi": "dict truy cập giá trị bằng?",
+            "lua_chon": [
+              "chỉ số",
+              "khóa",
+              "màu",
+              "độ dài"
+            ],
+            "distractor_tags": {}
+          },
+          {
+            "idx": 1,
+            "cau_hoi": "import dùng để?",
+            "lua_chon": [
+              "xóa file",
+              "nạp thư viện",
+              "in ra",
+              "lặp"
+            ],
+            "distractor_tags": {}
+          },
+          {
+            "idx": 2,
+            "cau_hoi": "try/except để?",
+            "lua_chon": [
+              "bắt lỗi",
+              "tăng tốc",
+              "sắp xếp",
+              "in màu"
+            ],
+            "distractor_tags": {}
+          },
+          {
+            "idx": 3,
+            "cau_hoi": "random.randint(1,6) mô phỏng?",
+            "lua_chon": [
+              "đồng hồ",
+              "xúc xắc",
+              "máy tính",
+              "nhiệt kế"
+            ],
+            "distractor_tags": {}
+          },
+          {
+            "idx": 4,
+            "cau_hoi": "Hàm giúp chương trình?",
+            "lua_chon": [
+              "dài hơn",
+              "tái sử dụng & gọn",
+              "chậm hơn",
+              "khó đọc"
+            ],
+            "distractor_tags": {}
+          },
+          {
+            "idx": 5,
+            "cau_hoi": "Vòng lặp for phù hợp khi?",
+            "lua_chon": [
+              "biết số lần lặp",
+              "không biết",
+              "chỉ 1 lần",
+              "không bao giờ"
+            ],
+            "distractor_tags": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "slide_py_algo_chuan_01",
+      "lesson_id": "py-algo",
+      "course_id": "python-thcs",
+      "type": "slide",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "py_algo"
+      ],
+      "title_vi": "Nâng cao: Thuật toán tìm kiếm & sắp xếp",
+      "est_minutes": 45,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "van_dung_cao",
+      "payload": {
+        "muc_tieu_vi": "Cài đặt tìm kiếm tuyến tính và sắp xếp nổi bọt đơn giản.",
+        "khai_niem": [
+          "Tìm kiếm tuyến tính",
+          "Sắp xếp nổi bọt",
+          "Vòng lặp lồng nhau"
+        ],
+        "ly_thuyet_vi": "Tìm kiếm tuyến tính duyệt từng phần tử để tìm giá trị. Sắp xếp nổi bọt đổi chỗ các cặp kề nhau nhiều lượt cho tới khi dãy có thứ tự.",
+        "vi_du": {
+          "code": "for i in range(len(a)):\n    for j in range(len(a)-1-i):\n        if a[j] > a[j+1]:\n            a[j], a[j+1] = a[j+1], a[j]",
+          "giai_thich_vi": ""
+        },
+        "hoat_dong_vi": "",
+        "luyen_tap_vi": "Sắp xếp một danh sách 6 số theo thứ tự tăng dần."
+      }
+    },
+    {
+      "id": "quiz_py_algo_chuan_01",
+      "lesson_id": "py-algo",
+      "course_id": "python-thcs",
+      "type": "quiz",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "py_algo"
+      ],
+      "title_vi": "Kiểm tra nhanh: Nâng cao: Thuật toán tìm kiếm & sắp xếp",
+      "est_minutes": 3,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "van_dung_cao",
+      "payload": {
+        "questions": [
+          {
+            "idx": 0,
+            "cau_hoi": "Sắp xếp nổi bọt dựa trên thao tác nào?",
+            "lua_chon": [
+              "nhân đôi",
+              "đổi chỗ cặp kề nhau",
+              "xóa phần tử",
+              "cộng dồn"
+            ],
+            "concept_tag": "thuat_toan",
+            "distractor_tags": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "slide_py_oop_chuan_01",
+      "lesson_id": "py-oop",
+      "course_id": "python-thcs",
+      "type": "slide",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "py_oop"
+      ],
+      "title_vi": "Nâng cao: Lớp và đối tượng (class)",
+      "est_minutes": 45,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "van_dung_cao",
+      "payload": {
+        "muc_tieu_vi": "Tạo lớp với thuộc tính và phương thức, khởi tạo đối tượng.",
+        "khai_niem": [
+          "class",
+          "__init__",
+          "self",
+          "Đối tượng"
+        ],
+        "ly_thuyet_vi": "Lớp (class) là khuôn mẫu mô tả dữ liệu (thuộc tính) và hành vi (phương thức). __init__ khởi tạo đối tượng, self trỏ tới chính đối tượng đó.",
+        "vi_du": {
+          "code": "class HinhTron:\n    def __init__(self, r):\n        self.r = r\n    def dien_tich(self):\n        return 3.14 * self.r * self.r",
+          "giai_thich_vi": ""
+        },
+        "hoat_dong_vi": "",
+        "luyen_tap_vi": "Tạo lớp HocSinh có tên và điểm, phương thức in thông tin."
+      }
+    },
+    {
+      "id": "quiz_py_oop_chuan_01",
+      "lesson_id": "py-oop",
+      "course_id": "python-thcs",
+      "type": "quiz",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "py_oop"
+      ],
+      "title_vi": "Kiểm tra nhanh: Nâng cao: Lớp và đối tượng (class)",
+      "est_minutes": 3,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "van_dung_cao",
+      "payload": {
+        "questions": [
+          {
+            "idx": 0,
+            "cau_hoi": "Phương thức khởi tạo đối tượng tên là?",
+            "lua_chon": [
+              "start",
+              "__init__",
+              "new",
+              "create"
+            ],
+            "concept_tag": "thuat_toan",
+            "distractor_tags": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "slide_py_project_chuan_01",
+      "lesson_id": "py-project",
+      "course_id": "python-thcs",
+      "type": "slide",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "py_project",
+        "py_list"
+      ],
+      "title_vi": "Dự án: Trò chơi đoán số & quản lý điểm",
+      "est_minutes": 60,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "van_dung",
+      "payload": {
+        "muc_tieu_vi": "Kết hợp biến, điều kiện, vòng lặp, hàm, danh sách, thư viện vào một chương trình hoàn chỉnh.",
+        "khai_niem": [
+          "Tổng hợp kiến thức",
+          "Chia hàm",
+          "random",
+          "Lưu điểm bằng list"
+        ],
+        "ly_thuyet_vi": "Một chương trình thực tế ghép nhiều kỹ năng: dùng random chọn số, nhận input, xử lý bằng điều kiện/vòng lặp, đóng gói bằng hàm, lưu kết quả bằng danh sách.",
+        "vi_du": {
+          "code": "import random\nso = random.randint(1, 100)\n# vòng while cho người chơi đoán, đếm số lần, lưu lịch sử",
+          "giai_thich_vi": ""
+        },
+        "hoat_dong_vi": "",
+        "luyen_tap_vi": "Hoàn thiện trò chơi đoán số: máy chọn số ngẫu nhiên, người chơi đoán, gợi ý cao/thấp, đếm số lần và lưu điểm các lượt vào danh sách."
+      }
+    },
+    {
+      "id": "quiz_py_project_chuan_01",
+      "lesson_id": "py-project",
+      "course_id": "python-thcs",
+      "type": "quiz",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "py_project",
+        "py_list"
+      ],
+      "title_vi": "Kiểm tra nhanh: Dự án: Trò chơi đoán số & quản lý điểm",
+      "est_minutes": 3,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "van_dung",
+      "payload": {
+        "questions": [
+          {
+            "idx": 0,
+            "cau_hoi": "Dự án tốt nên chia chương trình thành?",
+            "lua_chon": [
+              "một dòng duy nhất",
+              "các hàm nhỏ",
+              "nhiều file rời rạc",
+              "không cần cấu trúc"
+            ],
+            "concept_tag": "thuat_toan",
+            "distractor_tags": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "slide_u1_engage_chuan_01",
+      "lesson_id": "u1-engage",
+      "course_id": "stem-thcs",
+      "type": "slide",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "u1_engage"
+      ],
+      "title_vi": "5E · Gắn kết · Vì sao nước sạch lại quan trọng?",
+      "est_minutes": 20,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "nhan_biet",
+      "payload": {
+        "muc_tieu_vi": "Khơi gợi tò mò về vấn đề nước sạch và ô nhiễm.",
+        "khai_niem": [
+          "Nước sạch",
+          "Ô nhiễm nguồn nước",
+          "Vai trò của lọc nước"
+        ],
+        "ly_thuyet_vi": "Nhiều nơi trên thế giới thiếu nước sạch. Quan sát một cốc nước đục và đặt câu hỏi: làm sao để nước trong hơn bằng những vật liệu quanh ta?",
+        "hoat_dong_vi": "Xem ảnh nước bẩn/sạch, viết ra 3 câu hỏi em muốn tìm hiểu về lọc nước.",
+        "luyen_tap_vi": ""
+      }
+    },
+    {
+      "id": "slide_u1_explore_chuan_01",
+      "lesson_id": "u1-explore",
+      "course_id": "stem-thcs",
+      "type": "slide",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "u1_explore"
+      ],
+      "title_vi": "5E · Khám phá · Chế tạo bộ lọc nước từ rác tái chế",
+      "est_minutes": 45,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "thong_hieu",
+      "payload": {
+        "muc_tieu_vi": "Tự tay làm một bộ lọc nước từ vật liệu tái chế (chai nhựa, cát, sỏi, bông...).",
+        "khai_niem": [
+          "Vật liệu lọc",
+          "Thứ tự các lớp lọc",
+          "Thử nghiệm"
+        ],
+        "ly_thuyet_vi": "Dùng công cụ nhận diện vật liệu để xem em đang có gì (chai nhựa, bìa, nắp chai...) và nhận gợi ý sản phẩm. Sau đó làm theo hướng dẫn để tạo bộ lọc.",
+        "hoat_dong_vi": "Mở công cụ Khám phá, chụp/tải ảnh vật liệu em có, chọn sản phẩm bộ lọc và làm theo các bước tới khi hoàn thành.",
+        "luyen_tap_vi": ""
+      }
+    },
+    {
+      "id": "slide_u1_explain_chuan_01",
+      "lesson_id": "u1-explain",
+      "course_id": "stem-thcs",
+      "type": "slide",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "u1_explain"
+      ],
+      "title_vi": "5E · Giải thích · Nguyên lý lọc & vai trò từng vật liệu",
+      "est_minutes": 30,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "thong_hieu",
+      "payload": {
+        "muc_tieu_vi": "Giải thích vì sao các lớp vật liệu giúp làm sạch nước.",
+        "khai_niem": [
+          "Lọc cơ học",
+          "Kích thước lỗ lọc",
+          "Vai trò của than/cát/sỏi"
+        ],
+        "ly_thuyet_vi": "Các lớp sỏi–cát–bông giữ lại cặn bẩn theo kích thước; than hoạt tính hấp phụ mùi và tạp chất. Nước chảy qua nhiều lớp nên sạch dần.",
+        "hoat_dong_vi": "Vẽ sơ đồ bộ lọc và chú thích tác dụng của từng lớp.",
+        "luyen_tap_vi": ""
+      }
+    },
+    {
+      "id": "slide_u1_elaborate_chuan_01",
+      "lesson_id": "u1-elaborate",
+      "course_id": "stem-thcs",
+      "type": "slide",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "u1_elaborate"
+      ],
+      "title_vi": "5E · Vận dụng & Mở rộng · Cải tiến bộ lọc cho nước trong hơn",
+      "est_minutes": 35,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "van_dung",
+      "payload": {
+        "muc_tieu_vi": "Áp dụng kiến thức để cải tiến bộ lọc (thêm lớp, đổi vật liệu).",
+        "khai_niem": [
+          "Cải tiến thiết kế",
+          "So sánh trước/sau",
+          "Biến số thí nghiệm"
+        ],
+        "ly_thuyet_vi": "Thay đổi một yếu tố mỗi lần (thêm lớp than, nén chặt cát...) rồi so sánh độ trong của nước để biết cải tiến nào hiệu quả.",
+        "hoat_dong_vi": "Thử một cải tiến, so sánh nước trước và sau, ghi lại kết quả.",
+        "luyen_tap_vi": ""
+      }
+    },
+    {
+      "id": "slide_u1_evaluate_chuan_01",
+      "lesson_id": "u1-evaluate",
+      "course_id": "stem-thcs",
+      "type": "slide",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "u1_evaluate"
+      ],
+      "title_vi": "5E · Đánh giá · Kiểm tra & báo cáo sản phẩm",
+      "est_minutes": 25,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "van_dung",
+      "payload": {
+        "muc_tieu_vi": "Đánh giá hiệu quả bộ lọc và trình bày kết quả.",
+        "khai_niem": [
+          "Tiêu chí đánh giá",
+          "Báo cáo khoa học"
+        ],
+        "ly_thuyet_vi": "Đánh giá dựa trên: độ trong của nước, vật liệu tái chế đã dùng, và khả năng giải thích nguyên lý.",
+        "hoat_dong_vi": "Hoàn thành bài đánh giá ngắn dưới đây và mô tả sản phẩm của em.",
+        "luyen_tap_vi": ""
+      }
+    },
+    {
+      "id": "quiz_u1_evaluate_chuan_01",
+      "lesson_id": "u1-evaluate",
+      "course_id": "stem-thcs",
+      "type": "quiz",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "u1_evaluate"
+      ],
+      "title_vi": "Kiểm tra nhanh: 5E · Đánh giá · Kiểm tra & báo cáo sản phẩm",
+      "est_minutes": 5,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "van_dung",
+      "payload": {
+        "questions": [
+          {
+            "idx": 0,
+            "cau_hoi": "Lớp nào thường dùng để khử mùi và tạp chất trong bộ lọc?",
+            "lua_chon": [
+              "sỏi to",
+              "than hoạt tính",
+              "bông gòn",
+              "chai nhựa"
+            ],
+            "distractor_tags": {}
+          },
+          {
+            "idx": 1,
+            "cau_hoi": "Khi cải tiến bộ lọc, ta nên thay đổi mấy yếu tố mỗi lần để so sánh?",
+            "lua_chon": [
+              "thật nhiều cùng lúc",
+              "một yếu tố",
+              "không thay đổi gì",
+              "thay toàn bộ"
+            ],
+            "distractor_tags": {}
+          },
+          {
+            "idx": 2,
+            "cau_hoi": "Bộ lọc làm sạch nước chủ yếu nhờ?",
+            "lua_chon": [
+              "đun sôi",
+              "giữ lại cặn theo lớp",
+              "thêm màu",
+              "lắc mạnh"
+            ],
+            "distractor_tags": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "slide_u1_explain_remedial_chuan_01",
+      "lesson_id": "u1-explain-remedial",
+      "course_id": "stem-thcs",
+      "type": "slide",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "u1_explain"
+      ],
+      "title_vi": "Bổ trợ · Lọc nước bằng ví dụ đơn giản",
+      "est_minutes": 20,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "nhan_biet",
+      "payload": {
+        "muc_tieu_vi": "Hiểu ý tưởng \"giữ lại cặn to, cho nước đi qua\" bằng ví dụ rây bột.",
+        "khai_niem": [
+          "Rây/lưới lọc",
+          "To thì giữ, nhỏ thì qua"
+        ],
+        "ly_thuyet_vi": "Giống như cái rây giữ lại bột vón cục mà cho bột mịn đi qua, lớp lọc giữ cặn to và cho nước đi qua.",
+        "hoat_dong_vi": "Kể một vật dụng ở nhà hoạt động như bộ lọc và giải thích.",
+        "luyen_tap_vi": ""
+      }
+    },
+    {
+      "id": "slide_u2_engage_chuan_01",
+      "lesson_id": "u2-engage",
+      "course_id": "stem-thcs",
+      "type": "slide",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "u2_engage"
+      ],
+      "title_vi": "5E · Gắn kết · Gió có thể tạo ra điện không?",
+      "est_minutes": 20,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "nhan_biet",
+      "payload": {
+        "muc_tieu_vi": "Khơi gợi tò mò về năng lượng gió — nguồn năng lượng sạch.",
+        "khai_niem": [
+          "Năng lượng tái tạo",
+          "Gió → chuyển động",
+          "Điện gió"
+        ],
+        "ly_thuyet_vi": "Những cánh đồng điện gió khổng lồ biến sức gió thành điện sạch. Quan sát chong chóng quay và đặt câu hỏi: làm sao để cánh quạt quay nhanh và mạnh nhất từ vật liệu bỏ đi?",
+        "hoat_dong_vi": "Xem ảnh/clip tua-bin gió, viết 3 câu hỏi em muốn tìm hiểu về cách gió làm quay cánh quạt.",
+        "luyen_tap_vi": ""
+      }
+    },
+    {
+      "id": "slide_u2_explore_chuan_01",
+      "lesson_id": "u2-explore",
+      "course_id": "stem-thcs",
+      "type": "slide",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "u2_explore"
+      ],
+      "title_vi": "5E · Khám phá · Chế tạo cánh quạt tua-bin từ rác tái chế",
+      "est_minutes": 45,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "thong_hieu",
+      "payload": {
+        "muc_tieu_vi": "Tự tay làm một tua-bin gió mini từ vật liệu tái chế (chai nhựa, bìa, nắp chai, que...).",
+        "khai_niem": [
+          "Cánh quạt",
+          "Trục quay",
+          "Vật liệu nhẹ & cứng"
+        ],
+        "ly_thuyet_vi": "Dùng công cụ nhận diện vật liệu để xem em đang có gì và nhận gợi ý sản phẩm. Sau đó làm theo hướng dẫn để lắp cánh quạt gắn lên một trục quay được.",
+        "hoat_dong_vi": "Mở công cụ Khám phá, chụp/tải ảnh vật liệu em có, chọn sản phẩm tua-bin gió và làm theo các bước tới khi cánh quạt quay được.",
+        "luyen_tap_vi": ""
+      }
+    },
+    {
+      "id": "slide_u2_explain_chuan_01",
+      "lesson_id": "u2-explain",
+      "course_id": "stem-thcs",
+      "type": "slide",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "u2_explain"
+      ],
+      "title_vi": "5E · Giải thích · Vì sao cánh quạt quay? Hình dạng & góc nghiêng",
+      "est_minutes": 30,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "thong_hieu",
+      "payload": {
+        "muc_tieu_vi": "Giải thích cách gió đẩy cánh nghiêng làm trục quay.",
+        "khai_niem": [
+          "Lực đẩy của gió",
+          "Góc nghiêng cánh",
+          "Số lượng & độ cân của cánh"
+        ],
+        "ly_thuyet_vi": "Gió thổi vào mặt nghiêng của cánh tạo lực đẩy làm cánh quay quanh trục. Góc nghiêng vừa phải và các cánh cân đối giúp quay đều và nhanh hơn.",
+        "hoat_dong_vi": "Vẽ sơ đồ tua-bin, đánh dấu chiều gió và giải thích vì sao cánh nghiêng lại quay.",
+        "luyen_tap_vi": ""
+      }
+    },
+    {
+      "id": "slide_u2_elaborate_chuan_01",
+      "lesson_id": "u2-elaborate",
+      "course_id": "stem-thcs",
+      "type": "slide",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "u2_elaborate"
+      ],
+      "title_vi": "5E · Vận dụng & Mở rộng · Cải tiến để tua-bin quay nhanh hơn",
+      "est_minutes": 35,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "van_dung",
+      "payload": {
+        "muc_tieu_vi": "Thay đổi số cánh/góc nghiêng và so sánh tốc độ quay.",
+        "khai_niem": [
+          "Biến số thí nghiệm",
+          "Số cánh",
+          "Góc & kích thước cánh"
+        ],
+        "ly_thuyet_vi": "Thay đổi MỘT yếu tố mỗi lần (số cánh, góc nghiêng, độ dài cánh) rồi đếm số vòng quay trong 10 giây để biết cải tiến nào hiệu quả.",
+        "hoat_dong_vi": "Thử một cải tiến (vd tăng số cánh), đếm số vòng quay trước và sau, ghi lại kết quả.",
+        "luyen_tap_vi": ""
+      }
+    },
+    {
+      "id": "slide_u2_evaluate_chuan_01",
+      "lesson_id": "u2-evaluate",
+      "course_id": "stem-thcs",
+      "type": "slide",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "u2_evaluate"
+      ],
+      "title_vi": "5E · Đánh giá · Đo tốc độ quay & báo cáo sản phẩm",
+      "est_minutes": 25,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "van_dung",
+      "payload": {
+        "muc_tieu_vi": "Đánh giá hiệu quả tua-bin và trình bày kết quả.",
+        "khai_niem": [
+          "Tiêu chí đánh giá",
+          "Đo lường",
+          "Báo cáo khoa học"
+        ],
+        "ly_thuyet_vi": "Đánh giá dựa trên: tốc độ quay (vòng/10 giây), độ bền, vật liệu tái chế đã dùng, và khả năng giải thích nguyên lý.",
+        "hoat_dong_vi": "Hoàn thành bài đánh giá ngắn dưới đây và mô tả tua-bin của em.",
+        "luyen_tap_vi": ""
+      }
+    },
+    {
+      "id": "quiz_u2_evaluate_chuan_01",
+      "lesson_id": "u2-evaluate",
+      "course_id": "stem-thcs",
+      "type": "quiz",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "u2_evaluate"
+      ],
+      "title_vi": "Kiểm tra nhanh: 5E · Đánh giá · Đo tốc độ quay & báo cáo sản phẩm",
+      "est_minutes": 5,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "van_dung",
+      "payload": {
+        "questions": [
+          {
+            "idx": 0,
+            "cau_hoi": "Gió làm cánh quạt quay được là nhờ?",
+            "lua_chon": [
+              "màu của cánh",
+              "lực đẩy vào mặt nghiêng",
+              "trọng lượng lớn",
+              "điện"
+            ],
+            "distractor_tags": {}
+          },
+          {
+            "idx": 1,
+            "cau_hoi": "Muốn biết cải tiến nào giúp quay nhanh hơn, ta nên?",
+            "lua_chon": [
+              "đổi nhiều thứ cùng lúc",
+              "đổi một yếu tố rồi so sánh",
+              "không đo",
+              "đoán"
+            ],
+            "distractor_tags": {}
+          },
+          {
+            "idx": 2,
+            "cau_hoi": "Đơn vị hợp lý để đo tốc độ tua-bin mini là?",
+            "lua_chon": [
+              "kg",
+              "số vòng quay trong 10 giây",
+              "mét",
+              "độ C"
+            ],
+            "distractor_tags": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "slide_u2_explain_remedial_chuan_01",
+      "lesson_id": "u2-explain-remedial",
+      "course_id": "stem-thcs",
+      "type": "slide",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "u2_explain"
+      ],
+      "title_vi": "Bổ trợ · Hiểu lực gió qua chong chóng giấy",
+      "est_minutes": 20,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "nhan_biet",
+      "payload": {
+        "muc_tieu_vi": "Cảm nhận \"gió đẩy mặt nghiêng thì quay\" bằng chong chóng giấy đơn giản.",
+        "khai_niem": [
+          "Mặt hứng gió",
+          "Nghiêng thì quay"
+        ],
+        "ly_thuyet_vi": "Chong chóng giấy quay vì các cánh được gấp nghiêng để hứng gió. Không nghiêng thì gió thổi thẳng qua, không quay.",
+        "hoat_dong_vi": "Gấp một chong chóng giấy, thổi thử và mô tả khi nào nó quay nhanh nhất.",
+        "luyen_tap_vi": ""
+      }
+    },
+    {
+      "id": "slide_u3_engage_chuan_01",
+      "lesson_id": "u3-engage",
+      "course_id": "stem-thcs",
+      "type": "slide",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "u3_engage"
+      ],
+      "title_vi": "5E · Gắn kết · Làm sao để cây không bị khô khi ta đi vắng?",
+      "est_minutes": 20,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "thong_hieu",
+      "payload": {
+        "muc_tieu_vi": "Khơi gợi vấn đề tưới nước đều cho cây và tiết kiệm nước.",
+        "khai_niem": [
+          "Nhu cầu nước của cây",
+          "Tưới tự động",
+          "Tiết kiệm nước"
+        ],
+        "ly_thuyet_vi": "Cây cần nước đều đặn nhưng không phải lúc nào ta cũng ở nhà để tưới. Quan sát một chậu cây héo và đặt câu hỏi: làm sao để cây tự \"uống\" nước khi cần?",
+        "hoat_dong_vi": "Viết 3 câu hỏi về cách giữ cho cây đủ nước khi không có người tưới.",
+        "luyen_tap_vi": ""
+      }
+    },
+    {
+      "id": "slide_u3_explore_chuan_01",
+      "lesson_id": "u3-explore",
+      "course_id": "stem-thcs",
+      "type": "slide",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "u3_explore"
+      ],
+      "title_vi": "5E · Khám phá · Làm chậu tự tưới từ chai nhựa",
+      "est_minutes": 45,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "van_dung",
+      "payload": {
+        "muc_tieu_vi": "Tự tay làm chậu cây tự tưới từ chai nhựa và bấc thấm nước.",
+        "khai_niem": [
+          "Bình chứa nước",
+          "Bấc thấm (dây/vải)",
+          "Cắt & lắp chai"
+        ],
+        "ly_thuyet_vi": "Dùng công cụ nhận diện vật liệu để xem em có gì (chai nhựa, dây vải, bông...) và nhận gợi ý. Sau đó làm chậu: phần trên đựng đất & cây, phần dưới chứa nước, một sợi bấc dẫn nước lên.",
+        "hoat_dong_vi": "Mở công cụ Khám phá, chụp/tải ảnh vật liệu, chọn sản phẩm chậu tự tưới và làm theo các bước tới khi hoàn thành.",
+        "luyen_tap_vi": ""
+      }
+    },
+    {
+      "id": "slide_u3_explain_chuan_01",
+      "lesson_id": "u3-explain",
+      "course_id": "stem-thcs",
+      "type": "slide",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "u3_explain"
+      ],
+      "title_vi": "5E · Giải thích · Nguyên lý mao dẫn & giữ ẩm",
+      "est_minutes": 30,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "van_dung",
+      "payload": {
+        "muc_tieu_vi": "Giải thích vì sao nước tự \"leo\" lên qua sợi bấc.",
+        "khai_niem": [
+          "Hiện tượng mao dẫn",
+          "Bấc thấm nước",
+          "Giữ ẩm cho đất"
+        ],
+        "ly_thuyet_vi": "Nước tự dâng lên trong các khe nhỏ của sợi bấc nhờ hiện tượng mao dẫn (giống giấy ăn hút nước). Nhờ đó đất luôn ẩm vừa đủ mà không úng.",
+        "hoat_dong_vi": "Vẽ sơ đồ chậu tự tưới, chú thích đường đi của nước từ bình chứa lên đất.",
+        "luyen_tap_vi": ""
+      }
+    },
+    {
+      "id": "slide_u3_elaborate_chuan_01",
+      "lesson_id": "u3-elaborate",
+      "course_id": "stem-thcs",
+      "type": "slide",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "u3_elaborate"
+      ],
+      "title_vi": "5E · Vận dụng & Mở rộng · Cải tiến để giữ ẩm lâu hơn",
+      "est_minutes": 35,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "van_dung_cao",
+      "payload": {
+        "muc_tieu_vi": "Thay đổi loại bấc/lượng nước và so sánh độ ẩm giữ được.",
+        "khai_niem": [
+          "Biến số thí nghiệm",
+          "Loại bấc",
+          "Che phủ giảm bay hơi"
+        ],
+        "ly_thuyet_vi": "Thử đổi một yếu tố mỗi lần (loại dây bấc, thêm lớp che chống bay hơi) rồi kiểm tra sau 1–2 ngày xem đất còn ẩm không.",
+        "hoat_dong_vi": "Thử một cải tiến, theo dõi độ ẩm đất sau một ngày, ghi lại kết quả.",
+        "luyen_tap_vi": ""
+      }
+    },
+    {
+      "id": "slide_u3_evaluate_chuan_01",
+      "lesson_id": "u3-evaluate",
+      "course_id": "stem-thcs",
+      "type": "slide",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "u3_evaluate"
+      ],
+      "title_vi": "5E · Đánh giá · Theo dõi cây & báo cáo sản phẩm",
+      "est_minutes": 25,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "van_dung_cao",
+      "payload": {
+        "muc_tieu_vi": "Đánh giá hiệu quả chậu tự tưới và trình bày kết quả.",
+        "khai_niem": [
+          "Tiêu chí đánh giá",
+          "Quan sát dài ngày",
+          "Báo cáo"
+        ],
+        "ly_thuyet_vi": "Đánh giá dựa trên: đất giữ ẩm được bao lâu, cây có tươi không, vật liệu tái chế đã dùng, và khả năng giải thích mao dẫn.",
+        "hoat_dong_vi": "Hoàn thành bài đánh giá ngắn dưới đây và mô tả chậu tự tưới của em.",
+        "luyen_tap_vi": ""
+      }
+    },
+    {
+      "id": "quiz_u3_evaluate_chuan_01",
+      "lesson_id": "u3-evaluate",
+      "course_id": "stem-thcs",
+      "type": "quiz",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "u3_evaluate"
+      ],
+      "title_vi": "Kiểm tra nhanh: 5E · Đánh giá · Theo dõi cây & báo cáo sản phẩm",
+      "est_minutes": 5,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "van_dung_cao",
+      "payload": {
+        "questions": [
+          {
+            "idx": 0,
+            "cau_hoi": "Nước tự dâng lên qua sợi bấc là nhờ hiện tượng?",
+            "lua_chon": [
+              "bay hơi",
+              "mao dẫn",
+              "đông đặc",
+              "phản xạ"
+            ],
+            "distractor_tags": {}
+          },
+          {
+            "idx": 1,
+            "cau_hoi": "Vật liệu nào sau đây thấm nước tốt, hợp làm bấc?",
+            "lua_chon": [
+              "dây nilon trơn",
+              "sợi vải/bông",
+              "que sắt",
+              "nắp nhựa"
+            ],
+            "distractor_tags": {}
+          },
+          {
+            "idx": 2,
+            "cau_hoi": "Che bớt mặt đất giúp gì cho chậu tự tưới?",
+            "lua_chon": [
+              "giảm bay hơi, giữ ẩm lâu",
+              "cây mọc nhanh gấp đôi",
+              "đổi màu lá",
+              "không tác dụng"
+            ],
+            "distractor_tags": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "slide_u3_explain_remedial_chuan_01",
+      "lesson_id": "u3-explain-remedial",
+      "course_id": "stem-thcs",
+      "type": "slide",
+      "variant": {
+        "difficulty": "chuan",
+        "grade_voice": "thcs"
+      },
+      "skill": [
+        "u3_explain"
+      ],
+      "title_vi": "Bổ trợ · Mao dẫn qua ví dụ giấy ăn",
+      "est_minutes": 20,
+      "status": "published",
+      "origin": "frontend_curriculum",
+      "cognitive_level": "nhan_biet",
+      "payload": {
+        "muc_tieu_vi": "Thấy tận mắt nước \"leo\" lên qua vật liệu có khe nhỏ.",
+        "khai_niem": [
+          "Khe nhỏ hút nước",
+          "Vật liệu thấm"
+        ],
+        "ly_thuyet_vi": "Nhúng mép một tờ giấy ăn vào nước có màu, nước sẽ tự leo lên. Đó chính là mao dẫn — nguyên lý của bấc tưới.",
+        "hoat_dong_vi": "Làm thử với giấy ăn và nước màu, mô tả điều em quan sát được.",
+        "luyen_tap_vi": ""
+      }
+    }
+  ],
+  "answer_keys": {
+    "quiz_py_setup_chuan_01": {
+      "questions": [
+        {
+          "idx": 0,
+          "correct": 1,
+          "explain_vi": "print() là hàm in chuẩn của Python."
+        },
+        {
+          "idx": 1,
+          "correct": 1,
+          "explain_vi": "Chuỗi đặt trong nháy đơn hoặc nháy kép."
+        }
+      ]
+    },
+    "quiz_py_comments_chuan_01": {
+      "questions": [
+        {
+          "idx": 0,
+          "correct": 1,
+          "explain_vi": "Python dùng # cho chú thích một dòng."
+        },
+        {
+          "idx": 1,
+          "correct": 1,
+          "explain_vi": "Các tham số cách nhau bằng dấu cách."
+        }
+      ]
+    },
+    "quiz_py_vars_chuan_01": {
+      "questions": [
+        {
+          "idx": 0,
+          "correct": 2,
+          "explain_vi": "Dấu = gán giá trị cho biến."
+        },
+        {
+          "idx": 1,
+          "correct": 1,
+          "explain_vi": "input() luôn trả về chuỗi (str)."
+        }
+      ]
+    },
+    "quiz_py_types_chuan_01": {
+      "questions": [
+        {
+          "idx": 0,
+          "correct": 1,
+          "explain_vi": "3.14 là số thực (float)."
+        },
+        {
+          "idx": 1,
+          "correct": 1,
+          "explain_vi": "input() ra chuỗi, phải int()/float() mới tính được."
+        }
+      ]
+    },
+    "quiz_py_operators_chuan_01": {
+      "questions": [
+        {
+          "idx": 0,
+          "correct": 2,
+          "explain_vi": "% là phép lấy dư."
+        },
+        {
+          "idx": 1,
+          "correct": 1,
+          "explain_vi": "10 chia 3 dư 1."
+        }
+      ]
+    },
+    "quiz_py_test_1_chuan_01": {
+      "questions": [
+        {
+          "idx": 0,
+          "correct": 0,
+          "explain_vi": "print() là hàm in."
+        },
+        {
+          "idx": 1,
+          "correct": 2,
+          "explain_vi": "Luôn là chuỗi."
+        },
+        {
+          "idx": 2,
+          "correct": 0,
+          "explain_vi": "Ép kiểu số trước khi cộng."
+        },
+        {
+          "idx": 3,
+          "correct": 1,
+          "explain_vi": "20 chia 6 dư 2."
+        },
+        {
+          "idx": 4,
+          "correct": 1,
+          "explain_vi": "** là lũy thừa: 2^3 = 8."
+        },
+        {
+          "idx": 5,
+          "correct": 1,
+          "explain_vi": "# bắt đầu chú thích."
+        }
+      ]
+    },
+    "quiz_py_cond_chuan_01": {
+      "questions": [
+        {
+          "idx": 0,
+          "correct": 1,
+          "explain_vi": "Python dùng elif."
+        },
+        {
+          "idx": 1,
+          "correct": 1,
+          "explain_vi": "Python dùng thụt lề để nhóm lệnh."
+        }
+      ]
+    },
+    "quiz_py_cond_practice_chuan_01": {
+      "questions": [
+        {
+          "idx": 0,
+          "correct": 1,
+          "explain_vi": "\"Đói\" là điều kiện."
+        }
+      ]
+    },
+    "quiz_py_logic_chuan_01": {
+      "questions": [
+        {
+          "idx": 0,
+          "correct": 1,
+          "explain_vi": "and cần cả hai đúng."
+        },
+        {
+          "idx": 1,
+          "correct": 1,
+          "explain_vi": "not đảo True thành False."
+        }
+      ]
+    },
+    "quiz_py_loop_for_chuan_01": {
+      "questions": [
+        {
+          "idx": 0,
+          "correct": 1,
+          "explain_vi": "range(3) -> 0,1,2."
+        },
+        {
+          "idx": 1,
+          "correct": 0,
+          "explain_vi": "for hợp với số lần lặp xác định."
+        }
+      ]
+    },
+    "quiz_py_loop_practice_chuan_01": {
+      "questions": [
+        {
+          "idx": 0,
+          "correct": 1,
+          "explain_vi": "Lặp tránh lặp lại thủ công."
+        }
+      ]
+    },
+    "quiz_py_loop_while_chuan_01": {
+      "questions": [
+        {
+          "idx": 0,
+          "correct": 0,
+          "explain_vi": "while lặp khi điều kiện True."
+        },
+        {
+          "idx": 1,
+          "correct": 0,
+          "explain_vi": "Quên cập nhật điều kiện -> lặp vô hạn."
+        }
+      ]
+    },
+    "quiz_py_loop_control_chuan_01": {
+      "questions": [
+        {
+          "idx": 0,
+          "correct": 1,
+          "explain_vi": "break dừng vòng lặp."
+        },
+        {
+          "idx": 1,
+          "correct": 1,
+          "explain_vi": "continue bỏ phần còn lại của lượt."
+        }
+      ]
+    },
+    "quiz_py_test_2_chuan_01": {
+      "questions": [
+        {
+          "idx": 0,
+          "correct": 0,
+          "explain_vi": "elif."
+        },
+        {
+          "idx": 1,
+          "correct": 1,
+          "explain_vi": "and cần cả hai đúng; vế sau sai."
+        },
+        {
+          "idx": 2,
+          "correct": 0,
+          "explain_vi": "range(2,6) -> 2,3,4,5."
+        },
+        {
+          "idx": 3,
+          "correct": 1,
+          "explain_vi": "while lặp theo điều kiện."
+        },
+        {
+          "idx": 4,
+          "correct": 1,
+          "explain_vi": "break thoát vòng lặp."
+        },
+        {
+          "idx": 5,
+          "correct": 0,
+          "explain_vi": "Quên cập nhật điều kiện."
+        }
+      ]
+    },
+    "quiz_py_func_chuan_01": {
+      "questions": [
+        {
+          "idx": 0,
+          "correct": 1,
+          "explain_vi": "Python dùng def."
+        },
+        {
+          "idx": 1,
+          "correct": 1,
+          "explain_vi": "return trả kết quả về nơi gọi hàm."
+        }
+      ]
+    },
+    "quiz_py_func_adv_chuan_01": {
+      "questions": [
+        {
+          "idx": 0,
+          "correct": 1,
+          "explain_vi": "Dùng khi lời gọi không truyền tham số đó."
+        },
+        {
+          "idx": 1,
+          "correct": 1,
+          "explain_vi": "Biến cục bộ chỉ sống trong hàm."
+        }
+      ]
+    },
+    "quiz_py_list_chuan_01": {
+      "questions": [
+        {
+          "idx": 0,
+          "correct": 1,
+          "explain_vi": "Chỉ số bắt đầu từ 0."
+        },
+        {
+          "idx": 1,
+          "correct": 2,
+          "explain_vi": "append() thêm vào cuối."
+        }
+      ]
+    },
+    "quiz_py_list_adv_chuan_01": {
+      "questions": [
+        {
+          "idx": 0,
+          "correct": 0,
+          "explain_vi": "Cắt lát lấy từ 1 đến 3 (không gồm 3)."
+        },
+        {
+          "idx": 1,
+          "correct": 1,
+          "explain_vi": "sum() tính tổng."
+        }
+      ]
+    },
+    "quiz_py_string_chuan_01": {
+      "questions": [
+        {
+          "idx": 0,
+          "correct": 1,
+          "explain_vi": "Chuỗi có 4 ký tự."
+        },
+        {
+          "idx": 1,
+          "correct": 1,
+          "explain_vi": "upper() đổi thành chữ hoa."
+        }
+      ]
+    },
+    "quiz_py_test_3_chuan_01": {
+      "questions": [
+        {
+          "idx": 0,
+          "correct": 0,
+          "explain_vi": "def."
+        },
+        {
+          "idx": 1,
+          "correct": 1,
+          "explain_vi": "Trả kết quả về nơi gọi."
+        },
+        {
+          "idx": 2,
+          "correct": 1,
+          "explain_vi": "Bắt đầu từ 0."
+        },
+        {
+          "idx": 3,
+          "correct": 1,
+          "explain_vi": "Thêm vào cuối list."
+        },
+        {
+          "idx": 4,
+          "correct": 1,
+          "explain_vi": "Đảo ngược chuỗi."
+        },
+        {
+          "idx": 5,
+          "correct": 0,
+          "explain_vi": "Tổng = 6."
+        }
+      ]
+    },
+    "quiz_py_dict_chuan_01": {
+      "questions": [
+        {
+          "idx": 0,
+          "correct": 1,
+          "explain_vi": "dict dùng khóa."
+        },
+        {
+          "idx": 1,
+          "correct": 2,
+          "explain_vi": "Dấu ngoặc nhọn {}."
+        }
+      ]
+    },
+    "quiz_py_module_chuan_01": {
+      "questions": [
+        {
+          "idx": 0,
+          "correct": 1,
+          "explain_vi": "Python dùng import."
+        },
+        {
+          "idx": 1,
+          "correct": 1,
+          "explain_vi": "Một số nguyên ngẫu nhiên trong [1,6]."
+        }
+      ]
+    },
+    "quiz_py_error_chuan_01": {
+      "questions": [
+        {
+          "idx": 0,
+          "correct": 1,
+          "explain_vi": "Bắt lỗi để không \"chết\" chương trình."
+        },
+        {
+          "idx": 1,
+          "correct": 1,
+          "explain_vi": "Chia cho 0 là lỗi khi chạy."
+        }
+      ]
+    },
+    "quiz_py_test_4_chuan_01": {
+      "questions": [
+        {
+          "idx": 0,
+          "correct": 1,
+          "explain_vi": "Bằng khóa."
+        },
+        {
+          "idx": 1,
+          "correct": 1,
+          "explain_vi": "Nạp thư viện."
+        },
+        {
+          "idx": 2,
+          "correct": 0,
+          "explain_vi": "Xử lý lỗi."
+        },
+        {
+          "idx": 3,
+          "correct": 1,
+          "explain_vi": "Số ngẫu nhiên 1..6 như xúc xắc."
+        },
+        {
+          "idx": 4,
+          "correct": 1,
+          "explain_vi": "Hàm giúp tái sử dụng."
+        },
+        {
+          "idx": 5,
+          "correct": 0,
+          "explain_vi": "Số lần xác định."
+        }
+      ]
+    },
+    "quiz_py_algo_chuan_01": {
+      "questions": [
+        {
+          "idx": 0,
+          "correct": 1,
+          "explain_vi": "Đổi chỗ các cặp kề nhau sai thứ tự."
+        }
+      ]
+    },
+    "quiz_py_oop_chuan_01": {
+      "questions": [
+        {
+          "idx": 0,
+          "correct": 1,
+          "explain_vi": "__init__ chạy khi tạo đối tượng."
+        }
+      ]
+    },
+    "quiz_py_project_chuan_01": {
+      "questions": [
+        {
+          "idx": 0,
+          "correct": 1,
+          "explain_vi": "Chia hàm giúp dễ đọc, dễ sửa."
+        }
+      ]
+    },
+    "quiz_u1_evaluate_chuan_01": {
+      "questions": [
+        {
+          "idx": 0,
+          "correct": 1,
+          "explain_vi": "Than hoạt tính hấp phụ mùi và tạp chất."
+        },
+        {
+          "idx": 1,
+          "correct": 1,
+          "explain_vi": "Đổi một biến mỗi lần mới biết yếu tố nào tạo khác biệt."
+        },
+        {
+          "idx": 2,
+          "correct": 1,
+          "explain_vi": "Các lớp giữ cặn theo kích thước làm nước trong dần."
+        }
+      ]
+    },
+    "quiz_u2_evaluate_chuan_01": {
+      "questions": [
+        {
+          "idx": 0,
+          "correct": 1,
+          "explain_vi": "Gió đẩy mặt nghiêng của cánh tạo chuyển động quay."
+        },
+        {
+          "idx": 1,
+          "correct": 1,
+          "explain_vi": "Đổi một biến mỗi lần mới so sánh công bằng."
+        },
+        {
+          "idx": 2,
+          "correct": 1,
+          "explain_vi": "Đếm số vòng quay theo thời gian."
+        }
+      ]
+    },
+    "quiz_u3_evaluate_chuan_01": {
+      "questions": [
+        {
+          "idx": 0,
+          "correct": 1,
+          "explain_vi": "Mao dẫn giúp nước leo lên qua khe nhỏ của bấc."
+        },
+        {
+          "idx": 1,
+          "correct": 1,
+          "explain_vi": "Sợi vải/bông có nhiều khe nhỏ, thấm nước tốt."
+        },
+        {
+          "idx": 2,
+          "correct": 0,
+          "explain_vi": "Che phủ giảm bay hơi nên đất giữ ẩm lâu hơn."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,17 @@
+services:
+  backend:
+    # Never expose the production Admin key inside the emulator container.
+    volumes: !reset []
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      DEMO_MODE: "false"
+      # Auth emulator tokens carry this isolated project/audience. The backend
+      # must validate against the same id; production uses the id in the
+      # base compose environment.
+      FIREBASE_PROJECT_ID: "restem-local"
+      FIREBASE_USE_EMULATOR: "true"
+      FIREBASE_EMULATOR_HOST: "host.docker.internal:8080"
+      FIRESTORE_EMULATOR_HOST: "host.docker.internal:8080"
+      FIREBASE_AUTH_EMULATOR_HOST: "host.docker.internal:9099"
+      FIREBASE_SERVICE_ACCOUNT_JSON: ""

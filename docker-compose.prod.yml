@@ -1,0 +1,35 @@
+services:
+  backend:
+    image: ghcr.io/your-org/restemai-backend:latest
+    expose:
+      - "8000"
+    env_file: ./backend/.env.production
+    volumes:
+      # .env.production points FIREBASE_SERVICE_ACCOUNT_JSON at this in-container
+      # path (see deployment guide) — same convention as the
+      # local docker-compose.yml dev stack.
+      - ./backend/firebase-service-account.json:/run/secrets/firebase-admin.json:ro
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8000/health')\""]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks: [app-net]
+    restart: unless-stopped
+
+  frontend:
+    image: ghcr.io/your-org/restemai-frontend:latest
+    ports:
+      # Only the host-level Nginx ingress may reach the frontend container.
+      # This keeps its forwarded-address chain authoritative for rate limits.
+      - "127.0.0.1:5175:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks: [app-net]
+    restart: unless-stopped
+
+networks:
+  app-net:
+    driver: bridge
