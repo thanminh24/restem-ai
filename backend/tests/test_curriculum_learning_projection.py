@@ -3,7 +3,11 @@ from __future__ import annotations
 import pytest
 
 import backend.shared.firestore_client as fsc
-from backend.curriculum_core.pipeline import _project_lecture_to_learning
+from backend.curriculum_core.pipeline import (
+    _normalise_quiz,
+    _project_lecture_to_learning,
+    _split_choice_questions,
+)
 from backend.reco.rule_engine import unlocked_lesson_ids
 from backend.shared.demo_firestore import DemoFirestore
 
@@ -88,3 +92,29 @@ async def test_generated_lecture_chain_is_locked_until_previous_completion(monke
                     "prerequisites": []})
     assert "lec2" not in unlocked_lesson_ids({}, lessons)
     assert "lec2" in unlocked_lesson_ids({"completed_lessons": ["lec1"]}, lessons)
+
+
+@pytest.mark.parametrize(
+    ("question", "expected"),
+    [
+        ({"options": ["A", "B"], "correct_index": 0}, 0),
+        ({"options": ["A", "B"], "correct_index": 1}, 1),
+        ({"options": ["A", "B"], "correct": 1}, 1),
+        ({"options": ["A", "B"], "correct": "B"}, 1),
+        ({"options": ["1", "2", "3"], "correct_index": 1}, 1),
+        ({"options": ["1", "2", "3"], "correct": 2}, 1),
+        ({"options": [1, 2, 3], "correct": 2}, 1),
+    ],
+)
+def test_answer_given_as_a_number_keeps_the_question(question, expected):
+    """A position or a numeric value both lead to the right option."""
+    public, key = _split_choice_questions(_normalise_quiz([{"prompt": "?", **question}]))
+    assert len(public) == 1
+    assert key[0]["correct"] == expected
+
+
+@pytest.mark.parametrize("correct", [5, "-1", "khác", ""])
+def test_answer_outside_the_options_drops_the_question(correct):
+    """A question without a valid answer cannot be graded."""
+    quiz = _normalise_quiz([{"prompt": "?", "options": ["A", "B"], "correct": correct}])
+    assert _split_choice_questions(quiz) == ([], [])

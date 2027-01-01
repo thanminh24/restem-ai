@@ -22,7 +22,7 @@ import logging
 import re
 import uuid
 from datetime import datetime, timezone
-from typing import Optional
+from typing import Any, Optional
 
 from backend.curriculum_core.providers_base import TrackProvider, _prompt_str
 from backend.curriculum_core.firestore_ops import (
@@ -91,6 +91,20 @@ def _parse_json_list(text: Optional[str]) -> list:
         return []
 
 
+def _text_if_ambiguous(position: Any, options: Any) -> Any:
+    """Turn a position into the option's text when an option reads like a number.
+
+    With options "1", "2", "3", a stored "1" would later be read as the first
+    option's text instead of the second position.
+    """
+    if not isinstance(options, list) or not str(position).isdecimal():
+        return position
+    index = int(position)
+    if index < len(options) and str(position) in [str(option) for option in options]:
+        return options[index]
+    return position
+
+
 def _normalise_quiz(raw: list) -> list[dict]:
     """Coerce Gemini quiz output into the frozen Phase-6/10 quiz shape."""
     result: list[dict] = []
@@ -101,10 +115,13 @@ def _normalise_quiz(raw: list) -> list[dict]:
         # `is not None` rather than truthiness: correct_index 0 (option A) is a
         # valid answer that `or` would discard, silently leaving the question
         # with no correct answer for the grader.
-        correct = next(
-            (q[k] for k in ("correct", "correct_index", "answer") if q.get(k) is not None),
-            "",
+        key = next(
+            (k for k in ("correct", "correct_index", "answer") if q.get(k) is not None),
+            None,
         )
+        correct = "" if key is None else q[key]
+        if key == "correct_index":
+            correct = _text_if_ambiguous(correct, options)
         result.append({
             "id": str(q.get("id", f"q{i + 1}")),
             "prompt": str(q.get("prompt") or q.get("question", "")),
@@ -267,6 +284,17 @@ async def _generate_single_lecture(
     return lecture_id
 
 
+def _answer_position(correct: Any, options: list) -> Optional[int]:
+    """Find the right option from its text or its position, None if neither fits."""
+    text = str(correct)
+    texts = [str(option) for option in options]
+    if text in texts:
+        return texts.index(text)
+    if text.isdecimal() and int(text) < len(options):
+        return int(text)
+    return None
+
+
 def _split_choice_questions(quiz: list[dict]) -> tuple[list[dict], list[dict]]:
     """Separate usable multiple-choice questions from their answers.
 
@@ -281,12 +309,8 @@ def _split_choice_questions(quiz: list[dict]) -> tuple[list[dict], list[dict]]:
         options = question.get("options") or []
         if not isinstance(options, list) or len(options) < 2:
             continue
-        correct = question.get("correct")
-        if correct in options:
-            correct = options.index(correct)
-        if not isinstance(correct, int) or isinstance(correct, bool):
-            continue
-        if not 0 <= correct < len(options):
+        correct = _answer_position(question.get("correct"), options)
+        if correct is None:
             continue
         idx = len(public_questions)
         public_questions.append({
