@@ -18,7 +18,6 @@ git clone https://github.com/thanminh24/restem-ai.git
 cd restem-ai
 pip install -r backend/requirements.txt
 npm install
-cp frontend/shared/config.example.js frontend/shared/config.js
 ```
 
 ## 2. Run on your computer
