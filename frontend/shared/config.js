@@ -1,8 +1,8 @@
 /* =========================================
-   ReSTEM AI — Cấu hình công khai (NGUỒN DUY NHẤT)
+   ReSTEM AI — Mẫu cấu hình (KHÔNG chứa key thật)
    =========================================
-   Chỉ Firebase Web identifiers được phép xuất hiện ở đây. Mọi credential
-   (ImgBB, Gemini, service account) nằm ở backend environment.
+   Chỉ Firebase Web identifiers được phép có mặt ở frontend. Các credential
+   dịch vụ phải đặt trong backend environment, không sao chép vào config.js.
    ========================================= */
 
 /* ---------- Firebase (định danh công khai, không phải secret) ---------- */
@@ -22,22 +22,16 @@ export const firebaseConfig = {
    key buộc phải nằm trong bundle, ai mở tab Network cũng copy được. Model dùng
    loại nào là do server quyết (backend/shared/config.py). */
 
-/* ---------- Nhận diện vật liệu (YOLO) ----------
-   KHÔNG còn hằng số endpoint ở đây. Trình duyệt gọi `detectMaterials()` trong
-   shared/api.js -> POST /api/v1/detect; backend mới là bên gọi HF Space.
-   Lý do: Space CHỈ chạy YOLO (metadata của nó trả `gemini_available: false`),
-   nên phần nhận nhãn vật liệu và kiểm tra an toàn phải chạy ở backend nơi có
-   key Gemini. Địa chỉ Space nằm ở DETECTION_HOSTED_URL trong .env phía server.
-   Đừng thêm lại hằng số URL vào đây — đó là đường quay lại lời gọi thẳng từ
-   trình duyệt, vốn bỏ qua đăng nhập, giới hạn tần suất và cổng an toàn. */
+/* ---------- Server nhận diện vật liệu (YOLO) ----------
+   Endpoint đầy đủ dùng trong app là `${DETECT_API_BASE}/predict/`. */
+export const DETECT_API_BASE = 'https://YOUR-DETECT-SERVER';
 
 /* ---------- Backend ReSTEM AI (/api/v1/*) ----------
    Chuỗi rỗng = gọi cùng origin: nginx đã proxy `/api/` sang container backend
    (xem frontend/nginx-site.conf), nên bản triển khai thật cứ để rỗng.
    Chạy dev với frontend và backend khác cổng thì đặt 'http://localhost:8000'.
    KHÔNG có key nào ở đây: backend xác thực bằng Firebase ID token của người
-   đang đăng nhập, do shared/api.js tự gắn — đây chính là hướng đi mà phần
-   cảnh báo đầu file nói tới, dời lời gọi có key ra sau server. */
+   đang đăng nhập, do shared/api.js tự gắn. */
 const LOCAL_DEV_HOSTS = new Set(['localhost', '127.0.0.1']);
 export const API_BASE = (
     typeof window !== 'undefined'

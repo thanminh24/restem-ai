@@ -371,134 +371,114 @@ def _restrict_rules(config: dict[str, dict], keep: set[str]) -> dict[str, dict]:
     return {rid: {**cfg, "enabled": rid in keep} for rid, cfg in config.items()}
 
 
-async def submit_quiz(
-    db: Any, user: CurrentUser, item_id: str, answers: list[Any],
-    *, now: Optional[str] = None,
-) -> dict[str, Any]:
-    """Chấm server (P1) → Elo per-skill (P2) → RẼ NHÁNH ≥80/40–79/<40 —
-    MỖI nhánh một bản ghi recommendation_logs (refs §5)."""
-    student_uid = user.uid
-    now = now or reco_service.get_effective_now(db)
+async def _require_open_lesson(db: Any, student_uid: str, item_id: str) -> None:
+    """Chặn quiz của bài chưa mở khóa TRƯỚC khi chấm.
 
-    # 0) Gác khóa TRƯỚC khi chấm (invariant I2, giống quiz_next).
-    #
-    # Chấm rồi mới gác là hở: item_id đến thẳng từ client, nên chỉ cần biết id
-    # của quiz trong bài chưa mở là em cộng được Elo/XP cho phần chưa học tới.
-    # quiz_next đã gác, submit thì chưa — bịt cho khớp.
-    item_pre = await content_service.get_item_or_404(item_id)
-    lesson_id_pre = item_pre.get("lesson_id")
-    if lesson_id_pre:
-        profile_pre = reco_service.get_profile(db, student_uid)
-        if lesson_id_pre not in rule_engine.unlocked_lesson_ids(
-            profile_pre, _published_lessons(db)
-        ):
-            raise HTTPException(
-                status_code=status.HTTP_403_FORBIDDEN,
-                detail="Phần này em chưa mở khóa — hoàn thành phần trước đã nhé",
-            )
-
-    # 1) Chấm bằng hàm content P1 (import, không copy) — 404/409 truyền thẳng.
-    grade = await content_grade_quiz(item_id, QuizGradeRequest(answers=answers), user)
-    score_pct = int(grade.score)
-    per_question = [
-        {"idx": q.idx, "dung": q.dung, "explain_vi": q.explain_vi}
-        for q in grade.per_question
-    ]
-
+    item_id đến thẳng từ client: chấm rồi mới gác thì chỉ cần biết id là cộng
+    được Elo/XP cho phần chưa học tới.
+    """
     item = await content_service.get_item_or_404(item_id)
-    variant = item.get("variant") if isinstance(item.get("variant"), dict) else {}
-    difficulty = variant.get("difficulty")
-    if difficulty not in RC.DIFFICULTY_RATING:
-        difficulty = "chuan"
-    item_skills = item.get("skill") if isinstance(item.get("skill"), list) else []
-    default_skill = next((s for s in item_skills if isinstance(s, str)), None)
-    payload_questions = {}
-    payload = item.get("payload") if isinstance(item.get("payload"), dict) else {}
-    for q in payload.get("questions") or []:
-        if isinstance(q, dict) and isinstance(q.get("idx"), int):
-            payload_questions[q["idx"]] = q
-
-    # 2) Elo per-skill qua reco.learner_model (server là người ghi duy nhất).
+    lesson_id = item.get("lesson_id")
+    if not lesson_id:
+        return
     profile = reco_service.get_profile(db, student_uid)
-    question_rows: list[dict[str, Any]] = []
-    primary_skill: Optional[str] = None
-    mastery_before: Optional[float] = None
+    if lesson_id not in rule_engine.unlocked_lesson_ids(profile, _published_lessons(db)):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Phần này em chưa mở khóa — hoàn thành phần trước đã nhé",
+        )
+
+
+def _quiz_difficulty(item: dict[str, Any]) -> str:
+    """Độ khó của quiz; giá trị lạ hoặc thiếu thì coi là "chuan"."""
+    variant = item.get("variant")
+    difficulty = variant.get("difficulty") if isinstance(variant, dict) else None
+    return difficulty if difficulty in RC.DIFFICULTY_RATING else "chuan"
+
+
+def _skill_by_question(item: dict[str, Any]) -> tuple[dict[int, Any], Optional[str]]:
+    """Kỹ năng của từng câu theo idx, và kỹ năng mặc định của cả quiz."""
+    skills = item.get("skill")
+    default = next((s for s in skills if isinstance(s, str)), None) if isinstance(skills, list) else None
+    payload = item.get("payload")
+    questions = payload.get("questions") if isinstance(payload, dict) else None
+    by_idx = {
+        q["idx"]: q.get("concept_tag")
+        for q in questions or []
+        if isinstance(q, dict) and isinstance(q.get("idx"), int)
+    }
+    return by_idx, default
+
+
+def _update_mastery(
+    db: Any, student_uid: str, item: dict[str, Any],
+    per_question: list[dict[str, Any]], now: str,
+) -> tuple[dict[str, Any], list[dict[str, Any]], dict[str, float]]:
+    """Cập nhật Elo từng kỹ năng và lưu hồ sơ.
+
+    Returns:
+        Hồ sơ mới, các câu đã tính điểm kỹ năng, và mastery trước/sau của kỹ
+        năng đầu tiên (rỗng khi quiz không gắn kỹ năng nào).
+    """
+    difficulty = _quiz_difficulty(item)
+    skill_by_idx, default_skill = _skill_by_question(item)
+    profile = reco_service.get_profile(db, student_uid)
+    rows: list[dict[str, Any]] = []
+    mastery: dict[str, float] = {}
     for row in per_question:
-        pq = payload_questions.get(row["idx"], {})
-        skill = pq.get("concept_tag") or default_skill
+        skill = skill_by_idx.get(row["idx"]) or default_skill
         if not isinstance(skill, str) or not skill:
             continue
-        if primary_skill is None:
-            primary_skill = skill
-            mastery_map = profile.get("mastery")
-            mastery_before = coerce_mastery(
-                mastery_map.get(skill)) if isinstance(mastery_map, dict) else 0.0
-        profile = apply_observation(
-            profile, skill, 1.0 if row["dung"] else 0.0, difficulty, now=now
-        )
-        question_rows.append(
-            {"idx": row["idx"], "skill": skill, "correct": bool(row["dung"]),
-             "difficulty": difficulty}
-        )
-    mastery_after = (
-        coerce_mastery(profile["mastery"].get(primary_skill))
-        if primary_skill is not None else None
-    )
+        if not rows:
+            known = profile.get("mastery")
+            before = coerce_mastery(known.get(skill)) if isinstance(known, dict) else 0.0
+            mastery["mastery_before"] = round(before, 4)
+        outcome = 1.0 if row["dung"] else 0.0
+        profile = apply_observation(profile, skill, outcome, difficulty, now=now)
+        rows.append({"idx": row["idx"], "skill": skill, "correct": bool(row["dung"]),
+                     "difficulty": difficulty})
+    if rows:
+        after = coerce_mastery(profile["mastery"].get(rows[0]["skill"]))
+        mastery["mastery_after"] = round(after or 0.0, 4)
     profile["last_active_at"] = now
     profile["updated_at"] = now
     db.collection("learner_profiles").document(student_uid).set(profile, merge=True)
+    return profile, rows, mastery
 
-    # 3) attempts + event quiz_result append-only.
-    n_total = len(per_question)
-    n_correct = sum(1 for r in per_question if r["dung"])
-    db.collection("attempts").document().set({
-        "student_uid": student_uid,
-        "item_id": item_id,
-        "kind": "quiz",
-        "answers": list(answers),
-        "score_pct": score_pct,
-        "at": now,
-    })
-    event_payload = {
-        "content_id": item_id,
-        "lesson_id": item.get("lesson_id"),
-        "n_correct": n_correct,
-        "n_total": n_total,
-        "questions": question_rows,
-    }
+
+def _record_attempt(
+    db: Any, student_uid: str, attempt: dict[str, Any], event_payload: dict[str, Any], now: str,
+) -> dict[str, Any]:
+    """Ghi lượt làm bài và event quiz_result (append-only); trả về event đó."""
+    db.collection("attempts").document().set(
+        {"student_uid": student_uid, "kind": "quiz", "at": now, **attempt}
+    )
     append_event(
         db, student_uid=student_uid, event_type="quiz_result",
         payload=event_payload, at=now, actor_uid=student_uid,
     )
-    trigger_event = {
-        "student_uid": student_uid, "type": "quiz_result",
-        "payload": event_payload, "at": now,
-    }
+    return {"student_uid": student_uid, "type": "quiz_result",
+            "payload": event_payload, "at": now}
 
-    # 4) Rẽ nhánh theo sơ đồ refs §5 — band từ điểm server chấm.
-    band = L.quiz_band(score_pct)
-    branch = {L.BAND_HIGH: L.BRANCH_NEXT, L.BAND_MID: L.BRANCH_STD,
-              L.BAND_LOW: L.BRANCH_REM}[band]
-    extra_inputs: dict[str, Any] = {
-        "quiz_score": f"{n_correct}/{n_total}" if n_total else f"{score_pct}%",
-    }
-    if mastery_before is not None:
-        extra_inputs["mastery_before"] = round(mastery_before, 4)
-        extra_inputs["mastery_after"] = round(mastery_after or 0.0, 4)
-    # Dùng chung helper nạp ngữ cảnh của P2 (chủ đích — không chép query).
+
+def _choose_branch(
+    db: Any, profile: dict[str, Any], band: str,
+    trigger_event: dict[str, Any], extra_inputs: dict[str, Any],
+) -> tuple[Any, str]:
+    """Chọn bước tiếp theo bằng bộ luật và ghi một bản ghi recommendation_logs.
+
+    Band thấp chạy bộ luật đầy đủ; hai band trên chỉ xét luật của nhánh mình.
+    """
+    student_uid, now = trigger_event["student_uid"], trigger_event["at"]
     ctx = reco_service._load_ctx(
         db, student_uid, now,
         trigger_event=trigger_event, extra_inputs=extra_inputs, profile=profile,
     )
-    if band == L.BAND_HIGH:
-        ctx["rules_config"] = _restrict_rules(ctx["rules_config"], {RC.RULE_QUIZ_NEXT})
-    elif band == L.BAND_MID:
-        ctx["rules_config"] = _restrict_rules(ctx["rules_config"], {RC.RULE_QUIZ_STD})
-    # band thấp: engine P2 ĐẦY ĐỦ với trigger quiz_result (thường R1/R2 → 🟢)
+    only = {L.BAND_HIGH: RC.RULE_QUIZ_NEXT, L.BAND_MID: RC.RULE_QUIZ_STD}.get(band)
+    if only:
+        ctx["rules_config"] = _restrict_rules(ctx["rules_config"], {only})
     result = rule_engine.evaluate(ctx)
-
-    # 5) recommendation_logs — MỖI lần rẽ nhánh một bản ghi (kể cả fallback R11).
-    entry = build_log_entry(
+    log_id = write_log(db, build_log_entry(
         student_id=student_uid,
         timestamp=now,
         trigger_event="quiz_result",
@@ -510,44 +490,65 @@ async def submit_quiz(
         teacher_override=result.teacher_override,
         content_gap=result.content_gap,
         flag=result.flag,
-    )
-    log_id = write_log(db, entry)
+    ))
+    return result, log_id
 
-    # 6) XP theo band, idempotent theo (uid, item, ngày) — nộp lại không cộng đôi.
-    day = _day_of(now)
+
+def _reward_quiz(
+    db: Any, student_uid: str, item_id: str, band: str, log: tuple[str, str],
+) -> dict[str, Any]:
+    """Cộng XP và xét huy hiệu "Không bỏ cuộc".
+
+    XP idempotent theo (uid, item, ngày) — nộp lại không cộng đôi. ``log`` là
+    (log_id, thời điểm) của nhánh vừa chọn.
+    """
+    log_id, now = log
     xp = xp_service.award_xp(
         db, student_uid=student_uid, delta=L.XP_QUIZ_BY_BAND[band],
-        reason="quiz_pass", ref=f"{item_id}__{day}", at=now,
+        reason="quiz_pass", ref=f"{item_id}__{_day_of(now)}", at=now,
     )
-
-    # 7) Huy hiệu "Không bỏ cuộc" — hoàn thành vòng củng cố (≥40% sau lần <40%).
     badge = None
     if band != L.BAND_LOW:
-        badge = _maybe_award_khong_bo_cuoc(
-            db, student_uid, now=now, exclude_log_id=log_id
-        )
+        badge = _maybe_award_khong_bo_cuoc(db, student_uid, now=now, exclude_log_id=log_id)
+    return {"xp_delta": xp["xp_delta"], "xp_total": xp["xp_total"],
+            "level": xp["level"], "badge_awarded": badge}
 
-    logger.info(
-        "Quiz %s của %s: %d%% → nhánh %s (rule %s, log %s)",
-        item_id, student_uid, score_pct, branch, result.rule_fired, log_id,
+
+async def submit_quiz(
+    db: Any, user: CurrentUser, item_id: str, answers: list[Any],
+    *, now: Optional[str] = None,
+) -> dict[str, Any]:
+    """Chấm trên server, cập nhật kỹ năng, rồi rẽ nhánh theo điểm (≥80, 40–79, <40)."""
+    now = now or reco_service.get_effective_now(db)
+    await _require_open_lesson(db, user.uid, item_id)
+    grade = await content_grade_quiz(item_id, QuizGradeRequest(answers=answers), user)
+    score_pct = int(grade.score)
+    per_question = [
+        {"idx": q.idx, "dung": q.dung, "explain_vi": q.explain_vi} for q in grade.per_question
+    ]
+    item = await content_service.get_item_or_404(item_id)
+    profile, rows, mastery = _update_mastery(db, user.uid, item, per_question, now)
+
+    n_total, n_correct = len(per_question), sum(1 for r in per_question if r["dung"])
+    event = _record_attempt(
+        db, user.uid,
+        {"item_id": item_id, "answers": list(answers), "score_pct": score_pct},
+        {"content_id": item_id, "lesson_id": item.get("lesson_id"),
+         "n_correct": n_correct, "n_total": n_total, "questions": rows},
+        now,
     )
+    band = L.quiz_band(score_pct)
+    quiz_score = f"{n_correct}/{n_total}" if n_total else f"{score_pct}%"
+    result, log_id = _choose_branch(db, profile, band, event, {"quiz_score": quiz_score, **mastery})
+    reward = _reward_quiz(db, user.uid, item_id, band, (log_id, now))
+    branch = {L.BAND_HIGH: L.BRANCH_NEXT, L.BAND_MID: L.BRANCH_STD, L.BAND_LOW: L.BRANCH_REM}[band]
+    logger.info("Quiz %s của %s: %d%% → nhánh %s (rule %s, log %s)",
+                item_id, user.uid, score_pct, branch, result.rule_fired, log_id)
     return {
-        "item_id": item_id,
-        "score_pct": score_pct,
-        "per_question": per_question,
-        "branch": branch,
-        "next": {
-            "content_id": result.content_id,
-            "variant": result.variant,
-            "reason_vi": result.reason_vi,
-            "rule_fired": result.rule_fired,
-        },
-        "assistant_line": assistant_lines.quiz_line(band),
-        "xp_delta": xp["xp_delta"],
-        "xp_total": xp["xp_total"],
-        "level": xp["level"],
-        "badge_awarded": badge,
-        "log_id": log_id,
+        "item_id": item_id, "score_pct": score_pct, "per_question": per_question, "branch": branch,
+        "next": {"content_id": result.content_id, "variant": result.variant,
+                 "reason_vi": result.reason_vi, "rule_fired": result.rule_fired},
+        "assistant_line": assistant_lines.quiz_line(band), "log_id": log_id, **reward,
     }
 
 
