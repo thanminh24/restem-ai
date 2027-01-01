@@ -294,6 +294,21 @@ def test_decision_teacher_edit_feedback(db):
     assert feed["posts"][0]["feedback_vi"] == "Cô sửa: sản phẩm rất đẹp!"
 
 
+def test_approving_twice_keeps_one_post(db):
+    """Duyệt lại: cập nhật nhận xét, không thêm bài lên feed."""
+    sub_id = _submit().json()["submission_id"]
+    url = f"/api/v1/stem/submissions/{sub_id}/decision"
+    first = client.post(
+        url, json={"action": "approve", "feedback_vi_sua": "Cô sửa"}, headers=TEACHER
+    ).json()
+    again = client.post(url, json={"action": "approve"}, headers=TEACHER).json()
+    assert again["feed_post_id"] == first["feed_post_id"]
+    assert again["feedback_vi"] == "Cô sửa"
+    posts = client.get("/api/v1/stem/feed", headers=TEACHER).json()["posts"]
+    assert len(posts) == 1
+    assert posts[0]["feedback_vi"] == "Cô sửa"
+
+
 def test_decision_unknown_submission_404(db):
     r = client.post(
         "/api/v1/stem/submissions/khong-co/decision",

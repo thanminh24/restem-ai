@@ -347,7 +347,10 @@ def decide(
     vdc_pass: Optional[bool] = None,
     vdc_feedback_vi_sua: Optional[str] = None,
 ) -> dict[str, Any]:
-    """GV duyệt 1 chạm: approve → approved + lên feed lớp + em thấy nhận xét."""
+    """GV duyệt 1 chạm: approve → approved + lên feed lớp + em thấy nhận xét.
+
+    Duyệt lại một bài đã duyệt chỉ cập nhật nhận xét trên bài feed cũ.
+    """
     if action != "approve":
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
@@ -361,16 +364,18 @@ def decide(
         )
     sub = snap.to_dict() or {}
     now = get_effective_now(db)
+    da_duyet = sub.get("status") == K.STATUS_APPROVED
+    decided_at = sub.get("decided_at") if da_duyet else now
 
     # Nhận xét cuối = bản GV sửa (nếu có) hoặc nhận xét Gemini đang chờ.
     final_feedback = (
         feedback_vi_sua.strip() if isinstance(feedback_vi_sua, str) and feedback_vi_sua.strip()
-        else (sub.get("vision_feedback_vi") or "")
+        else (sub.get("feedback_vi") or sub.get("vision_feedback_vi") or "")
     )
     cap_nhat = {
         "status": K.STATUS_APPROVED,
         "teacher_uid": teacher_uid,
-        "decided_at": now,
+        "decided_at": decided_at,
         "feedback_vi": final_feedback,
     }
     # Bậc "vận dụng cao" chỉ ghi khi GV thực sự chấm. Bỏ trống nghĩa là chưa
@@ -384,7 +389,7 @@ def decide(
 
     student_uid = sub.get("student_uid", "")
     project_id = sub.get("project_id", "")
-    feed_post_id = db.collection(_FEED).document().id
+    feed_post_id = f"stem_{submission_id}"
     db.collection(_FEED).document(feed_post_id).set({
         "student_uid": student_uid,
         "ten_hien_thi": _display_name(db, student_uid),
@@ -393,15 +398,16 @@ def decide(
         "photo_path": sub.get("photo_path", ""),
         "feedback_vi": final_feedback,
         "submission_id": submission_id,
-        "at": now,
+        "at": decided_at,
     })
 
-    append_event(
-        db, student_uid=student_uid, event_type="stem_approved",
-        payload={"submission_id": submission_id, "project_id": project_id,
-                 "feed_post_id": feed_post_id},
-        at=now, actor_uid=teacher_uid,
-    )
+    if not da_duyet:
+        append_event(
+            db, student_uid=student_uid, event_type="stem_approved",
+            payload={"submission_id": submission_id, "project_id": project_id,
+                     "feed_post_id": feed_post_id},
+            at=now, actor_uid=teacher_uid,
+        )
 
     return {
         "submission_id": submission_id,
