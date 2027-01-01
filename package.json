@@ -6,7 +6,6 @@
     "test:rules": "cd db && npm run test:rules"
   },
   "devDependencies": {
-    "@playwright/test": "^1.48.2",
     "firebase-tools": "^15.24.0"
   }
 }

@@ -74,6 +74,7 @@ backend/curriculum_core/   drafting, approval and lessons
 backend/reco/              skill scores and the rules for the next lesson
 backend/learn/             quizzes, grading and points
 backend/detection/         finding materials in photos, with YOLO
+backend/detection-service/ the same finder as a separate service, with its own copy of the model
 backend/stem/              projects to build
 backend/classes/           classes and join codes
 backend/users/, admin/     accounts and rights

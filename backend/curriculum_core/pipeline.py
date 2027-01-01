@@ -267,6 +267,42 @@ async def _generate_single_lecture(
     return lecture_id
 
 
+def _split_choice_questions(quiz: list[dict]) -> tuple[list[dict], list[dict]]:
+    """Separate usable multiple-choice questions from their answers.
+
+    Questions of another type, with fewer than two options, or without a valid
+    answer are left out.
+    """
+    public_questions: list[dict] = []
+    answer_questions: list[dict] = []
+    for question in quiz:
+        if question.get("type", "mcq") != "mcq":
+            continue
+        options = question.get("options") or []
+        if not isinstance(options, list) or len(options) < 2:
+            continue
+        correct = question.get("correct")
+        if correct in options:
+            correct = options.index(correct)
+        if not isinstance(correct, int) or isinstance(correct, bool):
+            continue
+        if not 0 <= correct < len(options):
+            continue
+        idx = len(public_questions)
+        public_questions.append({
+            "idx": idx,
+            "cau_hoi": question.get("prompt", ""),
+            "lua_chon": options,
+            "type": question.get("type", "mcq"),
+        })
+        answer_questions.append({
+            "idx": idx,
+            "correct": correct,
+            "explain_vi": question.get("explanation") or "",
+        })
+    return public_questions, answer_questions
+
+
 async def _project_lecture_to_learning(
     *, curriculum_id: str, lecture_id: str, outline_entry: dict, spec: dict,
     author_id: str, lecture_text: str, exercises: list[dict], quiz: list[dict], now: str,
@@ -321,33 +357,7 @@ async def _project_lecture_to_learning(
         "created_at": now,
         "updated_at": now,
     })
-    public_questions: list[dict] = []
-    answer_questions: list[dict] = []
-    for question in quiz:
-        if question.get("type", "mcq") != "mcq":
-            continue
-        options = question.get("options") or []
-        if not isinstance(options, list) or len(options) < 2:
-            continue
-        correct = question.get("correct")
-        if correct in options:
-            correct = options.index(correct)
-        if not isinstance(correct, int) or isinstance(correct, bool):
-            continue
-        if not 0 <= correct < len(options):
-            continue
-        idx = len(public_questions)
-        public_questions.append({
-            "idx": idx,
-            "cau_hoi": question.get("prompt", ""),
-            "lua_chon": options,
-            "type": question.get("type", "mcq"),
-        })
-        answer_questions.append({
-            "idx": idx,
-            "correct": correct,
-            "explain_vi": question.get("explanation") or "",
-        })
+    public_questions, answer_questions = _split_choice_questions(quiz)
     if not public_questions:
         return
     quiz_item_id = f"quiz_{lecture_id}_chuan_01"

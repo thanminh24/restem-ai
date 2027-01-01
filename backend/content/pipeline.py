@@ -347,6 +347,59 @@ def _skills_from_keywords(run: dict[str, Any]) -> list[str]:
     return seen
 
 
+def _split_quiz(questions: list[dict[str, Any]]) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Separate quiz questions into a student payload and a server-only answer key."""
+    public, key = [], []
+    for idx, question in enumerate(questions):
+        public.append(
+            {
+                "idx": idx,
+                "cau_hoi": question["cau_hoi"],
+                "lua_chon": question["lua_chon"],
+                "concept_tag": question.get("concept_tag", ""),
+                "distractor_tags": question.get("distractor_tags", {}),
+            }
+        )
+        key.append(
+            {
+                "idx": idx,
+                "correct": question["dap_an_dung"],
+                "explain_vi": question.get("giai_thich", ""),
+            }
+        )
+    return {"questions": public}, {"questions": key}
+
+
+def _split_worksheet(sheet: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Separate a worksheet into the student copy and its answer key.
+
+    Written questions are numbered after the multiple-choice ones. Their key
+    holds marking hints instead of a correct option.
+    """
+    choices, written, key = [], [], []
+    for idx, question in enumerate(sheet.get("trac_nghiem", [])):
+        choices.append(
+            {
+                "idx": idx,
+                "cau_hoi": question.get("cau_hoi", ""),
+                "lua_chon": question.get("lua_chon", []),
+                "concept_tag": question.get("concept_tag", ""),
+            }
+        )
+        key.append({"idx": idx, "correct": question.get("dap_an_dung"), "explain_vi": ""})
+    for idx, question in enumerate(sheet.get("tu_luan", []), start=len(choices)):
+        written.append(
+            {
+                "idx": idx,
+                "de_bai": question.get("de_bai", ""),
+                "concept_tag": question.get("concept_tag", ""),
+            }
+        )
+        hints = " • ".join(question.get("goi_y_cham", []))
+        key.append({"idx": idx, "correct": None, "explain_vi": hints})
+    return {"trac_nghiem": choices, "tu_luan": written}, {"questions": key}
+
+
 async def _step5_parallel(run: dict[str, Any], actor: CurrentUser) -> str:
     req = _req(run)
     if not run.get("dan_y_keywords"):
@@ -398,75 +451,29 @@ async def _step5_parallel(run: dict[str, Any], actor: CurrentUser) -> str:
     item_ids.append(await service.create_item_with_answer_key(slide_item, None))
 
     # ⑤b — quiz item: câu hỏi vào payload, đáp án + giải thích TÁCH vào answer_keys
-    quiz_questions = []
-    quiz_key_questions = []
-    for i, q in enumerate(quiz["quiz"]):
-        quiz_questions.append(
-            {
-                "idx": i,
-                "cau_hoi": q["cau_hoi"],
-                "lua_chon": q["lua_chon"],
-                "concept_tag": q.get("concept_tag", ""),
-                "distractor_tags": q.get("distractor_tags", {}),
-            }
-        )
-        quiz_key_questions.append(
-            {"idx": i, "correct": q["dap_an_dung"], "explain_vi": q.get("giai_thich", "")}
-        )
+    quiz_payload, quiz_key = _split_quiz(quiz["quiz"])
     quiz_item = _base_item(
         run,
         item_type="quiz",
-        payload={"questions": quiz_questions},
+        payload=quiz_payload,
         skills=skills,
         actor_uid=actor.uid,
         est_minutes=10,
     )
-    item_ids.append(
-        await service.create_item_with_answer_key(quiz_item, {"questions": quiz_key_questions})
-    )
+    item_ids.append(await service.create_item_with_answer_key(quiz_item, quiz_key))
 
     # ⑤b — phiếu bài tập (exercise): 2 bản HS/GV từ MỘT bộ JSON — bản HS không đáp án
-    phieu = quiz.get("phieu_bai_tap") or {}
-    ex_payload_tn, ex_key_questions = [], []
-    for i, q in enumerate(phieu.get("trac_nghiem", [])):
-        ex_payload_tn.append(
-            {
-                "idx": i,
-                "cau_hoi": q.get("cau_hoi", ""),
-                "lua_chon": q.get("lua_chon", []),
-                "concept_tag": q.get("concept_tag", ""),
-            }
-        )
-        ex_key_questions.append(
-            {"idx": i, "correct": q.get("dap_an_dung"), "explain_vi": ""}
-        )
-    ex_payload_tl = []
-    for j, q in enumerate(phieu.get("tu_luan", [])):
-        idx = len(ex_payload_tn) + j
-        ex_payload_tl.append(
-            {"idx": idx, "de_bai": q.get("de_bai", ""), "concept_tag": q.get("concept_tag", "")}
-        )
-        ex_key_questions.append(
-            {
-                "idx": idx,
-                "correct": None,
-                "explain_vi": " • ".join(q.get("goi_y_cham", [])),
-            }
-        )
-    if ex_payload_tn or ex_payload_tl:
+    sheet_payload, sheet_key = _split_worksheet(quiz.get("phieu_bai_tap") or {})
+    if sheet_key["questions"]:
         exercise_item = _base_item(
             run,
             item_type="exercise",
-            payload={"trac_nghiem": ex_payload_tn, "tu_luan": ex_payload_tl},
+            payload=sheet_payload,
             skills=skills,
             actor_uid=actor.uid,
             est_minutes=15,
         )
-        item_ids.append(
-            await service.create_item_with_answer_key(
-                exercise_item, {"questions": ex_key_questions}
-            )
-        )
+        item_ids.append(await service.create_item_with_answer_key(exercise_item, sheet_key))
 
     # ⑤c — video item (script) + ⑤c′ enqueue render job (hợp đồng worker B)
     video_item = _base_item(
